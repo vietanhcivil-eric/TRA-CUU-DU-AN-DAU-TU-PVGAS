@@ -1,0 +1,1066 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Tra cứu thẩm quyền dự án</title>
+<style>
+:root{
+  --bg:#f4f6f9; --surface:#ffffff; --surface2:#eef2f6; --text:#18212b; --muted:#5a6776; --border:#d7dee6;
+  --primary:#0a66c2; --primary-weak:#e2eefa; --primary-text:#ffffff;
+  --ok:#17784a; --ok-weak:#e3f4ea; --warn:#a85a00; --warn-weak:#fff3e0; --danger:#b42318; --danger-weak:#fdecea;
+  --violet:#6741c7; --violet-weak:#efe9fb;
+  --shadow:0 1px 2px rgba(16,24,40,.06),0 2px 8px rgba(16,24,40,.06);
+  --radius:12px;
+}
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]){
+    --bg:#0e1319; --surface:#161d25; --surface2:#1e2731; --text:#e5eaf0; --muted:#9aa6b4; --border:#2b3642;
+    --primary:#5aa7ef; --primary-weak:#13283c; --primary-text:#0b1520;
+    --ok:#4cc38a; --ok-weak:#0f2a1d; --warn:#f0a54a; --warn-weak:#2d2110; --danger:#f2786b; --danger-weak:#2e1513;
+    --violet:#a98bf0; --violet-weak:#221a38;
+    --shadow:0 1px 2px rgba(0,0,0,.3);
+  }
+}
+:root[data-theme="dark"]{
+  --bg:#0e1319; --surface:#161d25; --surface2:#1e2731; --text:#e5eaf0; --muted:#9aa6b4; --border:#2b3642;
+  --primary:#5aa7ef; --primary-weak:#13283c; --primary-text:#0b1520;
+  --ok:#4cc38a; --ok-weak:#0f2a1d; --warn:#f0a54a; --warn-weak:#2d2110; --danger:#f2786b; --danger-weak:#2e1513;
+  --violet:#a98bf0; --violet-weak:#221a38;
+  --shadow:0 1px 2px rgba(0,0,0,.3);
+}
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--text);font:15px/1.55 "Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif}
+button,input,select{font:inherit;color:inherit}
+a{color:var(--primary)}
+.wrap{max-width:1180px;margin:0 auto;padding:0 16px}
+
+/* Header */
+header{background:var(--surface);border-bottom:1px solid var(--border);position:sticky;top:0;z-index:20}
+.hd{display:flex;align-items:center;gap:12px;padding:12px 0}
+.logo{width:38px;height:38px;border-radius:10px;background:var(--primary);color:var(--primary-text);display:grid;place-items:center;font-weight:700;flex:none}
+.hd h1{font-size:17px;margin:0;line-height:1.3}
+.hd p{margin:0;font-size:12.5px;color:var(--muted)}
+@media (max-width:600px){.hd{padding:8px 0}.hd p{display:none}.hd h1{font-size:15px}.logo{width:32px;height:32px}}
+nav.tabs{display:flex;gap:4px;overflow-x:auto;scrollbar-width:none;padding-bottom:0}
+nav.tabs::-webkit-scrollbar{display:none}
+nav.tabs button{background:none;border:0;border-bottom:3px solid transparent;padding:10px 12px;cursor:pointer;color:var(--muted);white-space:nowrap;font-weight:600;font-size:14px}
+nav.tabs button.on{color:var(--primary);border-bottom-color:var(--primary)}
+
+main{padding:20px 0 48px}
+.view{display:none}.view.on{display:block}
+
+/* Stepper */
+.stepper{display:flex;gap:6px;margin-bottom:18px;overflow-x:auto;scrollbar-width:none}
+.stepper::-webkit-scrollbar{display:none}
+.stp{flex:1 1 0;min-width:118px;display:flex;align-items:center;gap:8px;padding:10px 12px;border-radius:10px;background:var(--surface);border:1px solid var(--border);cursor:pointer;text-align:left}
+.stp .n{width:26px;height:26px;border-radius:50%;display:grid;place-items:center;font-weight:700;font-size:13px;background:var(--surface2);color:var(--muted);flex:none}
+.stp .t{font-size:13px;font-weight:600;line-height:1.25;color:var(--muted)}
+.stp.done .n{background:var(--ok-weak);color:var(--ok)}
+.stp.on{border-color:var(--primary);background:var(--primary-weak)}
+.stp.on .n{background:var(--primary);color:var(--primary-text)}
+.stp.on .t{color:var(--text)}
+.stp[disabled]{cursor:not-allowed;opacity:.55}
+
+.layout{display:grid;grid-template-columns:minmax(0,1fr) 300px;gap:20px;align-items:start}
+@media (max-width:920px){.layout{grid-template-columns:1fr}}
+
+.card{background:var(--surface);border:1px solid var(--border);border-radius:var(--radius);box-shadow:var(--shadow)}
+.panel{padding:22px}
+@media (max-width:560px){.panel{padding:16px}}
+.panel h2{margin:0 0 4px;font-size:20px}
+.lead{margin:0 0 18px;color:var(--muted)}
+
+.q{padding:16px 0;border-top:1px solid var(--border)}
+.q:first-of-type{border-top:0;padding-top:4px}
+.q > label,.q .ql{display:block;font-weight:600;margin-bottom:8px}
+.q .help{font-size:13px;color:var(--muted);margin:-4px 0 10px}
+
+/* Segmented choices */
+.seg{display:flex;flex-wrap:wrap;gap:8px}
+.seg button{border:1.5px solid var(--border);background:var(--surface);border-radius:10px;padding:9px 14px;cursor:pointer;text-align:left;line-height:1.3}
+.seg button:hover{border-color:var(--primary)}
+.seg button.on{border-color:var(--primary);background:var(--primary-weak);color:var(--text);box-shadow:inset 0 0 0 1px var(--primary)}
+.seg button small{display:block;color:var(--muted);font-size:12px;margin-top:2px}
+.seg.cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(190px,1fr))}
+.seg.cards button{padding:12px 14px;display:flex;gap:10px;align-items:flex-start}
+.seg.cards .ic{font-size:22px;line-height:1}
+.seg.yn button{min-width:84px;text-align:center}
+
+/* Inputs */
+.grid2{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:14px 18px}
+.fld label{display:block;font-size:13.5px;font-weight:600;margin-bottom:6px}
+.inp{display:flex;align-items:stretch;border:1.5px solid var(--border);border-radius:10px;background:var(--surface);overflow:hidden}
+.inp:focus-within{border-color:var(--primary)}
+.inp input{flex:1;min-width:0;border:0;background:transparent;padding:9px 12px;outline:none}
+.inp .u{padding:9px 12px;background:var(--surface2);color:var(--muted);font-size:13px;white-space:nowrap;display:flex;align-items:center}
+.hint{font-size:12.5px;color:var(--muted);margin-top:4px;min-height:18px}
+.hint.bad{color:var(--danger)}
+input.txt{width:100%;border:1.5px solid var(--border);border-radius:10px;background:var(--surface);padding:9px 12px;outline:none}
+input.txt:focus{border-color:var(--primary)}
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}
+.chips button{border:1px solid var(--border);background:var(--surface2);border-radius:999px;padding:3px 10px;font-size:12.5px;cursor:pointer}
+.chips button:hover{border-color:var(--primary);color:var(--primary)}
+
+.block{border:1px solid var(--border);border-radius:12px;padding:16px;margin-top:14px;background:var(--surface)}
+.block h3{margin:0 0 4px;font-size:16px}
+.block .sub{font-size:13px;color:var(--muted);margin:0 0 12px}
+.block h4{margin:14px 0 8px;font-size:14px;color:var(--muted);text-transform:uppercase;letter-spacing:.03em}
+
+/* Checklist */
+.grp{margin-top:16px;border:1px solid var(--border);border-radius:12px;overflow:hidden}
+.grp-h{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:10px 14px;background:var(--surface2);font-weight:700;font-size:14px}
+.badge{display:inline-block;font-size:12px;font-weight:700;padding:2px 9px;border-radius:999px;white-space:nowrap}
+.b-qh{background:var(--danger-weak);color:var(--danger)}
+.b-ttg{background:var(--violet-weak);color:var(--violet)}
+.b-tinh{background:var(--primary-weak);color:var(--primary)}
+.b-ok{background:var(--ok-weak);color:var(--ok)}
+.b-warn{background:var(--warn-weak);color:var(--warn)}
+.b-mute{background:var(--surface2);color:var(--muted)}
+.ci{display:flex;gap:12px;align-items:flex-start;padding:12px 14px;border-top:1px solid var(--border)}
+.ci:first-of-type{border-top:0}
+.ci .no{flex:none;width:26px;height:26px;border-radius:7px;background:var(--surface2);color:var(--muted);display:grid;place-items:center;font-size:12.5px;font-weight:700}
+.ci .tx{flex:1;min-width:0}
+.ci .tx .note{font-size:12.5px;color:var(--muted);margin-top:3px}
+.ci .tx .sug{font-size:12px;color:var(--warn);font-weight:600;margin-top:3px}
+.ci.yes{background:var(--ok-weak)}
+.ci.yes .no{background:var(--ok);color:#fff}
+.tg{flex:none;display:flex;border:1.5px solid var(--border);border-radius:9px;overflow:hidden}
+.tg button{border:0;background:var(--surface);padding:6px 12px;cursor:pointer;font-size:13.5px;font-weight:600;color:var(--muted)}
+.tg button.on.y{background:var(--ok);color:#fff}
+.tg button.on.n{background:var(--surface2);color:var(--text)}
+@media (max-width:560px){.ci{flex-wrap:wrap}.ci .tg{margin-left:38px}}
+
+/* Live boxes */
+.live{margin-top:18px;border-radius:12px;padding:14px 16px;background:var(--primary-weak);border:1px solid color-mix(in srgb,var(--primary) 30%,transparent)}
+.live .lbl{font-size:12.5px;color:var(--muted);font-weight:600;text-transform:uppercase;letter-spacing:.03em}
+.live .val{font-size:18px;font-weight:700;margin-top:2px}
+.live .sm{font-size:13px;color:var(--muted);margin-top:4px}
+table.tr{width:100%;border-collapse:collapse;font-size:13.5px;margin-top:10px}
+table.tr td{padding:6px 8px;border-top:1px solid color-mix(in srgb,var(--primary) 18%,transparent);vertical-align:top}
+table.tr td:last-child{text-align:right;font-weight:700;white-space:nowrap}
+
+.nav{display:flex;justify-content:space-between;gap:10px;margin-top:22px;flex-wrap:wrap}
+.btn{border:1.5px solid var(--border);background:var(--surface);border-radius:10px;padding:10px 18px;cursor:pointer;font-weight:600}
+.btn:hover{border-color:var(--primary)}
+.btn.pri{background:var(--primary);border-color:var(--primary);color:var(--primary-text)}
+.btn.pri:hover{filter:brightness(1.07)}
+.btn.sm{padding:7px 12px;font-size:13.5px}
+.err{margin-top:14px;padding:10px 14px;border-radius:10px;background:var(--danger-weak);color:var(--danger);font-size:14px;display:none}
+.err.on{display:block}
+
+/* Aside */
+aside .card{padding:16px;position:sticky;top:120px}
+aside h3{margin:0 0 10px;font-size:14px;text-transform:uppercase;letter-spacing:.04em;color:var(--muted)}
+.sr{padding:9px 0;border-top:1px solid var(--border)}
+.sr:first-of-type{border-top:0}
+.sr .k{font-size:12.5px;color:var(--muted)}
+.sr .v{font-weight:600;font-size:14px}
+.sr .v.pend{color:var(--muted);font-weight:400;font-style:italic}
+
+/* Results */
+.res-head{display:flex;justify-content:space-between;align-items:flex-start;gap:12px;flex-wrap:wrap}
+.res-head .acts{display:flex;gap:8px;flex-wrap:wrap}
+.pills{display:flex;flex-wrap:wrap;gap:8px;margin:14px 0 4px}
+.pill{border-radius:10px;padding:8px 12px;background:var(--surface2);font-size:13px}
+.pill b{display:block;font-size:15px}
+.flow{display:grid;grid-template-columns:1fr auto 1fr auto 1fr;gap:8px;align-items:stretch;margin:20px 0 6px}
+.flow .ar{display:grid;place-items:center;color:var(--muted);font-size:20px}
+.ph{border-radius:12px;padding:14px;border:1.5px solid var(--border);background:var(--surface)}
+.ph .pn{font-size:12px;font-weight:700;text-transform:uppercase;letter-spacing:.04em;color:var(--primary)}
+.ph .pt{font-weight:700;margin:2px 0 8px}
+.ph .pv{font-size:13.5px}
+.ph .pv div{margin-top:4px}
+.ph.na{opacity:.6;border-style:dashed}
+@media (max-width:760px){.flow{grid-template-columns:1fr}.flow .ar{transform:rotate(90deg);height:18px}}
+.rlist{display:grid;gap:12px;margin-top:18px}
+.ri{display:grid;grid-template-columns:38px 1fr;gap:12px;padding:16px;border:1px solid var(--border);border-radius:12px;background:var(--surface)}
+.ri .rn{width:38px;height:38px;border-radius:10px;background:var(--primary-weak);color:var(--primary);display:grid;place-items:center;font-weight:800}
+.ri .rt{font-size:13px;color:var(--muted);font-weight:600;text-transform:uppercase;letter-spacing:.02em}
+.ri .rv{font-size:16.5px;font-weight:700;margin:3px 0}
+.ri .rv .alt{display:block;font-size:14px;font-weight:500;margin-top:6px;padding:8px 10px;border-radius:8px;background:var(--surface2)}
+.ri .why{font-size:13.5px;color:var(--muted)}
+.ri .cc{display:inline-block;margin-top:8px;font-size:12px;padding:2px 9px;border-radius:6px;background:var(--surface2);color:var(--muted)}
+.warns{margin-top:20px;display:grid;gap:10px}
+.wn{display:flex;gap:10px;padding:12px 14px;border-radius:10px;background:var(--warn-weak);font-size:14px}
+.wn .wi{flex:none;color:var(--warn);font-weight:800}
+.wn.info{background:var(--primary-weak)}
+.wn.info .wi{color:var(--primary)}
+.inputs-sum{margin-top:20px}
+.inputs-sum summary{cursor:pointer;font-weight:600}
+table.kv{width:100%;border-collapse:collapse;font-size:13.5px;margin-top:10px}
+table.kv td{padding:7px 8px;border-top:1px solid var(--border);vertical-align:top}
+table.kv td:first-child{color:var(--muted);width:42%}
+
+/* Reference tables */
+.ref h2{margin:0 0 4px;font-size:20px}
+.ref h3{margin:22px 0 8px;font-size:16px}
+.tbl-wrap{overflow-x:auto;border:1px solid var(--border);border-radius:12px;background:var(--surface)}
+table.ref-t{width:100%;border-collapse:collapse;font-size:14px;min-width:560px}
+table.ref-t th{background:var(--surface2);text-align:left;padding:9px 12px;font-size:13px;color:var(--muted)}
+table.ref-t td{padding:9px 12px;border-top:1px solid var(--border);vertical-align:top}
+table.ref-t td.num{font-weight:700;white-space:nowrap}
+.note-box{margin-top:14px;padding:12px 14px;border-radius:10px;background:var(--primary-weak);font-size:14px}
+.risk{display:grid;gap:10px;margin-top:14px}
+.risk details{background:var(--surface);border:1px solid var(--border);border-radius:12px;padding:12px 16px}
+.risk summary{cursor:pointer;font-weight:600}
+.risk details p{margin:10px 0 2px;color:var(--text)}
+.guide ol{padding-left:20px}
+.guide li{margin:6px 0}
+.search{width:100%;max-width:420px;margin:10px 0 4px}
+footer{color:var(--muted);font-size:12.5px;text-align:center;padding:0 16px 30px}
+
+@media print{
+  header,.stepper,aside,.nav,.res-head .acts,footer,.no-print{display:none!important}
+  body{background:#fff;color:#000;font-size:12.5px}
+  .layout{display:block}
+  .card,.ri,.ph,.block{box-shadow:none;border-color:#bbb;break-inside:avoid}
+  .inputs-sum[open] summary{display:none}
+  main{padding:0}
+}
+</style>
+</head>
+<body>
+<header>
+  <div class="wrap">
+    <div class="hd">
+      <div class="logo" aria-hidden="true">TC</div>
+      <div>
+        <h1>Tra cứu thẩm quyền – trình tự dự án đầu tư PV GAS</h1>
+        <p>Luật Đầu tư 143/2025 • Luật Xây dựng 135/2025 • NĐ 96/2026 • NĐ 217/2026 • TT 34/2026/TT-BXD • Luật Đầu tư công 58/2024</p>
+      </div>
+    </div>
+    <nav class="tabs" id="tabs">
+      <button data-view="v-wiz" class="on">🔎 Tra cứu</button>
+      <button data-view="v-ng">📏 Bảng ngưỡng</button>
+      <button data-view="v-qt">🏛 Quy tắc thẩm định</button>
+      <button data-view="v-rr">⚠ Lưu ý rủi ro</button>
+      <button data-view="v-hd">❓ Hướng dẫn</button>
+    </nav>
+  </div>
+</header>
+
+<main class="wrap">
+  <!-- ================= WIZARD ================= -->
+  <section class="view on" id="v-wiz">
+    <div class="stepper" id="stepper"></div>
+    <div class="layout">
+      <div class="card panel" id="steps"></div>
+      <aside class="no-print"><div class="card" id="sum"></div></aside>
+    </div>
+  </section>
+
+  <!-- ================= REFERENCE VIEWS ================= -->
+  <section class="view ref" id="v-ng"></section>
+  <section class="view ref" id="v-qt"></section>
+  <section class="view ref" id="v-rr"></section>
+  <section class="view ref guide" id="v-hd"></section>
+</main>
+<footer>Công cụ sàng lọc, tra cứu nhanh — không thay thế việc rà soát hồ sơ dự án và đối chiếu văn bản pháp luật gốc.</footer>
+
+<script>
+(function(){
+"use strict";
+
+/* ============================================================
+   DỮ LIỆU (nguồn: TRA_CUU_PVGAS_BCNCKT_217_2026_HOP_NHAT2.xlsx)
+   ============================================================ */
+
+// Ngưỡng cấp công trình — sheet DU_LIEU_NGUONG
+const NG_GROUPS = [
+  {title:"A. Kho chứa khí hóa lỏng (LNG/LPG) — mức độ công suất (Mục 1.2.4.6)", rows:[
+    ["KHO_DACBIET","Tổng dung tích chứa toàn kho: LỚN HƠN ngưỡng ⇒ Cấp đặc biệt",100,"nghìn m³","Mục 1.2.4.6 Bảng 1.2"],
+    ["KHO_CAPI","Tổng dung tích chứa toàn kho: TỪ ngưỡng trở lên (và ≤ ngưỡng đặc biệt) ⇒ Cấp I; dưới ngưỡng ⇒ Cấp II",5,"nghìn m³","Mục 1.2.4.6 Bảng 1.2"]]},
+  {title:"B. Kết cấu bể chứa — dung tích và chiều cao (Mục 2.4)", rows:[
+    ["BE_DT_CAPI","Dung tích bể chứa: LỚN HƠN ngưỡng ⇒ Cấp I",15,"nghìn m³","Mục 2.4.a Bảng 2"],
+    ["BE_DT_CAPII","Dung tích bể chứa: TỪ ngưỡng trở lên ⇒ Cấp II",5,"nghìn m³","Mục 2.4.a Bảng 2"],
+    ["BE_DT_CAPIII","Dung tích bể chứa: TỪ ngưỡng trở lên ⇒ Cấp III; dưới ngưỡng ⇒ Cấp IV",1,"nghìn m³","Mục 2.4.a Bảng 2"],
+    ["BE_CC_CAPI","Chiều cao kết cấu bể: TỪ ngưỡng trở lên ⇒ Cấp I",75,"m","Mục 2.4.b Bảng 2"],
+    ["BE_CC_CAPII","Chiều cao kết cấu bể: LỚN HƠN ngưỡng ⇒ Cấp II",28,"m","Mục 2.4.b Bảng 2"],
+    ["BE_CC_CAPIII","Chiều cao kết cấu bể: TỪ ngưỡng trở lên ⇒ Cấp III; dưới ngưỡng ⇒ Cấp IV",6,"m","Mục 2.4.b Bảng 2"]]},
+  {title:"C. Bến cảng / cầu cảng — chiều cao, diện tích, tải trọng tàu (Mục 2.11.1, 1.4.5.1)", rows:[
+    ["BEN_CC_DACBIET","Chiều cao bến cảng: LỚN HƠN ngưỡng ⇒ Cấp đặc biệt",20,"m","Mục 2.11.1.a Bảng 2"],
+    ["BEN_CC_CAPI","Chiều cao bến cảng: LỚN HƠN ngưỡng ⇒ Cấp I",15,"m","Mục 2.11.1.a Bảng 2"],
+    ["BEN_CC_CAPII","Chiều cao bến cảng: LỚN HƠN ngưỡng ⇒ Cấp II",10,"m","Mục 2.11.1.a Bảng 2"],
+    ["BEN_CC_CAPIII","Chiều cao bến cảng: LỚN HƠN ngưỡng ⇒ Cấp III; còn lại ⇒ Cấp IV",5,"m","Mục 2.11.1.a Bảng 2"],
+    ["BEN_DT_CAPI","Diện tích mặt bến cảng: TỪ ngưỡng trở lên ⇒ Cấp I",20,"nghìn m²","Mục 2.11.1.b Bảng 2"],
+    ["BEN_DT_CAPII","Diện tích mặt bến cảng: LỚN HƠN ngưỡng ⇒ Cấp II",10,"nghìn m²","Mục 2.11.1.b Bảng 2"],
+    ["BEN_DT_CAPIII","Diện tích mặt bến cảng: TỪ ngưỡng trở lên ⇒ Cấp III; dưới ngưỡng ⇒ Cấp IV",1,"nghìn m²","Mục 2.11.1.b Bảng 2"],
+    ["TAU_DACBIET","Tải trọng tàu cập cảng: LỚN HƠN ngưỡng ⇒ Cấp đặc biệt",70,"nghìn DWT","Mục 1.4.5.1.a Bảng 1.4"],
+    ["TAU_CAPI","Tải trọng tàu cập cảng: LỚN HƠN ngưỡng ⇒ Cấp I",40,"nghìn DWT","Mục 1.4.5.1.a Bảng 1.4"],
+    ["TAU_CAPII","Tải trọng tàu cập cảng: LỚN HƠN ngưỡng ⇒ Cấp II",20,"nghìn DWT","Mục 1.4.5.1.a Bảng 1.4"],
+    ["TAU_CAPIII","Tải trọng tàu cập cảng: LỚN HƠN ngưỡng ⇒ Cấp III; còn lại ⇒ Cấp IV",5,"nghìn DWT","Mục 1.4.5.1.a Bảng 1.4"]]},
+  {title:"D. Tuyến đường ống dẫn khí — đường kính và chiều dài (Mục 2.10.5)", rows:[
+    ["ONG_DK_CAPI","Đường kính trong ống: TỪ ngưỡng trở lên ⇒ Cấp I; dưới ngưỡng ⇒ Cấp II",300,"mm","Mục 2.10.5.a Bảng 2"],
+    ["ONG_CD_GIAM","Tổng chiều dài tuyến: TỪ ngưỡng trở xuống ⇒ giảm 1 cấp (không thấp hơn Cấp IV)",1,"km","Mục 2.10 (áp dụng chung nhóm đường ống/cống/hào — cần đối chiếu riêng cho 2.10.5)"]]},
+  {title:"E. Nhà máy chế biến khí / lọc hóa dầu (Mục 1.2.4.2, 1.2.4.3)", rows:[
+    ["NM_CBK_DACBIET","Nhà máy chế biến khí (GPP): công suất TỪ ngưỡng trở lên ⇒ Cấp đặc biệt; dưới ngưỡng ⇒ Cấp I",10,"triệu m³ khí/ngày","Mục 1.2.4.3 Bảng 1.2"],
+    ["NM_LHD_DACBIET","Nhà máy lọc hóa dầu: công suất TỪ ngưỡng trở lên ⇒ Cấp đặc biệt; dưới ngưỡng ⇒ Cấp I",5,"triệu tấn/năm","Mục 1.2.4.2 Bảng 1.2"]]},
+  {title:"F. Nhiệt điện đốt khí (Mục 1.2.5.1.b)", rows:[
+    ["NDK_DACBIET","Công suất tổ máy: TỪ ngưỡng trở lên ⇒ Cấp đặc biệt",750,"MW","Mục 1.2.5.1.b Bảng 1.2"],
+    ["NDK_CAPI","Công suất tổ máy: TỪ ngưỡng trở lên ⇒ Cấp I",450,"MW","Mục 1.2.5.1.b Bảng 1.2"],
+    ["NDK_CAPII","Công suất tổ máy: TỪ ngưỡng trở lên ⇒ Cấp II; dưới ngưỡng ⇒ Cấp III",50,"MW","Mục 1.2.5.1.b Bảng 1.2"]]},
+  {title:"G. Trạm biến áp / đường dây nội bộ (Mục 1.2.5.11)", rows:[
+    ["TBA_DACBIET","Điện áp: TỪ ngưỡng trở lên ⇒ Cấp đặc biệt",500,"kV","Mục 1.2.5.11 Bảng 1.2"],
+    ["TBA_CAPI","Điện áp: TỪ ngưỡng trở lên ⇒ Cấp I",220,"kV","Mục 1.2.5.11 Bảng 1.2"],
+    ["TBA_CAPII","Điện áp: TỪ ngưỡng trở lên ⇒ Cấp II",110,"kV","Mục 1.2.5.11 Bảng 1.2"],
+    ["TBA_CAPIII","Điện áp: LỚN HƠN ngưỡng ⇒ Cấp III; còn lại ⇒ Cấp IV",35,"kV","Mục 1.2.5.11 Bảng 1.2"]]},
+  {title:"H. Ống khói / đuốc đốt (flare) / tháp công nghệ (Mục 2.2.1)", rows:[
+    ["FLARE_DACBIET","Chiều cao kết cấu: LỚN HƠN ngưỡng ⇒ Cấp đặc biệt",200,"m","Mục 2.2.1 Bảng 2"],
+    ["FLARE_CAPI","Chiều cao kết cấu: LỚN HƠN ngưỡng ⇒ Cấp I",75,"m","Mục 2.2.1 Bảng 2"],
+    ["FLARE_CAPII","Chiều cao kết cấu: LỚN HƠN ngưỡng ⇒ Cấp II",28,"m","Mục 2.2.1 Bảng 2"],
+    ["FLARE_CAPIII","Chiều cao kết cấu: LỚN HƠN ngưỡng ⇒ Cấp III; còn lại ⇒ Cấp IV",6,"m","Mục 2.2.1 Bảng 2"]]}
+];
+const NG = {};
+NG_GROUPS.forEach(g=>g.rows.forEach(r=>{NG[r[0]]=r[2];}));
+
+// Thời hạn — sheet DU_LIEU_THOI_HAN
+const TH = {CTDT_TINH:17, QUOCGIA:60, A_CAPI:25, A_KHAC:20, B_CAPI:20, B_KHAC:16, C_CAPI:15, C_KHAC:12};
+const TH_ROWS = [
+  ["Chấp thuận CTĐT — thẩm quyền Chủ tịch UBND cấp tỉnh (14 ngày thẩm định + 3 ngày ban hành quyết định)",TH.CTDT_TINH,"ngày làm việc","Điều 35 NĐ 96/2026/NĐ-CP"],
+  ["Thẩm định BCNCKT — dự án quan trọng quốc gia",TH.QUOCGIA,"ngày","Điều 37 khoản 1 NĐ 217/2026/NĐ-CP"],
+  ["Thẩm định BCNCKT — Nhóm A, công trình Cấp I trở lên",TH.A_CAPI,"ngày làm việc","Điều 37 khoản 1 NĐ 217/2026/NĐ-CP"],
+  ["Thẩm định BCNCKT — Nhóm A, các trường hợp còn lại",TH.A_KHAC,"ngày làm việc","Điều 37 khoản 1 NĐ 217/2026/NĐ-CP"],
+  ["Thẩm định BCNCKT — Nhóm B, công trình Cấp I trở lên",TH.B_CAPI,"ngày làm việc","Điều 37 khoản 1 NĐ 217/2026/NĐ-CP"],
+  ["Thẩm định BCNCKT — Nhóm B, các trường hợp còn lại",TH.B_KHAC,"ngày làm việc","Điều 37 khoản 1 NĐ 217/2026/NĐ-CP"],
+  ["Thẩm định BCNCKT — Nhóm C, công trình Cấp I trở lên",TH.C_CAPI,"ngày làm việc","Điều 37 khoản 1 NĐ 217/2026/NĐ-CP"],
+  ["Thẩm định BCNCKT — Nhóm C, các trường hợp còn lại",TH.C_KHAC,"ngày làm việc","Điều 37 khoản 1 NĐ 217/2026/NĐ-CP"]
+];
+
+// Ngưỡng phân nhóm — sheet NHOM_DU_AN_PVGAS (Luật Đầu tư công 58/2024)
+const LINH_VUC = [
+  {v:"daukhi", t:"Khai thác dầu khí", a:4600, b:240},
+  {v:"hatang", t:"Cấp thoát nước, xử lý rác thải và hạ tầng kỹ thuật khác", a:3000, b:160},
+  {v:"congnghiep", t:"Công nghiệp (nói chung)", a:2000, b:120},
+  {v:"khotang", t:"Kho tàng", a:1600, b:90},
+  {v:"kcn", t:"Hạ tầng khu công nghiệp, khu chế xuất, khu công nghệ cao", a:0, b:0},
+  {v:"docHai", t:"Sản xuất chất độc hại, chất nổ (trừ quốc phòng – an ninh)", a:0, b:0}
+];
+const QTQG_CRIT = [
+  "Sử dụng vốn đầu tư công từ 30.000 tỷ đồng trở lên;",
+  "Ảnh hưởng lớn đến môi trường hoặc tiềm ẩn khả năng ảnh hưởng nghiêm trọng đến môi trường: (a) nhà máy điện hạt nhân; (b) chuyển mục đích sử dụng đất rừng đặc dụng ≥ 50 ha; rừng phòng hộ đầu nguồn, biên giới ≥ 50 ha; rừng phòng hộ chắn gió, chắn cát bay, chắn sóng, lấn biển ≥ 500 ha; rừng sản xuất ≥ 1.000 ha;",
+  "Chuyển mục đích sử dụng đất trồng lúa nước từ hai vụ trở lên với quy mô ≥ 500 ha;",
+  "Di dân tái định cư từ 20.000 người trở lên ở miền núi, từ 50.000 người trở lên ở các vùng khác;",
+  "Dự án đòi hỏi áp dụng cơ chế, chính sách đặc biệt cần được Quốc hội quyết định."
+];
+
+// Danh mục Điều 24 — sheet CHECKLIST_XAC_DINH_CTDT
+const CTDT_GROUPS = [
+  {cap:"QH", title:"Nhóm 1 — Thẩm quyền Quốc hội", badge:"b-qh", items:[
+    [1,"Dự án đầu tư có yêu cầu áp dụng cơ chế, chính sách đặc biệt, khác với quy định của luật, nghị quyết của Quốc hội","Rất hiếm gặp với dự án hạ tầng khí PV GAS thông thường"]]},
+  {cap:"TTG", title:"Nhóm 2 — Thẩm quyền Thủ tướng Chính phủ", badge:"b-ttg", items:[
+    [2,"Dự án chuyển mục đích sử dụng đất rừng đặc dụng/phòng hộ đầu nguồn/biên giới ≥ 50 ha; rừng phòng hộ chắn gió, chắn cát bay và chắn sóng, lấn biển ≥ 500 ha; rừng sản xuất ≥ 1.000 ha"],
+    [3,"Dự án chuyển mục đích sử dụng đất trồng lúa nước từ 2 vụ trở lên, quy mô ≥ 500 ha"],
+    [4,"Dự án tái định cư từ 20.000 người trở lên ở miền núi, từ 50.000 người trở lên ở vùng khác"],
+    [5,"Dự án đầu tư có kinh doanh đặt cược, casino (trừ trò chơi điện tử có thưởng dành cho người nước ngoài)"],
+    [6,"Dự án tại khu vực bảo vệ I của di tích quốc gia đặc biệt thuộc Danh mục di sản thế giới","Nếu chỉ thuộc khu vực bảo vệ I/II của di tích quốc gia (không thuộc di sản thế giới), xem trường hợp 11 ở Nhóm 3"],
+    [7,"Dự án đầu tư nhà máy điện hạt nhân"],
+    [8,"Dự án của nhà đầu tư nước ngoài trong lĩnh vực kinh doanh dịch vụ viễn thông có hạ tầng mạng, trồng rừng, xuất bản, báo chí"],
+    [9,"Dự án đầu tư khác thuộc diện chấp thuận chủ trương đầu tư của Thủ tướng Chính phủ theo quy định của pháp luật khác"]]},
+  {cap:"TINH", title:"Nhóm 3 — Thẩm quyền Chủ tịch UBND cấp tỉnh", badge:"b-tinh", items:[
+    [10,"Dự án tái định cư từ 10.000 đến dưới 20.000 người ở miền núi, từ 20.000 đến dưới 50.000 người ở vùng khác"],
+    [11,"Dự án tại khu vực bảo vệ I, II của di tích quốc gia, di tích quốc gia đặc biệt (trừ khu vực bảo vệ I của di tích quốc gia đặc biệt thuộc di sản thế giới)"],
+    [12,"Dự án có đề nghị Nhà nước giao đất, cho thuê đất KHÔNG qua đấu giá quyền sử dụng đất, KHÔNG qua đấu thầu lựa chọn nhà đầu tư; hoặc có đề nghị CHUYỂN MỤC ĐÍCH sử dụng đất","★ Thường gặp nhất với dự án kho LNG/LPG, tuyến ống"],
+    [13,"Dự án có đề nghị giao đất, cho thuê đất, chuyển mục đích sử dụng đất tại khu vực CÓ ẢNH HƯỞNG đến quốc phòng, an ninh"],
+    [14,"Dự án có đề nghị Nhà nước GIAO KHU VỰC BIỂN","★ Áp dụng cho hạng mục cầu cảng/bến cảng/phao rót của kho cảng LNG"],
+    [15,"Dự án xây dựng nhà ở (để bán, cho thuê, cho thuê mua), khu đô thị không phân biệt quy mô, khi nhà đầu tư có quyền sử dụng đất qua thỏa thuận hoặc đang có quyền sử dụng đất"],
+    [16,"Dự án tại khu vực hạn chế phát triển hoặc nội đô lịch sử của đô thị loại đặc biệt"],
+    [17,"Dự án xây dựng và kinh doanh sân gôn (golf), trừ sân gôn thuộc dự án nhà ở/khu đô thị giao đất qua đấu giá/đấu thầu"],
+    [18,"Dự án xây dựng và kinh doanh kết cấu hạ tầng khu công nghiệp, khu chế xuất, khu công nghệ số tập trung"],
+    [19,"Dự án đầu tư xây dựng mới bến cảng, khu bến cảng thuộc cảng biển đặc biệt, cảng biển loại I","★ Hạng mục cảng của kho cảng LNG"],
+    [20,"Dự án đầu tư xây dựng mới cảng hàng không, sân bay; đường cất hạ cánh; nhà ga hành khách quốc tế; nhà ga hàng hóa ≥ 1 triệu tấn/năm"],
+    [21,"Dự án đầu tư mới kinh doanh vận chuyển hành khách bằng đường hàng không"],
+    [22,"Dự án đầu tư CHẾ BIẾN DẦU KHÍ","★ Áp dụng trực tiếp cho nhà máy chế biến khí/lọc hóa dầu của PV GAS"]]}
+];
+const CTDT_CAP_OF = {};
+CTDT_GROUPS.forEach(g=>g.items.forEach(it=>{CTDT_CAP_OF[it[0]]=g.cap;}));
+const SUGGEST = {kho:[12], khocang:[12,14,19], ong:[12], nhamay:[12,22], phutro:[12]};
+
+const LOAI = [
+  {v:"kho", ic:"🛢", t:"Kho chứa khí hóa lỏng", s:"LNG / LPG"},
+  {v:"khocang", ic:"⚓", t:"Kho cảng chứa khí", s:"Kho + cảng biển/cầu cảng"},
+  {v:"ong", ic:"〰", t:"Tuyến đường ống dẫn khí", s:"Trên bờ / dưới sông / dưới biển"},
+  {v:"nhamay", ic:"🏭", t:"Nhà máy chế biến khí / lọc hóa dầu", s:"GPP, lọc hóa dầu"},
+  {v:"phutro", ic:"⚡", t:"Công trình phụ trợ khác", s:"Nhiệt điện, trạm biến áp, ống khói/flare, trạm bán lẻ"}
+];
+const LOAI_FULL = {
+  kho:"Kho chứa khí hóa lỏng (LNG/LPG)",
+  khocang:"Kho cảng chứa khí (kho + cảng biển/cầu cảng)",
+  ong:"Tuyến đường ống dẫn khí",
+  nhamay:"Nhà máy chế biến khí/lọc hóa dầu",
+  phutro:"Công trình phụ trợ khác (Nhiệt điện/Trạm biến áp/Ống khói/Trạm bán lẻ)"
+};
+
+// Ma trận thẩm quyền thẩm định — sheet DM_THAM_QUYEN_THAM_DINH
+const DM_ROWS = [
+  ["Dự án thuộc lĩnh vực hàng hải (bến cảng, khu bến cảng, cầu cảng biển...)","Cơ quan chuyên môn về xây dựng thuộc BỘ XÂY DỰNG","Không mặc nhiên; chỉ áp dụng Hội đồng nếu thuộc khoản 2 Điều 33 và được thành lập","Điều 33 khoản 1 điểm b; Điều 34 NĐ 217/2026/NĐ-CP"],
+  ["Dự án: (i) quan trọng quốc gia do bộ/cơ quan trung ương là cơ quan chủ quản; (ii) do Quốc hội quyết định/chấp thuận CTĐT; (iii) do Thủ tướng Chính phủ giao thẩm định; (iv) thực hiện trên địa bàn từ 02 tỉnh/thành phố trở lên; hoặc (v) có công trình cấp đặc biệt","Cơ quan chuyên môn về xây dựng thuộc BỘ QUẢN LÝ CÔNG TRÌNH XÂY DỰNG CHUYÊN NGÀNH; đối với công trình dầu khí PV GAS thuộc phạm vi quản lý của Bộ Công Thương: BỘ CÔNG THƯƠNG","Riêng dự án quan trọng quốc gia và dự án do Quốc hội quyết định/chấp thuận CTĐT: CÓ THỂ thành lập Hội đồng; nếu thành lập thì Hội đồng thực hiện vai trò thẩm định BCNCKT. Các trường hợp khác: không mặc nhiên có Hội đồng.","Điều 32 khoản 2; Điều 33 khoản 2; Điều 34 NĐ 217/2026/NĐ-CP"],
+  ["Dự án đầu tư xây dựng công trình dầu khí/công nghiệp TRÊN BIỂN, nằm ngoài phạm vi quản lý của UBND cấp tỉnh","Cơ quan chuyên môn về xây dựng thuộc BỘ CÔNG THƯƠNG","Không mặc nhiên thành lập Hội đồng","Điều 33 khoản 1 điểm d NĐ 217/2026/NĐ-CP"],
+  ["Dự án trong KCN/KCX/KCNC/KKT, không thuộc trường hợp tại khoản 2 Điều 32","Ban Quản lý KCN/KCX/KCNC/KKT","Không bắt buộc thành lập Hội đồng","Điều 32 khoản 3 NĐ 217/2026/NĐ-CP"],
+  ["Dự án không thuộc các trường hợp trên, trong phạm vi 01 tỉnh/thành phố, ngoài KCN/KCX/KCNC/KKT; công trình công nghiệp/dầu khí","Cơ quan chuyên môn về xây dựng thuộc UBND cấp tỉnh; đối với công trình công nghiệp/dầu khí: SỞ CÔNG THƯƠNG","Không bắt buộc thành lập Hội đồng","Điều 32 khoản 5 NĐ 217/2026/NĐ-CP"],
+  ["Dự án trên địa bàn TP. Hà Nội hoặc TP. Hồ Chí Minh, theo điều kiện tại Điều 33 khoản 1 điểm e","Cơ quan chuyên môn về xây dựng thuộc UBND TP. Hà Nội/TP. Hồ Chí Minh","Không bắt buộc thành lập Hội đồng","Điều 33 khoản 1 điểm e NĐ 217/2026/NĐ-CP"],
+  ["Dự án chỉ yêu cầu lập Báo cáo kinh tế - kỹ thuật theo quy định pháp luật","Không thuộc trường hợp phải thẩm định BCNCKT tại cơ quan chuyên môn về xây dựng","Không áp dụng","Luật Xây dựng 2025 và NĐ 217/2026/NĐ-CP"]
+];
+
+// Lưu ý rủi ro — sheet LUU_Y_RUI_RO
+const RISKS = [
+  ["Xác định sai thẩm quyền chấp thuận chủ trương đầu tư","RỦI RO TRỌNG YẾU: xác định sai cấp thẩm quyền (Thủ tướng Chính phủ hay Chủ tịch UBND cấp tỉnh) có thể dẫn đến hồ sơ bị trả lại hoặc Quyết định CTĐT bị vô hiệu. Một dự án có thể đồng thời rơi vào nhiều khoản của Điều 24 (ví dụ tuyến ống vừa xin giao đất, vừa đi qua khu vực ảnh hưởng quốc phòng – an ninh) — cần rà soát TOÀN BỘ các trường hợp, không chỉ chọn 1 trường hợp thuận tiện nhất."],
+  ["Tuyến đường ống dẫn khí — đa tỉnh và hành lang an toàn","Nếu dự án đầu tư xây dựng trên địa bàn từ 02 tỉnh/thành phố trở lên thì thẩm quyền thẩm định BCNCKT chuyển lên cơ quan chuyên môn về xây dựng thuộc bộ quản lý công trình xây dựng chuyên ngành; đối với dự án dầu khí PV GAS thuộc phạm vi quản lý của Bộ Công Thương: Bộ Công Thương. Căn cứ Điều 32 khoản 2 NĐ 217/2026/NĐ-CP."],
+  ["Tuyến đường ống dẫn khí — cấp công trình theo đoạn tuyến","Cấp công trình của tuyến ống được xác định theo CÔNG TRÌNH/ĐOẠN CÓ CẤP CAO NHẤT trên toàn tuyến (ví dụ đoạn qua sông/biển có thể có cấp khác đoạn trên đất liền theo Mục 2.10.5.b TT 34/2026) — không được lấy cấp của đoạn tuyến \"thuận lợi\" để né thẩm quyền cấp cao hơn."],
+  ["Kho cảng chứa LNG — hai chế độ thẩm quyền song song","Dự án kho cảng LNG thường có 2 nhóm công trình chính với thẩm quyền thẩm định KHÁC NHAU: (i) Kho chứa khí hóa lỏng → theo hệ thống Công Thương (Bộ/Sở tùy cấp, phạm vi); (ii) Cầu cảng/bến cảng → theo hệ thống Bộ Xây dựng (lĩnh vực hàng hải, Điều 33.1.b NĐ 217/2026). Cần XÁC ĐỊNH RÕ CÔNG TRÌNH CHÍNH của dự án trước khi trình thẩm định để tránh trình sai cơ quan hoặc phải làm lại thủ tục."],
+  ["Kho cảng chứa LNG — quy tắc tăng cấp cho bể chứa khí hóa lỏng","Theo TT 34/2026/TT-BXD, kết cấu bể/kho chứa khí hóa lỏng (chất khí nguy hiểm) sau khi xác định cấp theo bảng thông thường phải TĂNG LÊN 01 CẤP, không thấp hơn Cấp II và không có Cấp đặc biệt. Bỏ sót quy tắc này dẫn đến xác định sai cấp công trình và sai thẩm quyền."],
+  ["Kho cảng chứa LNG — giao khu vực biển","Nếu có hạng mục cầu cảng, phao rót dầu/khí ngoài khơi, dự án có thể đồng thời thuộc diện \"đề nghị Nhà nước giao khu vực biển\" (Điều 24 Luật Đầu tư) — phát sinh thêm thủ tục giao khu vực biển theo pháp luật tài nguyên, môi trường biển và hải đảo, độc lập với thủ tục giao đất trên bờ."],
+  ["Dự án trong KCN/KKT — điều kiện áp dụng thẩm quyền Ban Quản lý","Thẩm quyền của Ban Quản lý KCN/KCX/KCNC/KKT theo Điều 25 khoản 4 Luật Đầu tư CHỈ áp dụng khi: (i) dự án PHÙ HỢP quy hoạch KCN/KKT đã được cấp có thẩm quyền phê duyệt; và (ii) dự án vốn dĩ thuộc thẩm quyền cấp TỈNH (không áp dụng nếu dự án thuộc thẩm quyền Thủ tướng/Quốc hội). Nếu dự án không phù hợp quy hoạch KCN/KKT đã duyệt, thẩm quyền vẫn thuộc Chủ tịch UBND cấp tỉnh, KHÔNG chuyển sang Ban Quản lý."],
+  ["Dự án trong KCN/KKT — thẩm định BCNCKT vẫn có thể thuộc Bộ","Không mặc định Ban Quản lý: theo Điều 32 khoản 3 NĐ 217/2026/NĐ-CP, Ban Quản lý thẩm định các dự án thuộc khoản 1 Điều 32 trên địa bàn quản lý, TRỪ dự án thuộc khoản 2 Điều 32."],
+  ["Hội đồng thẩm định — không đồng nhất với \"cơ quan Bộ\"","Theo khoản 2 Điều 33, đối với dự án quan trọng quốc gia và dự án do Quốc hội quyết định/chấp thuận CTĐT, Bộ quản lý công trình xây dựng chuyên ngành hoặc UBND cấp tỉnh được thành lập Hội đồng; theo khoản 1 Điều 34, Hội đồng thực hiện vai trò thẩm định BCNCKT của cơ quan chuyên môn về xây dựng. Việc thành lập thực hiện theo đề xuất của cơ quan chuyên môn về xây dựng."],
+  ["Giao đất/cho thuê đất và chuyển mục đích sử dụng đất — điều kiện khác nhau","\"Giao đất, cho thuê đất không qua đấu giá, đấu thầu\" và \"chuyển mục đích sử dụng đất\" tuy cùng một trường hợp tại Điều 24 nhưng có ĐIỀU KIỆN ÁP DỤNG và HỒ SƠ KHÁC NHAU (xem Điều 35 khoản 2–4 NĐ 96/2026) — đặc biệt lưu ý các trường hợp LOẠI TRỪ tại Điều 24 (ví dụ dự án của cá nhân không thuộc diện phải có văn bản chấp thuận, dự án hạ tầng cụm công nghiệp, dự án khai thác khoáng sản đấu giá...) và tại Điều 35 khoản 4 (dự án điện lực không phải làm thủ tục CTĐT theo pháp luật điện lực)."],
+  ["Giao đất / chuyển mục đích sử dụng đất — chuyển đất lúa, đất rừng","Nếu dự án đề xuất chuyển mục đích sử dụng đất trồng lúa, đất rừng phòng hộ, đất rừng đặc dụng hoặc chuyển mục đích sử dụng rừng, hồ sơ phải được lấy ý kiến thẩm định RIÊNG của Bộ Nông nghiệp và Môi trường (đối với dự án thuộc thẩm quyền Thủ tướng) hoặc cơ quan chuyên môn cấp tỉnh tương ứng — đây là bước thường bị bỏ sót làm kéo dài thời gian thẩm định."],
+  ["Phân biệt Phương án tổng thể GPMB và Phương án bồi thường chi tiết","Phương án tổng thể về bồi thường, hỗ trợ, tái định cư lập ở giai đoạn nghiên cứu khả thi (theo NĐ 217/2026) khác biệt về bản chất pháp lý với Phương án bồi thường chi tiết theo Luật Đất đai — không được đánh đồng hai loại tài liệu này khi lập hồ sơ."],
+  ["Vai trò của chủ đầu tư trong công tác GPMB","Chủ đầu tư dự án KHÔNG lập, thẩm định, phê duyệt phương án bồi thường — các chức năng này thuộc đơn vị thực hiện bồi thường và UBND cấp có thẩm quyền. Vai trò của chủ đầu tư là phối hợp và cam kết ứng vốn."],
+  ["Ký quỹ bảo đảm thực hiện dự án","Có 03 trường hợp được xem xét miễn/giảm nghĩa vụ ký quỹ: sự kiện bất khả kháng; chậm trễ do thủ tục hành chính; điều chỉnh dự án bắt buộc do thay đổi quy hoạch. Cần chủ động chuẩn bị hồ sơ chứng minh để được xem xét miễn trừ."],
+  ["Văn bản pháp luật mới ban hành năm 2025–2026","Luật Đầu tư 143/2025, Luật Xây dựng 135/2025, NĐ 96/2026, NĐ 217/2026, TT 34/2026, TT 55/2026 đều là văn bản mới ban hành, có khả năng phát sinh văn bản sửa đổi, hướng dẫn bổ sung. Cần kiểm tra hiệu lực và các văn bản sửa đổi (nếu có) tại Cổng thông tin điện tử Chính phủ, Công báo trước khi sử dụng chính thức."],
+  ["Doanh nghiệp nhà nước (PV GAS) — thủ tục nội bộ bổ sung","Ngoài trình tự pháp luật đầu tư/xây dựng chung, dự án của PV GAS còn phải tuân thủ trình tự quyết định đầu tư nội bộ theo Điều lệ doanh nghiệp và pháp luật về quản lý, sử dụng vốn nhà nước đầu tư vào sản xuất, kinh doanh tại doanh nghiệp (không thuộc phạm vi công cụ tra cứu này)."],
+  ["Giấy phép xây dựng — chưa được xây dựng đầy đủ trong công cụ này","Thẩm quyền cấp Giấy phép xây dựng theo cấp công trình (Điều 44 NĐ 217/2026) và giấy phép hoạt động cảng biển theo pháp luật hàng hải CHƯA được trích dẫn đầy đủ trong công cụ này — cần bổ sung khi triển khai giai đoạn thiết kế/cấp phép."]
+];
+
+/* ============================================================
+   TIỆN ÍCH
+   ============================================================ */
+const $ = (s,el=document)=>el.querySelector(s);
+const $$ = (s,el=document)=>Array.from(el.querySelectorAll(s));
+const esc = s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const fmt = n=>Number(n).toLocaleString("vi-VN",{maximumFractionDigits:3});
+
+// Chấp nhận "25.000" (nghìn kiểu VN), "1,5" (thập phân kiểu VN) và "1.5"
+function parseNum(str){
+  if(str==null) return null;
+  let s=String(str).trim().replace(/\s/g,"");
+  if(!s) return null;
+  if(/^\d{1,3}(\.\d{3})+(,\d+)?$/.test(s)) s=s.replace(/\./g,"").replace(",",".");
+  else if(/^\d+(,\d+)?$/.test(s)) s=s.replace(",",".");
+  else if(/^\d{1,3}(,\d{3})+(\.\d+)?$/.test(s)) s=s.replace(/,/g,"");
+  const n=Number(s);
+  return isFinite(n)&&n>=0 ? n : NaN;
+}
+const num = k=>{const n=parseNum(S[k]);return (n==null||isNaN(n))?null:n;};
+
+const CAPS = ["Cấp IV","Cấp III","Cấp II","Cấp I","Cấp đặc biệt"];
+const rank = c=>CAPS.indexOf(c);
+function maxCap(){let best=null;for(const c of arguments){if(c&&(best==null||rank(c)>rank(best)))best=c;}return best;}
+const capIorAbove = c=>c==="Cấp I"||c==="Cấp đặc biệt";
+
+/* ============================================================
+   TRẠNG THÁI
+   ============================================================ */
+const DEFAULT = {
+  ten:"", phamVi:"1tinh", viTri:"ngoai", phuHopQH:"co", loai:"", ctChinh:"", anhHuong:"co",
+  linhVuc:"", tmdt:"", qtqg:"khong",
+  khoCS:"", khoDT:"", khoCC:"", khoNH:"co",
+  kcCS:"", kcDT:"", kcCC:"", kcNH:"co", benCC:"", benDT:"", tau:"",
+  ongDK:"", ongVT:"", ongCD:"",
+  nmLoai:"gpp", nmCS:"",
+  ptOn:"khong", ndMW:"", tbaKV:"", flareH:"", tramBL:"khong",
+  step:0, maxStep:0
+};
+for(let i=1;i<=22;i++) DEFAULT["c"+i]="khong";
+const LS_KEY="pvgas_tracuu_v1";
+let S = Object.assign({},DEFAULT);
+try{const saved=JSON.parse(localStorage.getItem(LS_KEY)||"null");if(saved&&typeof saved==="object")S=Object.assign({},DEFAULT,saved);}catch(e){}
+function save(){try{localStorage.setItem(LS_KEY,JSON.stringify(S));}catch(e){}}
+
+/* ============================================================
+   TÍNH TOÁN
+   ============================================================ */
+function calcCTDT(){
+  const ticked=[];
+  for(let i=1;i<=22;i++) if(S["c"+i]==="co") ticked.push(i);
+  const dien = ticked.length>0;
+  const has = cap=>ticked.some(i=>CTDT_CAP_OF[i]===cap);
+  let cap=null;
+  if(has("QH")) cap="QH";
+  else if(has("TTG")) cap="TTG";
+  else if(has("TINH")){
+    if(S.phamVi==="lientinh") cap="LIENTINH";
+    else if(S.viTri==="trong"&&S.phuHopQH==="co") cap="BQL";
+    else cap="TINH";
+  }
+  const CAP_TXT = {
+    QH:"Quốc hội",
+    TTG:"Thủ tướng Chính phủ",
+    LIENTINH:"Chủ tịch UBND cấp tỉnh nơi nhà đầu tư lựa chọn nộp hồ sơ (khoản 11 Điều 35 NĐ 96/2026/NĐ-CP)",
+    BQL:"Ban Quản lý khu công nghiệp/khu chế xuất/khu công nghệ cao/khu kinh tế",
+    TINH:"Chủ tịch Ủy ban nhân dân cấp tỉnh"
+  };
+  const NHAN = {
+    QH:"Bộ Tài chính (tổng hợp hồ sơ trình Chính phủ báo cáo Quốc hội)",
+    TTG:"Bộ Tài chính",
+    LIENTINH:"Sở Tài chính của tỉnh do nhà đầu tư lựa chọn (điểm a khoản 11 Điều 35 NĐ 96/2026)",
+    BQL:"Ban Quản lý khu công nghiệp/khu chế xuất/khu công nghệ cao/khu kinh tế",
+    TINH:"Sở Tài chính"
+  };
+  const HAN = {
+    QH:"Theo chương trình kỳ họp Quốc hội",
+    TTG:"CHƯA XÁC MINH số ngày cụ thể — đối chiếu Điều 34 NĐ 96/2026/NĐ-CP",
+    LIENTINH:"Không có thời hạn cứng — phụ thuộc tiến độ lấy ý kiến TẤT CẢ các tỉnh liên quan",
+    BQL:TH.CTDT_TINH+" ngày làm việc (áp dụng tương ứng)",
+    TINH:TH.CTDT_TINH+" ngày làm việc kể từ khi hồ sơ hợp lệ"
+  };
+  return {ticked,dien,cap,
+    capTxt: cap?CAP_TXT[cap]:"Không áp dụng — dự án không thuộc diện chấp thuận CTĐT",
+    nhan: cap?NHAN[cap]:"Không áp dụng — dự án không thuộc diện chấp thuận CTĐT",
+    han: cap?HAN[cap]:"Không áp dụng"};
+}
+
+function calcNhom(){
+  if(S.qtqg==="co") return {nhom:"Dự án quan trọng quốc gia", nguong:"Thuộc tiêu chí Điều 8 Luật Đầu tư công (vốn đầu tư công ≥ 30.000 tỷ đồng hoặc tiêu chí đặc biệt khác) — với dự án vốn khác cần ý kiến cấp có thẩm quyền"};
+  const lv=LINH_VUC.find(x=>x.v===S.linhVuc);
+  const t=num("tmdt");
+  if(!lv||t==null) return {nhom:null,nguong:lv?nguongTxt(lv):""};
+  const nhom = t>=lv.a?"Nhóm A":t>=lv.b?"Nhóm B":"Nhóm C";
+  return {nhom, nguong:nguongTxt(lv)};
+}
+function nguongTxt(lv){
+  if(lv.a===0) return "Lĩnh vực này luôn là Nhóm A, không phân biệt tổng mức đầu tư";
+  return "Nhóm A: ≥ "+fmt(lv.a)+" tỷ đồng • Nhóm B: "+fmt(lv.b)+" – < "+fmt(lv.a)+" tỷ đồng • Nhóm C: < "+fmt(lv.b)+" tỷ đồng";
+}
+
+// Cấp công trình — TRACUUCAPCONGTRINH
+function tinhKho(cs,dt,cc,nh,tr,pre){
+  const c1 = cs==null?null: cs>NG.KHO_DACBIET?"Cấp đặc biệt": cs>=NG.KHO_CAPI?"Cấp I":"Cấp II";
+  const c2 = dt==null?null: dt>NG.BE_DT_CAPI?"Cấp I": dt>=NG.BE_DT_CAPII?"Cấp II": dt>=NG.BE_DT_CAPIII?"Cấp III":"Cấp IV";
+  const c3 = cc==null?null: cc>=NG.BE_CC_CAPI?"Cấp I": cc>NG.BE_CC_CAPII?"Cấp II": cc>=NG.BE_CC_CAPIII?"Cấp III":"Cấp IV";
+  const base = maxCap(c2,c3);
+  const adj = base==null?null: nh==="co" ? (rank(base)>=rank("Cấp II")?"Cấp I":"Cấp II") : base;
+  if(c1) tr.push([pre+"Theo mức độ công suất (tổng dung tích "+fmt(cs)+" nghìn m³)",c1]);
+  if(c2) tr.push([pre+"Theo kết cấu – dung tích bể lớn nhất "+fmt(dt)+" nghìn m³",c2]);
+  if(c3) tr.push([pre+"Theo kết cấu – chiều cao bể "+fmt(cc)+" m",c3]);
+  if(base&&nh==="co") tr.push([pre+"Kết cấu sau điều chỉnh (bể chứa khí hóa lỏng: +1 cấp, tối thiểu Cấp II)",adj]);
+  return maxCap(c1,adj);
+}
+function tinhCang(tr){
+  const h=num("benCC"), a=num("benDT"), t=num("tau");
+  const c1 = h==null?null: h>NG.BEN_CC_DACBIET?"Cấp đặc biệt": h>NG.BEN_CC_CAPI?"Cấp I": h>NG.BEN_CC_CAPII?"Cấp II": h>NG.BEN_CC_CAPIII?"Cấp III":"Cấp IV";
+  const c2 = a==null?null: a>=NG.BEN_DT_CAPI?"Cấp I": a>NG.BEN_DT_CAPII?"Cấp II": a>=NG.BEN_DT_CAPIII?"Cấp III":"Cấp IV";
+  const c3 = t==null?null: t>NG.TAU_DACBIET?"Cấp đặc biệt": t>NG.TAU_CAPI?"Cấp I": t>NG.TAU_CAPII?"Cấp II": t>NG.TAU_CAPIII?"Cấp III":"Cấp IV";
+  if(c1) tr.push(["Cảng – chiều cao bến "+fmt(h)+" m",c1]);
+  if(c2) tr.push(["Cảng – diện tích mặt bến "+fmt(a)+" nghìn m²",c2]);
+  if(c3) tr.push(["Cảng – tải trọng tàu "+fmt(t)+" nghìn DWT",c3]);
+  return maxCap(c1,c2,c3);
+}
+function tinhOng(tr){
+  const dk=num("ongDK"), cd=num("ongCD"), vt=S.ongVT;
+  const c1 = dk==null?null: dk>=NG.ONG_DK_CAPI?"Cấp I":"Cấp II";
+  const c2 = !vt?null: vt==="bien"?"Cấp I": vt==="song"?"Cấp II":"Cấp III";
+  const base = maxCap(c1,c2);
+  if(c1) tr.push(["Theo đường kính trong ống "+fmt(dk)+" mm",c1]);
+  if(c2) tr.push(["Theo vị trí xây dựng ("+({bien:"dưới biển",song:"dưới sông",dat:"trên đất liền"}[vt])+")",c2]);
+  if(base&&cd!=null&&cd<=NG.ONG_CD_GIAM){
+    const down = base==="Cấp I"?"Cấp II": base==="Cấp II"?"Cấp III":"Cấp IV";
+    tr.push(["Giảm 1 cấp do tổng chiều dài tuyến "+fmt(cd)+" km ≤ "+fmt(NG.ONG_CD_GIAM)+" km",down]);
+    return down;
+  }
+  return base;
+}
+function tinhNhaMay(tr){
+  const cs=num("nmCS");
+  if(cs==null) return null;
+  const gpp=S.nmLoai==="gpp";
+  const c = gpp ? (cs>=NG.NM_CBK_DACBIET?"Cấp đặc biệt":"Cấp I") : (cs>=NG.NM_LHD_DACBIET?"Cấp đặc biệt":"Cấp I");
+  tr.push([(gpp?"Nhà máy chế biến khí – "+fmt(cs)+" triệu m³ khí/ngày":"Nhà máy lọc hóa dầu – "+fmt(cs)+" triệu tấn/năm"),c]);
+  return c;
+}
+function tinhPhuTro(tr){
+  const mw=num("ndMW"), kv=num("tbaKV"), h=num("flareH");
+  const c1 = mw==null?null: mw>=NG.NDK_DACBIET?"Cấp đặc biệt": mw>=NG.NDK_CAPI?"Cấp I": mw>=NG.NDK_CAPII?"Cấp II":"Cấp III";
+  const c2 = kv==null?null: kv>=NG.TBA_DACBIET?"Cấp đặc biệt": kv>=NG.TBA_CAPI?"Cấp I": kv>=NG.TBA_CAPII?"Cấp II": kv>NG.TBA_CAPIII?"Cấp III":"Cấp IV";
+  const c3 = h==null?null: h>NG.FLARE_DACBIET?"Cấp đặc biệt": h>NG.FLARE_CAPI?"Cấp I": h>NG.FLARE_CAPII?"Cấp II": h>NG.FLARE_CAPIII?"Cấp III":"Cấp IV";
+  const c4 = S.tramBL==="co"?"Cấp III":null;
+  if(c1) tr.push(["Nhiệt điện đốt khí – tổ máy "+fmt(mw)+" MW",c1]);
+  if(c2) tr.push(["Trạm biến áp/đường dây – "+fmt(kv)+" kV",c2]);
+  if(c3) tr.push(["Ống khói/đuốc đốt/tháp công nghệ – cao "+fmt(h)+" m",c3]);
+  if(c4) tr.push(["Trạm chiết nạp/bán lẻ LPG-CNG (mọi quy mô)",c4]);
+  return maxCap(c1,c2,c3,c4);
+}
+function calcCap(){
+  const tr=[]; let main=null;
+  switch(S.loai){
+    case "kho": main=tinhKho(num("khoCS"),num("khoDT"),num("khoCC"),S.khoNH,tr,""); break;
+    case "khocang": main=maxCap(tinhKho(num("kcCS"),num("kcDT"),num("kcCC"),S.kcNH,tr,"Kho – "),tinhCang(tr)); break;
+    case "ong": main=tinhOng(tr); break;
+    case "nhamay": main=tinhNhaMay(tr); break;
+  }
+  let pt=null;
+  if(S.loai==="phutro"||(S.loai&&S.ptOn==="co")) pt=tinhPhuTro(tr);
+  return {cap:maxCap(main,pt), trace:tr};
+}
+
+function calcAll(){
+  const ct=calcCTDT(), nh=calcNhom(), cp=calcCap();
+  const cap=cp.cap, nhom=nh.nhom;
+  const qhLike = ct.cap==="QH"||nhom==="Dự án quan trọng quốc gia";
+
+  // Cơ quan thẩm định BCNCKT (Điều 32–35 NĐ 217/2026)
+  let tdKey, tdTxt, tdWhy;
+  if(S.anhHuong==="khong"){
+    tdKey="CDT";
+    tdTxt="Chủ đầu tư tự tổ chức thẩm định thiết kế (KHÔNG bắt buộc qua cơ quan chuyên môn về xây dựng nhà nước)";
+    tdWhy="Vì công trình không thuộc danh mục ảnh hưởng lớn đến an toàn, lợi ích cộng đồng (Phụ lục IV NĐ 217/2026/NĐ-CP).";
+  } else if(S.loai==="khocang"&&S.ctChinh==="cang"){
+    tdKey="BXD";
+    tdTxt="Cơ quan chuyên môn về xây dựng thuộc BỘ XÂY DỰNG (lĩnh vực hàng hải)";
+    tdWhy="Vì công trình chính của dự án kho cảng là cầu cảng/bến cảng — lĩnh vực hàng hải (Điều 33 khoản 1 điểm b NĐ 217/2026).";
+  } else {
+    const r=[];
+    if(cap==="Cấp đặc biệt") r.push("có công trình cấp đặc biệt");
+    if(S.phamVi==="lientinh") r.push("dự án thực hiện trên địa bàn từ 02 tỉnh/thành phố trở lên");
+    if(ct.cap==="QH") r.push("chủ trương đầu tư do Quốc hội quyết định/chấp thuận");
+    if(nhom==="Dự án quan trọng quốc gia") r.push("là dự án quan trọng quốc gia");
+    if(r.length){
+      tdKey="BCT";
+      tdTxt="Cơ quan chuyên môn về xây dựng thuộc BỘ CÔNG THƯƠNG";
+      tdWhy="Vì "+r.join("; ")+" (Điều 32 khoản 2 NĐ 217/2026).";
+    } else if(S.viTri==="trong"){
+      tdKey="BQL";
+      tdTxt="Ban Quản lý khu công nghiệp/khu chế xuất/khu công nghệ cao/khu kinh tế";
+      tdWhy="Vì dự án nằm trong KCN/KCX/KCNC/KKT và không thuộc trường hợp khoản 2 Điều 32 (Điều 32 khoản 3 NĐ 217/2026).";
+    } else {
+      tdKey="SCT";
+      tdTxt="Sở Công Thương (cơ quan chuyên môn về xây dựng thuộc UBND cấp tỉnh)";
+      tdWhy="Vì dự án trong 01 tỉnh/thành phố, ngoài KCN/KKT, không có công trình cấp đặc biệt (Điều 32 khoản 5 NĐ 217/2026).";
+    }
+  }
+
+  // Hội đồng thẩm định
+  let hdKey, hdTxt, hdWhy;
+  if(qhLike){
+    hdKey="COTHE";
+    hdTxt="CÓ THỂ thành lập Hội đồng thẩm định (không mặc nhiên)";
+    hdWhy="Áp dụng cho dự án quan trọng quốc gia/dự án do Quốc hội quyết định chủ trương đầu tư. Hội đồng do Bộ trưởng bộ quản lý công trình xây dựng chuyên ngành hoặc Chủ tịch UBND cấp tỉnh thành lập theo đề xuất của cơ quan chuyên môn về xây dựng; nếu được thành lập thì Hội đồng thực hiện vai trò thẩm định BCNCKT của cơ quan chuyên môn. Không ghi \"bắt buộc thành lập\" khi chưa có quyết định thành lập.";
+  } else if(tdKey==="CDT"){
+    hdKey="KHONG_AD"; hdTxt="Không áp dụng";
+    hdWhy="Chủ đầu tư tự tổ chức thẩm định, không qua cơ quan chuyên môn về xây dựng nhà nước.";
+  } else {
+    hdKey="KHONG_MN"; hdTxt="Không thành lập Hội đồng — cơ quan chuyên môn về xây dựng trực tiếp thẩm định";
+    hdWhy="Hội đồng chỉ được thành lập với dự án quan trọng quốc gia hoặc dự án do Quốc hội quyết định chủ trương đầu tư — không dựa vào phân loại Nhóm A/B/C.";
+  }
+  if(qhLike&&tdKey!=="CDT"){
+    tdWhy += " Nếu thành lập Hội đồng thẩm định (mục 5), Hội đồng thay thế vai trò thẩm định của cơ quan này.";
+  }
+
+  // Thời hạn thẩm định BCNCKT (Điều 37)
+  let tdHan=null, tdHanWhy="";
+  if(nhom==="Dự án quan trọng quốc gia"){tdHan="Không quá "+TH.QUOCGIA+" ngày";tdHanWhy="Dự án quan trọng quốc gia.";}
+  else if(nhom&&cap){
+    const hi=capIorAbove(cap);
+    const d = nhom==="Nhóm A"?(hi?TH.A_CAPI:TH.A_KHAC): nhom==="Nhóm B"?(hi?TH.B_CAPI:TH.B_KHAC):(hi?TH.C_CAPI:TH.C_KHAC);
+    tdHan="Không quá "+d+" ngày làm việc";
+    tdHanWhy=nhom+", công trình "+cap+(hi?" (Cấp I trở lên).":" (dưới Cấp I).");
+  }
+
+  const pheDuyet = "NGƯỜI QUYẾT ĐỊNH ĐẦU TƯ phê duyệt dự án/quyết định đầu tư xây dựng";
+  const pheDuyetWhy = "• Vốn doanh nghiệp PV GAS (không phải vốn đầu tư công): thường là Hội đồng quản trị/Tổng Giám đốc PV GAS theo Điều lệ và phân cấp Luật số 68/2025/QH15.\n• Vốn đầu tư công: người quyết định đầu tư xác định theo Điều 8–11 Luật Đầu tư công 58/2024/QH15 tương ứng "+(nhom||"nhóm dự án")+".\nCần xác định rõ nguồn vốn của dự án để áp dụng chính xác.";
+
+  return {ct,nh,cp,cap,nhom,qhLike,tdKey,tdTxt,tdWhy,hdKey,hdTxt,hdWhy,tdHan,tdHanWhy,pheDuyet,pheDuyetWhy};
+}
+
+/* ============================================================
+   GIAO DIỆN — HÀM DỰNG
+   ============================================================ */
+function seg(key,opts,cls){
+  return '<div class="seg '+(cls||"")+'" data-seg="'+key+'">'+opts.map(o=>
+    '<button type="button" data-v="'+o[0]+'">'+(o[3]?'<span class="ic">'+o[3]+'</span>':'')+'<span>'+esc(o[1])+(o[2]?'<small>'+esc(o[2])+'</small>':'')+'</span></button>').join("")+'</div>';
+}
+const YN=[["co","Có"],["khong","Không"]];
+function numFld(key,label,unit,ph){
+  return '<div class="fld"><label for="f_'+key+'">'+esc(label)+'</label><div class="inp"><input id="f_'+key+'" data-num="'+key+'" inputmode="decimal" autocomplete="off" placeholder="'+(ph||"Bỏ trống nếu không có")+'"><span class="u" data-unit="'+key+'">'+esc(unit)+'</span></div><div class="hint" data-hint="'+key+'"></div></div>';
+}
+
+const STEPS = ["Thông tin chung","Chủ trương đầu tư","Nhóm dự án","Cấp công trình","Kết quả"];
+
+function buildSteps(){
+  const h=[];
+  // ---- Bước 1
+  h.push('<div class="step" data-step="0">'+
+    '<h2>Bước 1 · Thông tin chung về dự án</h2><p class="lead">Chọn đặc điểm cơ bản của dự án. Các lựa chọn này quyết định cơ quan có thẩm quyền ở các bước sau.</p>'+
+    '<div class="q"><label for="f_ten">Tên dự án <span style="font-weight:400;color:var(--muted)">(không bắt buộc — để in kết quả)</span></label><input class="txt" id="f_ten" data-txt="ten" placeholder="Ví dụ: Kho cảng LNG ..."></div>'+
+    '<div class="q"><span class="ql">Loại / lĩnh vực công trình chính <span style="color:var(--danger)">*</span></span>'+seg("loai",LOAI.map(l=>[l.v,l.t,l.s,l.ic]),"cards")+'</div>'+
+    '<div class="q" data-show="loai=khocang"><span class="ql">Công trình chính của dự án kho cảng là gì? <span style="color:var(--danger)">*</span></span><p class="help">Theo Điều 33 khoản 3 NĐ 217/2026, phải xác định công trình chính trước khi kết luận cơ quan thẩm định: kho chứa đi theo hệ thống Công Thương, cầu cảng/bến cảng đi theo Bộ Xây dựng (hàng hải).</p>'+
+      seg("ctChinh",[["kho","Kho chứa khí","→ hệ thống Công Thương"],["cang","Cầu cảng / bến cảng","→ Bộ Xây dựng (hàng hải)"]])+'</div>'+
+    '<div class="q"><span class="ql">Phạm vi hành chính thực hiện dự án</span>'+seg("phamVi",[["1tinh","Trong 01 tỉnh/thành phố"],["lientinh","Liên tỉnh/thành phố","Từ 02 tỉnh trở lên"]])+'</div>'+
+    '<div class="q"><span class="ql">Vị trí thực hiện dự án</span>'+seg("viTri",[["ngoai","Ngoài KCN/KCX/KCNC/KKT"],["trong","Trong KCN/KCX/KCNC/KKT"]])+'</div>'+
+    '<div class="q" data-show="viTri=trong"><span class="ql">Dự án có phù hợp quy hoạch KCN/KKT đã được phê duyệt không?</span><p class="help">Ban Quản lý chỉ có thẩm quyền chấp thuận CTĐT khi dự án phù hợp quy hoạch KCN/KKT đã duyệt (Điều 25 khoản 4 Luật Đầu tư).</p>'+seg("phuHopQH",YN,"yn")+'</div>'+
+    '<div class="q"><span class="ql">Công trình có ảnh hưởng lớn đến an toàn, lợi ích cộng đồng không?</span><p class="help">Công trình Cấp II trở lên thường thuộc danh mục này (Phụ lục IV NĐ 217/2026/NĐ-CP). Nếu chọn "Không", chủ đầu tư tự tổ chức thẩm định.</p>'+seg("anhHuong",YN,"yn")+'</div>'+
+    '<div class="err" data-err="0"></div>'+
+    '<div class="nav"><span></span><button class="btn pri" data-next>Tiếp tục →</button></div></div>');
+
+  // ---- Bước 2
+  let g='';
+  CTDT_GROUPS.forEach(gr=>{
+    g+='<div class="grp"><div class="grp-h"><span>'+esc(gr.title)+'</span><span class="badge '+gr.badge+'">'+({QH:"Quốc hội",TTG:"Thủ tướng",TINH:"UBND tỉnh"}[gr.cap])+'</span></div>';
+    gr.items.forEach(it=>{
+      g+='<div class="ci" data-ci="'+it[0]+'"><div class="no">'+it[0]+'</div><div class="tx">'+esc(it[1])+(it[2]?'<div class="note">'+esc(it[2])+'</div>':'')+'<div class="sug" data-sug="'+it[0]+'" hidden>● Gợi ý: thường áp dụng cho loại công trình bạn đã chọn</div></div>'+
+        '<div class="tg" data-tg="c'+it[0]+'"><button type="button" class="y" data-v="co">Có</button><button type="button" class="n" data-v="khong">Không</button></div></div>';
+    });
+    g+='</div>';
+  });
+  h.push('<div class="step" data-step="1">'+
+    '<h2>Bước 2 · Diện chấp thuận chủ trương đầu tư</h2><p class="lead">Đối chiếu dự án với từng trường hợp tại Điều 24 Luật Đầu tư 143/2025/QH15 và chọn <b>Có</b> cho mọi trường hợp dự án thuộc. Nếu nhiều trường hợp cùng "Có", áp dụng thẩm quyền <b>cao nhất</b> (Quốc hội > Thủ tướng > UBND tỉnh/Ban Quản lý).</p>'+
+    g+
+    '<div class="live" id="live1"></div>'+
+    '<div class="nav"><button class="btn" data-prev>← Quay lại</button><button class="btn pri" data-next>Tiếp tục →</button></div></div>');
+
+  // ---- Bước 3
+  h.push('<div class="step" data-step="2">'+
+    '<h2>Bước 3 · Phân nhóm dự án</h2><p class="lead">Theo Điều 8–11 Luật Đầu tư công 58/2024/QH15 (sửa đổi bởi Luật 90/2025/QH15). Nhóm dự án dùng để xác định thời hạn thẩm định BCNCKT.</p>'+
+    '<div class="q"><span class="ql">Dự án có thuộc tiêu chí dự án quan trọng quốc gia không?</span>'+
+      '<details class="help" style="margin:0 0 10px"><summary style="cursor:pointer">Xem các tiêu chí (Điều 8 Luật Đầu tư công)</summary><ol style="margin:6px 0 0;padding-left:20px">'+QTQG_CRIT.map(c=>'<li>'+esc(c)+'</li>').join("")+'</ol></details>'+
+      seg("qtqg",YN,"yn")+'</div>'+
+    '<div data-show="qtqg=khong">'+
+    '<div class="q"><span class="ql">Lĩnh vực dự án <span style="color:var(--danger)">*</span></span>'+seg("linhVuc",LINH_VUC.map(l=>[l.v,l.t,l.a?"A ≥ "+fmt(l.a)+" • B ≥ "+fmt(l.b)+" tỷ":"Luôn là Nhóm A"]),"cards")+'</div>'+
+    '<div class="q"><div class="fld" style="max-width:420px"><label for="f_tmdt">Tổng mức đầu tư dự kiến <span style="color:var(--danger)">*</span></label><div class="inp"><input id="f_tmdt" data-num="tmdt" inputmode="decimal" autocomplete="off" placeholder="Ví dụ: 25.000"><span class="u">tỷ đồng</span></div><div class="hint" data-hint="tmdt"></div></div>'+
+      '<div class="chips" id="tmdtChips">'+[500,1000,2000,5000,10000,20000,30000].map(v=>'<button type="button" data-tmdt="'+v+'">'+fmt(v)+'</button>').join("")+'</div></div>'+
+    '</div>'+
+    '<div class="err" data-err="2"></div>'+
+    '<div class="live" id="live2"></div>'+
+    '<div class="nav"><button class="btn" data-prev>← Quay lại</button><button class="btn pri" data-next>Tiếp tục →</button></div></div>');
+
+  // ---- Bước 4
+  h.push('<div class="step" data-step="3">'+
+    '<h2>Bước 4 · Xác định cấp công trình</h2><p class="lead">Theo Thông tư 34/2026/TT-BXD. Nhập các thông số kỹ thuật bạn có — có thể bỏ trống tiêu chí không áp dụng. Cấp công trình là <b>cấp cao nhất</b> trong các tiêu chí.</p>'+
+    '<div class="block" data-show="loai=kho"><h3>🛢 Kho chứa khí hóa lỏng (LNG/LPG)</h3><p class="sub">Mục 1.2.4.6 và Mục 2.4 TT 34/2026 — lấy cấp cao nhất giữa mức độ công suất và kết cấu (đã điều chỉnh).</p><div class="grid2">'+
+      numFld("khoCS","Tổng dung tích chứa toàn kho theo công suất","nghìn m³")+numFld("khoDT","Dung tích bể chứa lớn nhất (theo kết cấu)","nghìn m³")+numFld("khoCC","Chiều cao kết cấu bể chứa lớn nhất","m")+'</div>'+
+      '<div class="q" style="padding-bottom:0"><span class="ql">Bể có chứa khí hóa lỏng / hóa chất nguy hiểm?</span><p class="help">"Có" = tăng thêm 1 cấp theo quy định. Với LNG/LPG luôn chọn Có.</p>'+seg("khoNH",YN,"yn")+'</div></div>'+
+    '<div class="block" data-show="loai=khocang"><h3>⚓ Kho cảng chứa khí (kho + cảng biển/cầu cảng)</h3><p class="sub">Phần kho (Mục 1.2.4.6, 2.4) và phần cảng (Mục 2.11.1, 1.4.5.1) áp dụng song song — lấy cấp cao nhất.</p>'+
+      '<h4>Phần kho chứa</h4><div class="grid2">'+numFld("kcCS","Tổng dung tích chứa toàn kho theo công suất","nghìn m³")+numFld("kcDT","Dung tích bể chứa lớn nhất (theo kết cấu)","nghìn m³")+numFld("kcCC","Chiều cao kết cấu bể chứa lớn nhất","m")+'</div>'+
+      '<div class="q" style="padding-bottom:0"><span class="ql">Bể có chứa khí hóa lỏng / hóa chất nguy hiểm?</span>'+seg("kcNH",YN,"yn")+'</div>'+
+      '<h4>Phần cảng biển / cầu cảng</h4><div class="grid2">'+numFld("benCC","Chiều cao bến cảng","m")+numFld("benDT","Diện tích mặt bến cảng","nghìn m²")+numFld("tau","Tải trọng tàu lớn nhất cập cảng","nghìn DWT")+'</div></div>'+
+    '<div class="block" data-show="loai=ong"><h3>〰 Tuyến đường ống dẫn khí</h3><p class="sub">Mục 2.10.5 TT 34/2026. Nếu tuyến có nhiều đoạn khác nhau, nhập thông số của ĐOẠN có yêu cầu cao nhất.</p><div class="grid2">'+
+      numFld("ongDK","Đường kính trong ống lớn nhất trên toàn tuyến","mm")+numFld("ongCD","Tổng chiều dài toàn tuyến","km")+'</div>'+
+      '<div class="q" style="padding-bottom:0"><span class="ql">Vị trí xây dựng đoạn có yêu cầu cao nhất</span>'+seg("ongVT",[["dat","Trên đất liền"],["song","Dưới sông"],["bien","Dưới biển"]])+'</div></div>'+
+    '<div class="block" data-show="loai=nhamay"><h3>🏭 Nhà máy chế biến khí / lọc hóa dầu</h3><p class="sub">Mục 1.2.4.3 (chế biến khí) hoặc Mục 1.2.4.2 (lọc hóa dầu) TT 34/2026.</p>'+
+      '<div class="q" style="padding-top:0"><span class="ql">Loại nhà máy</span>'+seg("nmLoai",[["gpp","Chế biến khí (GPP)"],["lhd","Lọc hóa dầu"]])+'</div><div class="grid2">'+numFld("nmCS","Công suất","triệu m³ khí/ngày")+'</div></div>'+
+    '<div class="q" data-show="loai=kho,khocang,ong,nhamay" style="margin-top:14px;border-top:0"><span class="ql">Dự án có công trình phụ trợ cần xét cấp không?</span><p class="help">Nhiệt điện đốt khí, trạm biến áp/đường dây nội bộ, ống khói/đuốc đốt, trạm chiết nạp/bán lẻ. Nếu có cấp cao hơn công trình chính sẽ được tính vào.</p>'+seg("ptOn",YN,"yn")+'</div>'+
+    '<div class="block" data-show="loai=phutro|ptOn=co"><h3>⚡ Công trình phụ trợ</h3><p class="sub">Mục 1.2.5.1.b, 1.2.5.11, 2.2.1, 1.2.5.12 TT 34/2026. Chỉ nhập hạng mục dự án có.</p><div class="grid2">'+
+      numFld("ndMW","Nhiệt điện đốt khí — công suất tổ máy","MW")+numFld("tbaKV","Trạm biến áp/đường dây nội bộ — điện áp","kV")+numFld("flareH","Ống khói/đuốc đốt/tháp công nghệ — chiều cao","m")+'</div>'+
+      '<div class="q" style="padding-bottom:0"><span class="ql">Có trạm chiết nạp / bán lẻ LPG-CNG?</span><p class="help">Mọi quy mô đều là Cấp III.</p>'+seg("tramBL",YN,"yn")+'</div></div>'+
+    '<div class="err" data-err="3"></div>'+
+    '<div class="live" id="live3"></div>'+
+    '<div class="nav"><button class="btn" data-prev>← Quay lại</button><button class="btn pri" data-next>Xem kết quả →</button></div></div>');
+
+  // ---- Bước 5
+  h.push('<div class="step" data-step="4"><div id="result"></div>'+
+    '<div class="nav"><button class="btn" data-prev>← Sửa dữ liệu</button><button class="btn" data-reset>↺ Tra cứu dự án khác</button></div></div>');
+
+  $("#steps").innerHTML=h.join("");
+}
+
+/* ============================================================
+   KIỂM TRA DỮ LIỆU TỪNG BƯỚC
+   ============================================================ */
+function stepErrors(i){
+  const e=[];
+  if(i===0){
+    if(!S.loai) e.push("Chọn loại / lĩnh vực công trình chính.");
+    if(S.loai==="khocang"&&!S.ctChinh) e.push("Chọn công trình chính của dự án kho cảng (kho chứa hay cầu cảng).");
+  }
+  if(i===2&&S.qtqg!=="co"){
+    if(!S.linhVuc) e.push("Chọn lĩnh vực dự án.");
+    const t=parseNum(S.tmdt);
+    if(t==null) e.push("Nhập tổng mức đầu tư dự kiến.");
+    else if(isNaN(t)) e.push("Tổng mức đầu tư chưa đúng định dạng số.");
+  }
+  if(i===3){
+    if(!calcCap().cap) e.push("Nhập ít nhất một thông số kỹ thuật để xác định cấp công trình.");
+  }
+  return e;
+}
+function firstInvalid(){for(let i=0;i<4;i++) if(stepErrors(i).length) return i; return -1;}
+
+/* ============================================================
+   CẬP NHẬT GIAO DIỆN
+   ============================================================ */
+function evalShow(expr){
+  return expr.split("|").some(cl=>{const [k,v]=cl.split("=");return v.split(",").includes(S[k]);});
+}
+function renderStepper(){
+  $("#stepper").innerHTML=STEPS.map((t,i)=>{
+    const cls=(i===S.step?"on":"")+(i<S.step||i<=S.maxStep&&i!==S.step&&!stepErrors(i).length&&i<4?" done":"");
+    return '<button class="stp '+cls+'" data-go="'+i+'"'+(i>S.maxStep?" disabled":"")+'><span class="n">'+(i<S.step?"✓":i+1)+'</span><span class="t">'+t+'</span></button>';
+  }).join("");
+}
+function v(x,pend){return x?'<div class="v">'+esc(x)+'</div>':'<div class="v pend">'+(pend||"Chưa xác định")+'</div>';}
+function renderSummary(R){
+  $("#sum").innerHTML='<h3>Kết quả tạm tính</h3>'+
+    '<div class="sr"><div class="k">Loại công trình</div>'+v(S.loai?LOAI_FULL[S.loai]:null,"Chưa chọn")+'</div>'+
+    '<div class="sr"><div class="k">Diện chấp thuận CTĐT</div>'+v(R.ct.dien?"Có":"Không thuộc diện")+'</div>'+
+    '<div class="sr"><div class="k">Thẩm quyền chấp thuận CTĐT</div>'+v(R.ct.cap?R.ct.capTxt:"Không áp dụng")+'</div>'+
+    '<div class="sr"><div class="k">Nhóm dự án</div>'+v(R.nhom)+'</div>'+
+    '<div class="sr"><div class="k">Cấp công trình</div>'+v(R.cap)+'</div>'+
+    '<div class="sr"><div class="k">Cơ quan thẩm định BCNCKT</div>'+v(S.loai&&(S.loai!=="khocang"||S.ctChinh)?R.tdTxt:null)+'</div>'+
+    '<div class="sr"><div class="k">Thời hạn thẩm định BCNCKT</div>'+v(R.tdHan)+'</div>';
+}
+function renderLive(R){
+  // Bước 2
+  const l1=$("#live1");
+  if(l1){
+    const tk=R.ct.ticked;
+    l1.innerHTML='<div class="lbl">Kết quả bước 2</div><div class="val">'+(R.ct.dien?"Thuộc diện chấp thuận CTĐT":"Không thuộc diện chấp thuận CTĐT")+'</div>'+
+      '<div class="sm">'+(R.ct.dien?"Thẩm quyền: <b>"+esc(R.ct.capTxt)+"</b><br>Các trường hợp đã chọn: "+tk.join(", "):"Theo Điều 24, dự án không thuộc diện phải chấp thuận chủ trương đầu tư (vẫn cần rà soát điều kiện/thủ tục khác theo pháp luật chuyên ngành nếu có).")+'</div>';
+  }
+  const l2=$("#live2");
+  if(l2){
+    l2.innerHTML='<div class="lbl">Kết quả phân nhóm</div><div class="val">'+(R.nhom?esc(R.nhom):"Chưa đủ dữ liệu")+'</div>'+(R.nh.nguong?'<div class="sm">'+esc(R.nh.nguong)+'</div>':'');
+  }
+  const l3=$("#live3");
+  if(l3){
+    const tr=R.cp.trace;
+    l3.innerHTML='<div class="lbl">Cấp công trình</div><div class="val">'+(R.cap?esc(R.cap):"Chưa đủ dữ liệu")+'</div>'+
+      (tr.length?'<table class="tr">'+tr.map(t=>'<tr><td>'+esc(t[0])+'</td><td>'+esc(t[1])+'</td></tr>').join("")+'</table>':'<div class="sm">Nhập thông số ở trên để xem cách tính từng tiêu chí.</div>');
+  }
+}
+function syncControls(){
+  $$("[data-seg]").forEach(el=>{const k=el.dataset.seg;$$("button",el).forEach(b=>b.classList.toggle("on",S[k]===b.dataset.v));});
+  $$("[data-tg]").forEach(el=>{const k=el.dataset.tg;$$("button",el).forEach(b=>b.classList.toggle("on",S[k]===b.dataset.v));el.closest(".ci").classList.toggle("yes",S[k]==="co");});
+  $$("[data-show]").forEach(el=>{el.hidden=!evalShow(el.dataset.show);});
+  const sug=SUGGEST[S.loai]||[];
+  $$("[data-sug]").forEach(el=>{el.hidden=!sug.includes(+el.dataset.sug);});
+  const u=$('[data-unit="nmCS"]'); if(u) u.textContent=S.nmLoai==="gpp"?"triệu m³ khí/ngày":"triệu tấn/năm";
+  $$("[data-hint]").forEach(el=>{
+    const k=el.dataset.hint, n=parseNum(S[k]);
+    el.classList.toggle("bad",n!=null&&isNaN(n));
+    el.textContent = n==null?"": isNaN(n)?"Số chưa hợp lệ — ví dụ: 1.500 hoặc 2,5": "Hiểu là: "+fmt(n);
+  });
+}
+function update(){
+  const R=calcAll();
+  syncControls();
+  renderLive(R);
+  renderSummary(R);
+  renderStepper();
+  if(S.step===4) renderResult(R);
+  save();
+  return R;
+}
+function showStep(i){
+  S.step=i; if(i>S.maxStep) S.maxStep=i;
+  $$(".step").forEach(el=>{el.hidden=+el.dataset.step!==i;});
+  $$("[data-err]").forEach(el=>el.classList.remove("on"));
+  update();
+  window.scrollTo({top:0,behavior:"smooth"});
+}
+
+/* ============================================================
+   KẾT QUẢ
+   ============================================================ */
+function warnings(R){
+  const w=[];
+  if(R.ct.cap==="TTG") w.push(["⚠","Thời hạn chấp thuận CTĐT thuộc thẩm quyền Thủ tướng Chính phủ chưa được xác minh số ngày cụ thể — cần đối chiếu Điều 34 NĐ 96/2026/NĐ-CP bản gốc."]);
+  if(R.ct.cap==="LIENTINH") w.push(["⚠","Dự án liên tỉnh: nhà đầu tư được lựa chọn tỉnh nộp hồ sơ (nơi có phần lớn diện tích đất/công trình chính/phần lớn hoạt động dự án); Chủ tịch UBND tỉnh đó lấy ý kiến các tỉnh liên quan và chỉ chấp thuận khi TẤT CẢ các tỉnh đồng ý (khoản 11 Điều 35 NĐ 96/2026)."]);
+  if(S.viTri==="trong"&&S.phuHopQH!=="co"&&R.ct.dien) w.push(["⚠","Dự án trong KCN/KKT nhưng không phù hợp quy hoạch đã duyệt: thẩm quyền chấp thuận CTĐT thuộc Chủ tịch UBND cấp tỉnh, KHÔNG chuyển sang Ban Quản lý."]);
+  if(S.viTri==="trong"&&R.tdKey==="BCT") w.push(["ℹ","Dự án trong KCN/KKT nhưng thuộc khoản 2 Điều 32 NĐ 217/2026, nên thẩm định BCNCKT thuộc Bộ, không phải Ban Quản lý."]);
+  if(S.loai==="khocang"){
+    w.push(["⚠","Kho cảng có hai chế độ thẩm quyền song song: kho chứa → hệ thống Công Thương; cầu cảng/bến cảng → Bộ Xây dựng (hàng hải). Kết quả đang tính theo công trình chính là "+(S.ctChinh==="cang"?"cầu cảng/bến cảng":"kho chứa")+" — cần xác nhận lại công trình chính trước khi trình."]);
+    if(S.c14!=="co") w.push(["ℹ","Nếu có hạng mục cầu cảng, phao rót ngoài khơi, dự án có thể thuộc diện \"đề nghị Nhà nước giao khu vực biển\" (trường hợp 14) — phát sinh thêm thủ tục giao khu vực biển."]);
+  }
+  if(S.loai==="ong"){
+    w.push(["ℹ","Cấp tuyến ống được xác định theo đoạn có cấp cao nhất trên toàn tuyến (Mục 2.10.5.b TT 34/2026) — không lấy cấp của đoạn \"thuận lợi\"."]);
+    const cd=num("ongCD"); if(cd!=null&&cd<=NG.ONG_CD_GIAM) w.push(["⚠","Quy tắc giảm 1 cấp cho tuyến ≤ 1 km áp dụng chung cho nhóm đường ống/cống/hào kỹ thuật (Mục 2.10) — đề nghị đối chiếu bản gốc để xác nhận áp dụng đúng cho Mục 2.10.5."]);
+  }
+  if(R.ct.ticked.includes(12)) w.push(["ℹ","Giao đất/cho thuê đất không qua đấu giá, đấu thầu và chuyển mục đích sử dụng đất có điều kiện áp dụng và hồ sơ khác nhau (Điều 35 khoản 2–4 NĐ 96/2026); lưu ý các trường hợp loại trừ."]);
+  if(R.ct.ticked.some(i=>[2,3].includes(i))) w.push(["⚠","Chuyển mục đích đất lúa/đất rừng: hồ sơ phải lấy ý kiến thẩm định riêng của Bộ Nông nghiệp và Môi trường — bước thường bị bỏ sót."]);
+  w.push(["ℹ","Người phê duyệt dự án phụ thuộc NGUỒN VỐN (vốn doanh nghiệp PV GAS hay vốn đầu tư công) — cần xác định rõ trước khi áp dụng."]);
+  return w;
+}
+function renderResult(R){
+  const d=new Date();
+  const dt=d.toLocaleDateString("vi-VN");
+  const ctNA=!R.ct.dien;
+  const items=[
+    ["Cơ quan tiếp nhận hồ sơ đề nghị chấp thuận CTĐT",R.ct.nhan,R.ct.dien?"Theo cấp thẩm quyền chấp thuận CTĐT đã xác định ở mục 3.":"Không có trường hợp nào tại Điều 24 được chọn.","Điều 32 khoản 6 NĐ 96/2026/NĐ-CP"],
+    ["Thời hạn giải quyết tham khảo – chấp thuận CTĐT",R.ct.han,"","Điều 35 NĐ 96/2026/NĐ-CP"],
+    ["Cơ quan/cấp có thẩm quyền chấp thuận CTĐT",R.ct.capTxt,R.ct.dien?"Dự án thuộc trường hợp "+R.ct.ticked.join(", ")+" (Điều 24); áp dụng thẩm quyền cao nhất.":"","Điều 25 Luật Đầu tư 143/2025/QH15"],
+    ["Cơ quan chủ trì thẩm định BCNCKT / thiết kế tại BCNCKT",R.tdTxt,R.tdWhy,"Điều 32–35 NĐ 217/2026/NĐ-CP"],
+    ["Cơ chế Hội đồng thẩm định BCNCKT",R.hdTxt,R.hdWhy,"Điều 27 Luật XD 2025; Điều 33 khoản 2, Điều 34 NĐ 217/2026/NĐ-CP"],
+    ["Thời hạn giải quyết tham khảo – thẩm định BCNCKT",R.tdHan||"Chưa xác định — kiểm tra Nhóm dự án/Cấp công trình",R.tdHanWhy+(R.tdKey==="CDT"?" Áp dụng khi thẩm định tại cơ quan chuyên môn về xây dựng.":""),"Điều 37 NĐ 217/2026/NĐ-CP"],
+    ["Người/cấp có thẩm quyền phê duyệt dự án, quyết định đầu tư",R.pheDuyet,R.pheDuyetWhy,"Điều 39 NĐ 217/2026/NĐ-CP"]
+  ];
+  const html=[];
+  html.push('<div class="res-head"><div><h2 style="margin:0">Kết quả tra cứu</h2><div class="lead" style="margin:2px 0 0">'+(S.ten?"<b>"+esc(S.ten)+"</b> • ":"")+'Ngày tra cứu: '+dt+'</div></div>'+
+    '<div class="acts"><button class="btn sm" data-copy>📋 Sao chép</button><button class="btn sm pri" data-print>🖨 In / Lưu PDF</button></div></div>');
+  html.push('<div class="pills">'+
+    '<div class="pill">Loại công trình<b>'+esc(LOAI_FULL[S.loai]||"—")+'</b></div>'+
+    '<div class="pill">Nhóm dự án<b>'+esc(R.nhom||"—")+'</b></div>'+
+    '<div class="pill">Cấp công trình<b>'+esc(R.cap||"—")+'</b></div>'+
+    '<div class="pill">Phạm vi<b>'+(S.phamVi==="lientinh"?"Liên tỉnh":"01 tỉnh")+" • "+(S.viTri==="trong"?"Trong KCN/KKT":"Ngoài KCN/KKT")+'</b></div></div>');
+  // Sơ đồ trình tự
+  html.push('<div class="flow">'+
+    '<div class="ph'+(ctNA?" na":"")+'"><div class="pn">Giai đoạn 1</div><div class="pt">Chấp thuận chủ trương đầu tư</div><div class="pv">'+
+      (ctNA?'<div>Không thuộc diện — bỏ qua giai đoạn này</div>':'<div>📥 Nộp hồ sơ: <b>'+esc(R.ct.nhan)+'</b></div><div>✅ Chấp thuận: <b>'+esc(R.ct.capTxt)+'</b></div><div>⏱ '+esc(R.ct.han)+'</div>')+'</div></div>'+
+    '<div class="ar">➜</div>'+
+    '<div class="ph"><div class="pn">Giai đoạn 2</div><div class="pt">Thẩm định BCNCKT</div><div class="pv"><div>🏛 <b>'+esc(R.tdTxt)+'</b></div>'+(R.hdKey==="COTHE"?'<div>👥 Có thể thành lập Hội đồng thẩm định</div>':'')+'<div>⏱ '+esc(R.tdHan||"Chưa xác định")+'</div></div></div>'+
+    '<div class="ar">➜</div>'+
+    '<div class="ph"><div class="pn">Giai đoạn 3</div><div class="pt">Phê duyệt dự án</div><div class="pv"><div>✍ <b>Người quyết định đầu tư</b></div><div>Tùy nguồn vốn: HĐQT/TGĐ PV GAS (vốn doanh nghiệp) hoặc theo Luật Đầu tư công</div></div></div>'+
+  '</div>');
+  html.push('<div class="rlist">'+items.map((it,i)=>
+    '<div class="ri"><div class="rn">'+(i+1)+'</div><div><div class="rt">'+esc(it[0])+'</div><div class="rv">'+esc(it[1])+'</div>'+
+    (it[2]?'<div class="why">'+esc(it[2]).replace(/\n/g,"<br>")+'</div>':'')+'<span class="cc">📖 '+esc(it[3])+'</span></div></div>').join("")+'</div>');
+  html.push('<h3 style="margin:24px 0 0">Lưu ý</h3><div class="warns">'+warnings(R).map(x=>'<div class="wn'+(x[0]==="ℹ"?" info":"")+'"><span class="wi">'+x[0]+'</span><span>'+esc(x[1])+'</span></div>').join("")+
+    '<div class="wn"><span class="wi">⚠</span><span><b>Đây là công cụ sàng lọc/tra cứu nhanh.</b> Trước khi trình hồ sơ chính thức, phải đối chiếu đầy đủ hồ sơ dự án, công trình chính, cấp công trình, phạm vi đầu tư, các trường hợp đặc thù tại Điều 32–34 NĐ 217/2026/NĐ-CP và bản gốc các văn bản pháp luật.</span></div></div>');
+  // Dữ liệu đầu vào
+  const inRows=[
+    ["Tên dự án",S.ten||"—"],["Loại công trình chính",LOAI_FULL[S.loai]||"—"],
+    ...(S.loai==="khocang"?[["Công trình chính",S.ctChinh==="cang"?"Cầu cảng / bến cảng":"Kho chứa khí"]]:[]),
+    ["Phạm vi hành chính",S.phamVi==="lientinh"?"Liên tỉnh/thành phố":"Trong 01 tỉnh/thành phố"],
+    ["Vị trí",S.viTri==="trong"?"Trong KCN/KCX/KCNC/KKT"+(S.phuHopQH==="co"?" (phù hợp quy hoạch)":" (không phù hợp quy hoạch)"):"Ngoài KCN/KCX/KCNC/KKT"],
+    ["Ảnh hưởng an toàn, lợi ích cộng đồng",S.anhHuong==="co"?"Có":"Không"],
+    ["Trường hợp Điều 24 đã chọn",R.ct.ticked.length?R.ct.ticked.join(", "):"Không có"],
+    ["Dự án quan trọng quốc gia",S.qtqg==="co"?"Có":"Không"],
+    ...(S.qtqg!=="co"?[["Lĩnh vực",(LINH_VUC.find(x=>x.v===S.linhVuc)||{}).t||"—"],["Tổng mức đầu tư",num("tmdt")!=null?fmt(num("tmdt"))+" tỷ đồng":"—"]]:[]),
+    ...R.cp.trace.map(t=>["Cấp: "+t[0],t[1]])
+  ];
+  html.push('<details class="inputs-sum" open><summary>Dữ liệu đầu vào đã dùng</summary><table class="kv">'+inRows.map(r=>'<tr><td>'+esc(r[0])+'</td><td>'+esc(r[1])+'</td></tr>').join("")+'</table></details>');
+  $("#result").innerHTML=html.join("");
+  $("#result").dataset.text = items.map((it,i)=>(i+1)+". "+it[0]+": "+it[1]+" ["+it[3]+"]").join("\n");
+}
+function copyResult(btn){
+  const R=calcAll();
+  const head="KẾT QUẢ TRA CỨU THẨM QUYỀN DỰ ÁN"+(S.ten?" — "+S.ten:"")+"\nNgày: "+new Date().toLocaleDateString("vi-VN")+
+    "\nLoại công trình: "+(LOAI_FULL[S.loai]||"—")+" | Nhóm: "+(R.nhom||"—")+" | Cấp: "+(R.cap||"—")+"\n\n";
+  const txt=head+$("#result").dataset.text+"\n\nLưu ý: Công cụ sàng lọc/tra cứu nhanh — cần đối chiếu văn bản gốc trước khi trình hồ sơ chính thức.";
+  const done=()=>{const o=btn.textContent;btn.textContent="✓ Đã sao chép";setTimeout(()=>btn.textContent=o,1600);};
+  const fallback=()=>{const ta=document.createElement("textarea");ta.value=txt;document.body.appendChild(ta);ta.select();try{document.execCommand("copy");done();}catch(e){}ta.remove();};
+  if(navigator.clipboard&&navigator.clipboard.writeText) navigator.clipboard.writeText(txt).then(done,fallback); else fallback();
+}
+
+/* ============================================================
+   CÁC TRANG THAM CHIẾU
+   ============================================================ */
+function buildRefs(){
+  // Bảng ngưỡng
+  let h='<h2>Bảng ngưỡng và thời hạn</h2><p class="lead">Các giá trị app đang dùng để tính toán. Nguồn: Thông tư 34/2026/TT-BXD, NĐ 96/2026/NĐ-CP, NĐ 217/2026/NĐ-CP, Luật Đầu tư công 58/2024/QH15.</p>';
+  h+='<h3>Ngưỡng phân nhóm dự án (Điều 9–11 Luật Đầu tư công)</h3><div class="tbl-wrap"><table class="ref-t"><tr><th>Lĩnh vực</th><th>Nhóm A</th><th>Nhóm B</th><th>Nhóm C</th></tr>'+
+    LINH_VUC.map(l=>l.a?'<tr><td>'+esc(l.t)+'</td><td class="num">≥ '+fmt(l.a)+' tỷ</td><td class="num">'+fmt(l.b)+' – < '+fmt(l.a)+' tỷ</td><td class="num">< '+fmt(l.b)+' tỷ</td></tr>':'<tr><td>'+esc(l.t)+'</td><td colspan="3">Không phân biệt TMĐT (luôn là Nhóm A)</td></tr>').join("")+'</table></div>';
+  h+='<h3>Thời hạn giải quyết</h3><div class="tbl-wrap"><table class="ref-t"><tr><th>Nội dung</th><th>Giá trị</th><th>Căn cứ</th></tr>'+
+    TH_ROWS.map(r=>'<tr><td>'+esc(r[0])+'</td><td class="num">'+r[1]+' '+esc(r[2])+'</td><td>'+esc(r[3])+'</td></tr>').join("")+'</table></div>';
+  h+='<h3>Ngưỡng cấp công trình (Thông tư 34/2026/TT-BXD)</h3><input class="txt search" id="ngSearch" placeholder="🔍 Lọc nhanh: ví dụ bể, cảng, ống, kV..."><div id="ngTables">';
+  NG_GROUPS.forEach(g=>{
+    h+='<div class="ng-g"><h3 style="font-size:15px">'+esc(g.title)+'</h3><div class="tbl-wrap"><table class="ref-t"><tr><th>Điều kiện áp dụng</th><th>Giá trị</th><th>Căn cứ</th></tr>'+
+      g.rows.map(r=>'<tr class="ng-r"><td>'+esc(r[1])+'</td><td class="num">'+fmt(r[2])+' '+esc(r[3])+'</td><td>'+esc(r[4])+'</td></tr>').join("")+'</table></div></div>';
+  });
+  h+='<div class="ng-g"><h3 style="font-size:15px">I. Trạm chiết nạp / bán lẻ LPG-CNG (Mục 1.2.5.12)</h3><div class="tbl-wrap"><table class="ref-t"><tr><th>Điều kiện áp dụng</th><th>Giá trị</th><th>Căn cứ</th></tr><tr class="ng-r"><td>Mọi quy mô</td><td class="num">Cấp III</td><td>Mục 1.2.5.12 TT 34/2026</td></tr></table></div></div>';
+  h+='</div><div class="note-box">Quy tắc chung: cấp công trình là <b>cấp cao nhất</b> trong các tiêu chí. Bể chứa khí hóa lỏng/hóa chất nguy hiểm: cấp kết cấu tăng thêm 01 cấp, tối thiểu Cấp II, không có Cấp đặc biệt.</div>';
+  $("#v-ng").innerHTML=h;
+
+  // Quy tắc thẩm định
+  $("#v-qt").innerHTML='<h2>Quy tắc thẩm quyền thẩm định BCNCKT</h2><p class="lead">Ma trận sàng lọc thẩm quyền thẩm định Báo cáo nghiên cứu khả thi — dùng để đối chiếu, không thay thế rà soát hồ sơ dự án.</p>'+
+    '<div class="tbl-wrap"><table class="ref-t" style="min-width:760px"><tr><th style="width:32%">Điều kiện áp dụng</th><th style="width:26%">Cơ quan chủ trì thẩm định</th><th>Cơ chế Hội đồng thẩm định</th><th style="width:16%">Căn cứ</th></tr>'+
+    DM_ROWS.map(r=>'<tr><td>'+esc(r[0])+'</td><td><b>'+esc(r[1])+'</b></td><td>'+esc(r[2])+'</td><td>'+esc(r[3])+'</td></tr>').join("")+'</table></div>'+
+    '<div class="note-box"><b>Nguyên tắc Hội đồng:</b> Hội đồng không phải là một cấp thẩm quyền độc lập song song với cơ quan chuyên môn. Theo Điều 34 khoản 1, Hội đồng do Bộ trưởng bộ quản lý công trình xây dựng chuyên ngành hoặc Chủ tịch UBND cấp tỉnh thành lập đối với các dự án thuộc khoản 2 Điều 33 để thực hiện vai trò thẩm định BCNCKT của cơ quan chuyên môn về xây dựng. Việc thành lập thực hiện theo đề xuất của cơ quan chuyên môn về xây dựng (Điều 34 khoản 2).</div>'+
+    '<h3>Nguyên tắc đọc kết quả</h3><ol><li>Điều 32 NĐ 217/2026 xác định thẩm quyền theo phạm vi/điều kiện; Điều 33 quy định một số trường hợp đặc thù.</li><li>Hội đồng chỉ được thành lập đối với trường hợp Điều 33 khoản 2 và khi có quyết định thành lập; khi thành lập, Hội đồng thực hiện vai trò thẩm định của cơ quan chuyên môn về xây dựng.</li><li>Dự án kho cảng LNG phải xác định công trình chính theo Điều 33 khoản 3 trước khi kết luận.</li></ol>'+
+    '<h3>Thứ tự app áp dụng để xác định cơ quan thẩm định</h3><ol>'+
+    '<li>Công trình <b>không</b> ảnh hưởng lớn đến an toàn, lợi ích cộng đồng → Chủ đầu tư tự tổ chức thẩm định.</li>'+
+    '<li>Kho cảng có công trình chính là cầu cảng/bến cảng → Bộ Xây dựng (hàng hải).</li>'+
+    '<li>Cấp đặc biệt, hoặc liên tỉnh, hoặc Quốc hội quyết định CTĐT, hoặc dự án quan trọng quốc gia → Bộ Công Thương.</li>'+
+    '<li>Trong KCN/KCX/KCNC/KKT → Ban Quản lý.</li>'+
+    '<li>Còn lại → Sở Công Thương.</li></ol>';
+
+  // Rủi ro
+  $("#v-rr").innerHTML='<h2>Lưu ý và rủi ro pháp lý</h2><p class="lead">Các điểm rủi ro khi triển khai dự án hạ tầng khí — tuyến ống, kho cảng LNG, KCN/KKT, đất đai. Bấm vào từng mục để xem chi tiết.</p>'+
+    '<input class="txt search" id="rrSearch" placeholder="🔍 Tìm: đất, cảng, hội đồng, ký quỹ..."><div class="risk">'+
+    RISKS.map((r,i)=>'<details class="rr"'+(i===0?" open":"")+'><summary>'+esc(r[0])+'</summary><p>'+esc(r[1])+'</p></details>').join("")+'</div>';
+
+  // Hướng dẫn
+  $("#v-hd").innerHTML='<h2>Hướng dẫn sử dụng</h2><p class="lead">Công cụ giúp xác định nhanh thẩm quyền chấp thuận chủ trương đầu tư, thẩm định Báo cáo nghiên cứu khả thi (BCNCKT) và phê duyệt dự án cho các dự án hạ tầng khí của PV GAS.</p>'+
+    '<div class="card panel"><h3 style="margin-top:0">Các bước tra cứu</h3><ol>'+
+    '<li><b>Thông tin chung:</b> chọn loại công trình chính, phạm vi hành chính, vị trí (trong/ngoài KCN), mức ảnh hưởng an toàn cộng đồng.</li>'+
+    '<li><b>Chủ trương đầu tư:</b> đánh dấu "Có" cho mọi trường hợp tại Điều 24 Luật Đầu tư mà dự án thuộc. Các mục có gợi ý màu cam là trường hợp thường gặp với loại công trình bạn đã chọn.</li>'+
+    '<li><b>Nhóm dự án:</b> chọn lĩnh vực và nhập tổng mức đầu tư (tỷ đồng) — app tự phân Nhóm A/B/C hoặc dự án quan trọng quốc gia.</li>'+
+    '<li><b>Cấp công trình:</b> nhập các thông số kỹ thuật có sẵn; app tính cấp cho từng tiêu chí và lấy cấp cao nhất.</li>'+
+    '<li><b>Kết quả:</b> xem 7 kết luận kèm lý do và căn cứ pháp lý; có thể <b>In / Lưu PDF</b> hoặc <b>Sao chép</b> để dán vào văn bản.</li></ol>'+
+    '<p style="margin-bottom:0">💡 Cột "Kết quả tạm tính" bên phải cập nhật ngay khi bạn thay đổi lựa chọn. Dữ liệu được tự động lưu trên trình duyệt của bạn, mở lại file vẫn còn.</p>'+
+    '<p style="margin-bottom:0">💡 Cách nhập số: <b>25.000</b> hoặc <b>25000</b> (hai mươi lăm nghìn), <b>2,5</b> hoặc <b>2.5</b> (hai phẩy năm). Dòng "Hiểu là" bên dưới ô nhập cho biết app đã đọc số thế nào.</p></div>'+
+    '<h3>Các điểm chưa xác minh đầy đủ</h3><div class="warns">'+
+    '<div class="wn"><span class="wi">⚠</span><span>Thời hạn chấp thuận CTĐT cho trường hợp <b>Thủ tướng Chính phủ</b>: chưa xác minh được số ngày cụ thể — cần đối chiếu Điều 34 NĐ 96/2026/NĐ-CP bản gốc.</span></div>'+
+    '<div class="wn"><span class="wi">⚠</span><span><b>Người phê duyệt dự án</b> phụ thuộc nguồn vốn: vốn doanh nghiệp PV GAS → thẩm quyền nội bộ (HĐQT/TGĐ theo Luật 68/2025); vốn đầu tư công → theo Luật Đầu tư công 58/2024/QH15 tương ứng Nhóm A/B/C.</span></div>'+
+    '<div class="wn"><span class="wi">⚠</span><span>Quy tắc giảm 1 cấp cho tuyến ống ≤ 1 km lấy từ Mục 2.10 (chung cho đường ống/cống/hào) — cần đối chiếu riêng cho Mục 2.10.5.</span></div>'+
+    '<div class="wn"><span class="wi">⚠</span><span>Đề nghị đối chiếu bản gốc Luật Đầu tư 143/2025/QH15, NĐ 96/2026/NĐ-CP, NĐ 217/2026/NĐ-CP, Luật Đầu tư công 58/2024/QH15, Thông tư 34/2026/TT-BXD trước khi dùng cho hồ sơ chính thức.</span></div></div>'+
+    '<h3>Căn cứ pháp lý</h3><div class="tbl-wrap"><table class="ref-t"><tr><th>Văn bản</th><th>Nội dung sử dụng trong app</th></tr>'+
+    '<tr><td>Luật Đầu tư 143/2025/QH15</td><td>Điều 24 (diện chấp thuận CTĐT), Điều 25 (thẩm quyền chấp thuận)</td></tr>'+
+    '<tr><td>Nghị định 96/2026/NĐ-CP</td><td>Điều 32 khoản 6 (cơ quan tiếp nhận), Điều 35 (thời hạn, dự án liên tỉnh)</td></tr>'+
+    '<tr><td>Luật Xây dựng 135/2025/QH15</td><td>Điều 27 (Hội đồng thẩm định)</td></tr>'+
+    '<tr><td>Nghị định 217/2026/NĐ-CP</td><td>Điều 32–35 (thẩm quyền thẩm định BCNCKT), Điều 37 (thời hạn), Điều 39 (phê duyệt), Phụ lục IV</td></tr>'+
+    '<tr><td>Thông tư 34/2026/TT-BXD</td><td>Phân cấp công trình (Mục 1.2.4, 1.2.5, 1.4.5, 2.2, 2.4, 2.10, 2.11)</td></tr>'+
+    '<tr><td>Luật Đầu tư công 58/2024/QH15 (sửa đổi bởi Luật 90/2025/QH15)</td><td>Điều 8–11 (dự án quan trọng quốc gia, Nhóm A/B/C)</td></tr></table></div>';
+}
+
+/* ============================================================
+   SỰ KIỆN
+   ============================================================ */
+function bind(){
+  document.addEventListener("click",e=>{
+    const t=e.target.closest("button,[data-go]");
+    if(!t) return;
+    if(t.closest("#tabs")&&t.dataset.view){
+      $$("#tabs button").forEach(b=>b.classList.toggle("on",b===t));
+      $$(".view").forEach(v=>v.classList.toggle("on",v.id===t.dataset.view));
+      window.scrollTo({top:0});
+      return;
+    }
+    const sg=t.closest("[data-seg]");
+    if(sg&&t.dataset.v){
+      const k=sg.dataset.seg; S[k]=t.dataset.v;
+      if(k==="loai"&&S.loai!=="khocang") S.ctChinh="";
+      update(); return;
+    }
+    const tg=t.closest("[data-tg]");
+    if(tg&&t.dataset.v){S[tg.dataset.tg]=t.dataset.v;update();return;}
+    if(t.dataset.tmdt){S.tmdt=fmt(+t.dataset.tmdt);$("#f_tmdt").value=S.tmdt;update();return;}
+    if(t.hasAttribute("data-next")){
+      const errs=stepErrors(S.step);
+      const box=$('[data-err="'+S.step+'"]');
+      if(errs.length){ if(box){box.innerHTML=errs.map(esc).join("<br>");box.classList.add("on");box.scrollIntoView({behavior:"smooth",block:"center"});} return; }
+      if(S.step===3){const fi=firstInvalid(); if(fi>=0){showStep(fi);const b=$('[data-err="'+fi+'"]');if(b){b.innerHTML=stepErrors(fi).map(esc).join("<br>");b.classList.add("on");}return;}}
+      showStep(S.step+1); return;
+    }
+    if(t.hasAttribute("data-prev")){showStep(Math.max(0,S.step-1));return;}
+    if(t.dataset.go!=null&&!t.disabled){
+      const i=+t.dataset.go;
+      if(i===4){const fi=firstInvalid(); if(fi>=0){showStep(fi);const b=$('[data-err="'+fi+'"]');if(b){b.innerHTML=stepErrors(fi).map(esc).join("<br>");b.classList.add("on");}return;}}
+      showStep(i); return;
+    }
+    if(t.hasAttribute("data-print")){window.print();return;}
+    if(t.hasAttribute("data-copy")){copyResult(t);return;}
+    if(t.hasAttribute("data-reset")){
+      if(!confirm("Xóa toàn bộ dữ liệu đã nhập để tra cứu dự án khác?")) return;
+      S=Object.assign({},DEFAULT); fillInputs(); showStep(0); return;
+    }
+  });
+  document.addEventListener("input",e=>{
+    const el=e.target;
+    if(el.dataset.num){S[el.dataset.num]=el.value;update();}
+    else if(el.dataset.txt){S[el.dataset.txt]=el.value;save();}
+    else if(el.id==="ngSearch"){
+      const q=el.value.trim().toLowerCase();
+      $$(".ng-g").forEach(g=>{let any=false;$$(".ng-r",g).forEach(r=>{const ok=!q||(g.querySelector("h3").textContent+" "+r.textContent).toLowerCase().includes(q);r.hidden=!ok;any=any||ok;});g.hidden=!any;});
+    } else if(el.id==="rrSearch"){
+      const q=el.value.trim().toLowerCase();
+      $$(".rr").forEach(d=>{const ok=!q||d.textContent.toLowerCase().includes(q);d.hidden=!ok;if(q&&ok)d.open=true;});
+    }
+  });
+}
+function fillInputs(){
+  $$("[data-num]").forEach(el=>{el.value=S[el.dataset.num]||"";});
+  $$("[data-txt]").forEach(el=>{el.value=S[el.dataset.txt]||"";});
+}
+
+buildSteps();
+buildRefs();
+bind();
+fillInputs();
+showStep(Math.min(S.step||0,4));
+})();
+</script>
+</body>
+</html>
