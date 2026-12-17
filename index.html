@@ -653,18 +653,19 @@ const capIorAbove = c=>c==="Cấp I"||c==="Cấp đặc biệt";
    TRẠNG THÁI
    ============================================================ */
 const DEFAULT = {
-  ten:"", phamVi:"1tinh", viTri:"ngoai", phuHopQH:"co", loai:"", ctChinh:"", anhHuong:"co",
+  ten:"", phamVi:"", viTri:"", phuHopQH:"", loai:"", ctChinh:"", anhHuong:"",
   linhVuc:"", tmdt:"",
-  khoCS:"", khoDT:"", khoCC:"", khoNH:"co",
-  kcCS:"", kcDT:"", kcCC:"", kcNH:"co", benCC:"", benDT:"", tau:"",
+  khoCS:"", khoDT:"", khoCC:"", khoNH:"",
+  kcCS:"", kcDT:"", kcCC:"", kcNH:"", benCC:"", benDT:"", tau:"",
   ongDK:"", ongVT:"", ongCD:"",
-  nmLoai:"gpp", nmCS:"",
-  ptOn:"khong", ndMW:"", tbaKV:"", flareH:"", tramBL:"khong",
+  nmLoai:"", nmCS:"",
+  ptOn:"", ndMW:"", tbaKV:"", flareH:"", tramBL:"",
   pdocs:false,
   step:0, maxStep:0
 };
-for(let i=1;i<=22;i++) DEFAULT["c"+i]="khong";
-const LS_KEY="pvgas_tracuu_v1";
+for(let i=1;i<=22;i++) DEFAULT["c"+i]="";
+const LS_KEY="pvgas_tracuu_v2";
+try{localStorage.removeItem("pvgas_tracuu_v1");}catch(e){}
 let S = Object.assign({},DEFAULT);
 try{const saved=JSON.parse(localStorage.getItem(LS_KEY)||"null");if(saved&&typeof saved==="object")S=Object.assign({},DEFAULT,saved);}catch(e){}
 function save(){try{localStorage.setItem(LS_KEY,JSON.stringify(S));}catch(e){}}
@@ -907,6 +908,8 @@ function buildSteps(){
   h.push('<div class="step" data-step="1">'+
     '<h2>Bước 2 · Diện chấp thuận chủ trương đầu tư</h2><p class="lead">Đối chiếu dự án với từng trường hợp tại Điều 24 Luật Đầu tư 143/2025/QH15 và chọn <b>Có</b> cho mọi trường hợp dự án thuộc. Nếu nhiều trường hợp cùng "Có", áp dụng thẩm quyền <b>cao nhất</b> (Quốc hội > Thủ tướng > UBND tỉnh/Ban Quản lý).</p>'+
     g+
+    '<div class="nav" style="margin-top:14px;justify-content:flex-start"><button type="button" class="btn sm" data-allno>Chọn "Không" cho các trường hợp chưa trả lời</button></div>'+
+    '<div class="err" data-err="1"></div>'+
     '<div class="live" id="live1"></div>'+
     '<div class="nav"><button class="btn" data-prev>← Quay lại</button><button class="btn pri" data-next>Tiếp tục →</button></div></div>');
 
@@ -960,6 +963,14 @@ function stepErrors(i){
   if(i===0){
     if(!S.loai) e.push("Chọn loại / lĩnh vực công trình chính.");
     if(S.loai==="khocang"&&!S.ctChinh) e.push("Chọn công trình chính của dự án kho cảng (kho chứa hay cầu cảng).");
+    if(!S.phamVi) e.push("Chọn phạm vi hành chính thực hiện dự án.");
+    if(!S.viTri) e.push("Chọn vị trí thực hiện dự án (trong/ngoài KCN/KCX/KCNC/KKT).");
+    if(S.viTri==="trong"&&!S.phuHopQH) e.push("Chọn dự án có phù hợp quy hoạch KCN/KKT đã được phê duyệt hay không.");
+    if(!S.anhHuong) e.push("Chọn công trình có ảnh hưởng lớn đến an toàn, lợi ích cộng đồng hay không.");
+  }
+  if(i===1){
+    const miss=[];for(let k=1;k<=22;k++) if(!S["c"+k]) miss.push(k);
+    if(miss.length) e.push("Chưa trả lời Có/Không cho "+miss.length+" trường hợp tại Điều 24: "+miss.join(", ")+".");
   }
   if(i===2&&calcCTDT().cap!=="QH"){
     if(!S.linhVuc) e.push("Chọn lĩnh vực dự án.");
@@ -968,6 +979,11 @@ function stepErrors(i){
     else if(isNaN(t)) e.push("Tổng mức đầu tư chưa đúng định dạng số.");
   }
   if(i===3){
+    if(S.loai==="kho"&&!S.khoNH) e.push("Chọn bể có chứa khí hóa lỏng/hóa chất nguy hiểm hay không (phần kho chứa).");
+    if(S.loai==="khocang"&&!S.kcNH) e.push("Chọn bể có chứa khí hóa lỏng/hóa chất nguy hiểm hay không (phần kho chứa).");
+    if(S.loai==="nhamay"&&!S.nmLoai) e.push("Chọn loại nhà máy (chế biến khí hoặc lọc hóa dầu).");
+    if(["kho","khocang","ong","nhamay"].includes(S.loai)&&!S.ptOn) e.push("Chọn dự án có công trình phụ trợ cần xét cấp hay không.");
+    if((S.loai==="phutro"||S.ptOn==="co")&&!S.tramBL) e.push("Chọn có trạm chiết nạp/bán lẻ LPG-CNG hay không.");
     if(!calcCap().cap) e.push("Nhập ít nhất một thông số kỹ thuật để xác định cấp công trình.");
   }
   return e;
@@ -990,11 +1006,11 @@ function v(x,pend){return x?'<div class="v">'+esc(x)+'</div>':'<div class="v pen
 function renderSummary(R){
   $("#sum").innerHTML='<h3>Kết quả tạm tính</h3>'+
     '<div class="sr"><div class="k">Loại công trình</div>'+v(S.loai?LOAI_FULL[S.loai]:null,"Chưa chọn")+'</div>'+
-    '<div class="sr"><div class="k">Diện chấp thuận CTĐT</div>'+v(R.ct.dien?"Có":"Không thuộc diện")+'</div>'+
+    '<div class="sr"><div class="k">Diện chấp thuận CTĐT</div>'+v(R.ct.dien?"Có":(stepErrors(1).length?null:"Không thuộc diện"))+'</div>'+
     '<div class="sr"><div class="k">Thẩm quyền chấp thuận CTĐT</div>'+v(R.ct.cap?R.ct.capTxt:"Không áp dụng")+'</div>'+
     '<div class="sr"><div class="k">Nhóm dự án</div>'+v(R.nhom)+'</div>'+
     '<div class="sr"><div class="k">Cấp công trình</div>'+v(R.cap)+'</div>'+
-    '<div class="sr"><div class="k">Cơ quan thẩm định BCNCKT</div>'+v(S.loai&&(S.loai!=="khocang"||S.ctChinh)?R.tdTxt:null)+'</div>'+
+    '<div class="sr"><div class="k">Cơ quan thẩm định BCNCKT</div>'+v(!stepErrors(0).length?R.tdTxt:null)+'</div>'+
     '<div class="sr"><div class="k">Thời hạn thẩm định BCNCKT</div>'+v(R.tdHan)+'</div>';
 }
 function renderLive(R){
@@ -1002,8 +1018,12 @@ function renderLive(R){
   const l1=$("#live1");
   if(l1){
     const tk=R.ct.ticked;
+    let chua=0;for(let k=1;k<=22;k++) if(!S["c"+k]) chua++;
+    if(chua){l1.innerHTML='<div class="lbl">Kết quả bước 2</div><div class="val">Chưa đủ dữ liệu</div><div class="sm">Còn '+chua+'/22 trường hợp chưa trả lời Có/Không.</div>';}
+    else{
     l1.innerHTML='<div class="lbl">Kết quả bước 2</div><div class="val">'+(R.ct.dien?"Thuộc diện chấp thuận CTĐT":"Không thuộc diện chấp thuận CTĐT")+'</div>'+
       '<div class="sm">'+(R.ct.dien?"Thẩm quyền: <b>"+esc(R.ct.capTxt)+"</b><br>Các trường hợp đã chọn: "+tk.join(", "):"Theo Điều 24, dự án không thuộc diện phải chấp thuận chủ trương đầu tư (vẫn cần rà soát điều kiện/thủ tục khác theo pháp luật chuyên ngành nếu có).")+'</div>';
+    }
   }
   const l2=$("#live2");
   if(l2){
@@ -1022,7 +1042,7 @@ function syncControls(){
   $$("[data-show]").forEach(el=>{el.hidden=!evalShow(el.dataset.show);});
   const sug=SUGGEST[S.loai]||[];
   $$("[data-sug]").forEach(el=>{el.hidden=!sug.includes(+el.dataset.sug);});
-  const u=$('[data-unit="nmCS"]'); if(u) u.textContent=S.nmLoai==="gpp"?"triệu m³ khí/ngày":"triệu tấn/năm";
+  const u=$('[data-unit="nmCS"]'); if(u) u.textContent=S.nmLoai==="lhd"?"triệu tấn/năm":"triệu m³ khí/ngày";
   $$("[data-hint]").forEach(el=>{
     const k=el.dataset.hint, n=parseNum(S[k]);
     el.classList.toggle("bad",n!=null&&isNaN(n));
@@ -1344,7 +1364,7 @@ function buildRefs(){
     '<li><b>Nhóm dự án:</b> chọn lĩnh vực và nhập tổng mức đầu tư (tỷ đồng) - app tự phân Nhóm A/B/C; dự án do Quốc hội chấp thuận CTĐT được xác định tự động từ Bước 2.</li>'+
     '<li><b>Cấp công trình:</b> nhập các thông số kỹ thuật có sẵn; app tính cấp cho từng tiêu chí và lấy cấp cao nhất.</li>'+
     '<li><b>Kết quả:</b> xem 7 kết luận kèm lý do và căn cứ pháp lý; có thể <b>In / Lưu PDF</b> hoặc <b>Sao chép</b> để dán vào văn bản.</li><li><b>Nội dung hồ sơ:</b> bấm nút <b>📑 Nội dung hồ sơ</b> tại từng giai đoạn để xem nội dung Đề xuất dự án đầu tư, nội dung thẩm định, nội dung Quyết định chấp thuận chủ trương đầu tư; nội dung Báo cáo nghiên cứu khả thi, nội dung thẩm định của cơ quan chuyên môn và của người quyết định đầu tư; nội dung Quyết định phê duyệt dự án. Bấm vào căn cứ để mở văn bản gốc. Đánh dấu <b>In kèm nội dung hồ sơ</b> để đưa vào Phiếu kết quả. Tab <b>📑 Hồ sơ giai đoạn</b> tra cứu toàn bộ, không phụ thuộc dự án.</li></ol>'+
-    '<p style="margin-bottom:0">💡 Cột "Kết quả tạm tính" bên phải cập nhật ngay khi bạn thay đổi lựa chọn. Dữ liệu được tự động lưu trên trình duyệt của bạn, mở lại file vẫn còn.</p>'+
+    '<p style="margin-bottom:0">💡 Cột "Kết quả tạm tính" bên phải cập nhật ngay khi bạn thay đổi lựa chọn. Các câu hỏi không có lựa chọn sẵn, người dùng phải tự khai báo từng mục. Dữ liệu đã nhập được tự động lưu trên trình duyệt của bạn; bấm \"Tra cứu dự án khác\" ở bước Kết quả để xóa.</p>'+
     '<p style="margin-bottom:0">💡 Cách nhập số: <b>25.000</b> hoặc <b>25000</b> (hai mươi lăm nghìn), <b>2,5</b> hoặc <b>2.5</b> (hai phẩy năm). Dòng "Hiểu là" bên dưới ô nhập cho biết app đã đọc số thế nào.</p></div>'+
     '<h3>Các điểm chưa xác minh đầy đủ</h3><div class="warns">'+
     '<div class="wn"><span class="wi">⚠</span><span><b>Người quyết định đầu tư</b>: xác định theo Luật Doanh nghiệp, Điều lệ và Quy chế phân cấp đầu tư nội bộ của PV GAS; app không tự tính theo giá trị tài sản.</span></div>'+
@@ -1390,6 +1410,7 @@ function bind(){
       if(S.step===3){const fi=firstInvalid(); if(fi>=0){showStep(fi);const b=$('[data-err="'+fi+'"]');if(b){b.innerHTML=stepErrors(fi).map(esc).join("<br>");b.classList.add("on");}return;}}
       showStep(S.step+1); return;
     }
+    if(t.hasAttribute("data-allno")){for(let k=1;k<=22;k++) if(!S["c"+k]) S["c"+k]="khong";update();return;}
     if(t.hasAttribute("data-prev")){showStep(Math.max(0,S.step-1));return;}
     if(t.dataset.go!=null&&!t.disabled){
       const i=+t.dataset.go;
