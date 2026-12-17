@@ -330,12 +330,12 @@ a.sd-cite:hover{border-color:var(--primary)}
       </div>
     </div>
     <nav class="tabs" id="tabs">
-      <button data-view="v-wiz" class="on">🔎 Tra cứu</button>
-      <button data-view="v-ng">📏 Bảng ngưỡng</button>
-      <button data-view="v-qt">🏛 Quy tắc thẩm định</button>
-      <button data-view="v-hs">📑 Hồ sơ giai đoạn</button>
-      <button data-view="v-rr">⚠ Lưu ý rủi ro</button>
-      <button data-view="v-hd">❓ Hướng dẫn</button>
+      <button data-view="v-wiz" class="on">Tra cứu</button>
+      <button data-view="v-ng">Bảng ngưỡng</button>
+      <button data-view="v-qt">Quy tắc thẩm định</button>
+      <button data-view="v-hs">Hồ sơ giai đoạn</button>
+      <button data-view="v-rr">Lưu ý rủi ro</button>
+      <button data-view="v-hd">Hướng dẫn</button>
     </nav>
   </div>
 </header>
@@ -456,28 +456,28 @@ const CTDT_GROUPS = [
   {cap:"TINH", title:"Nhóm 3 - Thẩm quyền Chủ tịch UBND cấp tỉnh", badge:"b-tinh", items:[
     [10,"Dự án tái định cư từ 10.000 đến dưới 20.000 người ở miền núi, từ 20.000 đến dưới 50.000 người ở vùng khác"],
     [11,"Dự án tại khu vực bảo vệ I, II của di tích quốc gia, di tích quốc gia đặc biệt (trừ khu vực bảo vệ I của di tích quốc gia đặc biệt thuộc di sản thế giới)"],
-    [12,"Dự án có đề nghị Nhà nước giao đất, cho thuê đất KHÔNG qua đấu giá quyền sử dụng đất, KHÔNG qua đấu thầu lựa chọn nhà đầu tư; hoặc có đề nghị CHUYỂN MỤC ĐÍCH sử dụng đất","★ Thường gặp nhất với dự án kho LNG/LPG, tuyến ống"],
+    [12,"Dự án có đề nghị Nhà nước giao đất, cho thuê đất KHÔNG qua đấu giá quyền sử dụng đất, KHÔNG qua đấu thầu lựa chọn nhà đầu tư; hoặc có đề nghị CHUYỂN MỤC ĐÍCH sử dụng đất","Thường gặp với dự án kho LNG/LPG, tuyến ống"],
     [13,"Dự án có đề nghị giao đất, cho thuê đất, chuyển mục đích sử dụng đất tại khu vực CÓ ẢNH HƯỞNG đến quốc phòng, an ninh"],
-    [14,"Dự án có đề nghị Nhà nước GIAO KHU VỰC BIỂN","★ Áp dụng cho hạng mục cầu cảng/bến cảng/phao rót của kho cảng LNG"],
+    [14,"Dự án có đề nghị Nhà nước GIAO KHU VỰC BIỂN","Thường áp dụng cho hạng mục cầu cảng/bến cảng/phao rót của kho cảng LNG"],
     [15,"Dự án xây dựng nhà ở (để bán, cho thuê, cho thuê mua), khu đô thị không phân biệt quy mô, khi nhà đầu tư có quyền sử dụng đất qua thỏa thuận hoặc đang có quyền sử dụng đất"],
     [16,"Dự án tại khu vực hạn chế phát triển hoặc nội đô lịch sử của đô thị loại đặc biệt"],
     [17,"Dự án xây dựng và kinh doanh sân gôn (golf), trừ sân gôn thuộc dự án nhà ở/khu đô thị giao đất qua đấu giá/đấu thầu"],
     [18,"Dự án xây dựng và kinh doanh kết cấu hạ tầng khu công nghiệp, khu chế xuất, khu công nghệ số tập trung"],
-    [19,"Dự án đầu tư xây dựng mới bến cảng, khu bến cảng thuộc cảng biển đặc biệt, cảng biển loại I","★ Hạng mục cảng của kho cảng LNG"],
+    [19,"Dự án đầu tư xây dựng mới bến cảng, khu bến cảng thuộc cảng biển đặc biệt, cảng biển loại I","Thường áp dụng cho hạng mục cảng của kho cảng LNG"],
     [20,"Dự án đầu tư xây dựng mới cảng hàng không, sân bay; đường cất hạ cánh; nhà ga hành khách quốc tế; nhà ga hàng hóa ≥ 1 triệu tấn/năm"],
     [21,"Dự án đầu tư mới kinh doanh vận chuyển hành khách bằng đường hàng không"],
-    [22,"Dự án đầu tư CHẾ BIẾN DẦU KHÍ","★ Áp dụng trực tiếp cho nhà máy chế biến khí/lọc hóa dầu của PV GAS"]]}
+    [22,"Dự án đầu tư CHẾ BIẾN DẦU KHÍ","Áp dụng trực tiếp cho nhà máy chế biến khí/lọc hóa dầu của PV GAS"]]}
 ];
 const CTDT_CAP_OF = {};
 CTDT_GROUPS.forEach(g=>g.items.forEach(it=>{CTDT_CAP_OF[it[0]]=g.cap;}));
 const SUGGEST = {kho:[12], khocang:[12,14,19], ong:[12], nhamay:[12,22], phutro:[12]};
 
 const LOAI = [
-  {v:"kho", ic:"🛢", t:"Kho chứa khí hóa lỏng", s:"LNG / LPG"},
-  {v:"khocang", ic:"⚓", t:"Kho cảng chứa khí", s:"Kho + cảng biển/cầu cảng"},
-  {v:"ong", ic:"〰", t:"Tuyến đường ống dẫn khí", s:"Trên bờ / dưới sông / dưới biển"},
-  {v:"nhamay", ic:"🏭", t:"Nhà máy chế biến khí / lọc hóa dầu", s:"GPP, lọc hóa dầu"},
-  {v:"phutro", ic:"⚡", t:"Công trình phụ trợ khác", s:"Nhiệt điện, trạm biến áp, ống khói/flare, trạm bán lẻ"}
+  {v:"kho", ic:"", t:"Kho chứa khí hóa lỏng", s:"LNG / LPG"},
+  {v:"khocang", ic:"", t:"Kho cảng chứa khí", s:"Kho + cảng biển/cầu cảng"},
+  {v:"ong", ic:"", t:"Tuyến đường ống dẫn khí", s:"Trên bờ / dưới sông / dưới biển"},
+  {v:"nhamay", ic:"", t:"Nhà máy chế biến khí / lọc hóa dầu", s:"GPP, lọc hóa dầu"},
+  {v:"phutro", ic:"", t:"Công trình phụ trợ khác", s:"Nhiệt điện, trạm biến áp, ống khói/flare, trạm bán lẻ"}
 ];
 const LOAI_FULL = {
   kho:"Kho chứa khí hóa lỏng (LNG/LPG)",
@@ -515,7 +515,7 @@ const RISKS = [
   ["Vai trò của chủ đầu tư trong công tác GPMB","Chủ đầu tư dự án KHÔNG lập, thẩm định, phê duyệt phương án bồi thường - các chức năng này thuộc đơn vị thực hiện bồi thường và UBND cấp có thẩm quyền. Vai trò của chủ đầu tư là phối hợp và cam kết ứng vốn."],
   ["Ký quỹ bảo đảm thực hiện dự án","Có 03 trường hợp được xem xét miễn/giảm nghĩa vụ ký quỹ: sự kiện bất khả kháng; chậm trễ do thủ tục hành chính; điều chỉnh dự án bắt buộc do thay đổi quy hoạch. Cần chủ động chuẩn bị hồ sơ chứng minh để được xem xét miễn trừ."],
   ["Văn bản pháp luật mới ban hành năm 2025–2026","Luật Đầu tư 143/2025, Luật Xây dựng 135/2025, NĐ 96/2026, NĐ 217/2026, TT 34/2026, TT 55/2026 đều là văn bản mới ban hành, có khả năng phát sinh văn bản sửa đổi, hướng dẫn bổ sung. Cần kiểm tra hiệu lực và các văn bản sửa đổi (nếu có) tại Cổng thông tin điện tử Chính phủ, Công báo trước khi sử dụng chính thức."],
-  ["PV GAS - trình tự quyết định đầu tư nội bộ (công ty cổ phần do PVN nắm cổ phần chi phối)","Ngoài thủ tục hành chính theo pháp luật đầu tư, xây dựng, dự án sử dụng vốn của PV GAS còn phải thực hiện trình tự quyết định đầu tư nội bộ. Phần này không được app tự động tính toán.\n(1) Tư cách pháp lý: PV GAS là công ty cổ phần; Tập đoàn Dầu khí Việt Nam (PVN) nắm giữ cổ phần chi phối (khoảng 95,76% vốn điều lệ theo thông tin công bố năm 2025). Không mặc nhiên gọi PV GAS là \"doanh nghiệp nhà nước\"; việc xác định phải đối chiếu khoản 11 Điều 4 và Điều 88 Luật Doanh nghiệp (sửa đổi, bổ sung bởi Luật số 76/2025/QH15).\n(2) Căn cứ: Luật Doanh nghiệp số 59/2020/QH14 (sửa đổi, bổ sung bởi Luật số 76/2025/QH15, hiệu lực từ 01/7/2025); Luật Quản lý và đầu tư vốn nhà nước tại doanh nghiệp số 68/2025/QH15 (hiệu lực từ 01/8/2025, thay thế Luật số 69/2014/QH13) và Nghị định số 366/2025/NĐ-CP hướng dẫn thi hành; Điều lệ, quy chế quản lý đầu tư và phân cấp của PV GAS; quy chế người đại diện phần vốn của PVN.\n(3) Thẩm quyền quyết định đầu tư: người quyết định đầu tư, phê duyệt dự án được xác định theo quy định của Luật Doanh nghiệp, Điều lệ của PV GAS và Quy chế phân cấp đầu tư nội bộ. Người đại diện phần vốn của PVN thực hiện xin ý kiến PVN trước khi biểu quyết theo quy chế của PVN.\n(4) Lồng ghép trình tự: phê duyệt chủ trương/đề xuất đầu tư nội bộ trước khi nộp hồ sơ đề nghị chấp thuận CTĐT; quyết định đầu tư sau khi có kết quả thẩm định BCNCKT của cơ quan chuyên môn về xây dựng.\nLưu ý: không viện dẫn \"Luật Quản lý, sử dụng vốn nhà nước đầu tư vào sản xuất, kinh doanh tại doanh nghiệp\" (Luật số 69/2014/QH13) vì đã được thay thế từ 01/8/2025."],
+  ["PV GAS - trình tự quyết định đầu tư nội bộ (công ty cổ phần do PVN nắm cổ phần chi phối)","Ngoài thủ tục hành chính theo pháp luật đầu tư, xây dựng, dự án sử dụng vốn của PV GAS còn phải thực hiện trình tự quyết định đầu tư nội bộ. Phần này không được công cụ tự động xác định.\n(1) Tư cách pháp lý: PV GAS là công ty cổ phần; Tập đoàn Dầu khí Việt Nam (PVN) nắm giữ cổ phần chi phối (khoảng 95,76% vốn điều lệ theo thông tin công bố năm 2025). Không mặc nhiên gọi PV GAS là \"doanh nghiệp nhà nước\"; việc xác định phải đối chiếu khoản 11 Điều 4 và Điều 88 Luật Doanh nghiệp (sửa đổi, bổ sung bởi Luật số 76/2025/QH15).\n(2) Căn cứ: Luật Doanh nghiệp số 59/2020/QH14 (sửa đổi, bổ sung bởi Luật số 76/2025/QH15, hiệu lực từ 01/7/2025); Luật Quản lý và đầu tư vốn nhà nước tại doanh nghiệp số 68/2025/QH15 (hiệu lực từ 01/8/2025, thay thế Luật số 69/2014/QH13) và Nghị định số 366/2025/NĐ-CP hướng dẫn thi hành; Điều lệ, quy chế quản lý đầu tư và phân cấp của PV GAS; quy chế người đại diện phần vốn của PVN.\n(3) Thẩm quyền quyết định đầu tư: người quyết định đầu tư, phê duyệt dự án được xác định theo quy định của Luật Doanh nghiệp, Điều lệ của PV GAS và Quy chế phân cấp đầu tư nội bộ. Người đại diện phần vốn của PVN thực hiện xin ý kiến PVN trước khi biểu quyết theo quy chế của PVN.\n(4) Lồng ghép trình tự: phê duyệt chủ trương/đề xuất đầu tư nội bộ trước khi nộp hồ sơ đề nghị chấp thuận CTĐT; quyết định đầu tư sau khi có kết quả thẩm định BCNCKT của cơ quan chuyên môn về xây dựng.\nLưu ý: không viện dẫn \"Luật Quản lý, sử dụng vốn nhà nước đầu tư vào sản xuất, kinh doanh tại doanh nghiệp\" (Luật số 69/2014/QH13) vì đã được thay thế từ 01/8/2025."],
   ["Giấy phép xây dựng - chưa được xây dựng đầy đủ trong công cụ này","Thẩm quyền cấp Giấy phép xây dựng theo cấp công trình (Điều 44 NĐ 217/2026) và giấy phép hoạt động cảng biển theo pháp luật hàng hải CHƯA được trích dẫn đầy đủ trong công cụ này - cần bổ sung khi triển khai giai đoạn thiết kế/cấp phép."]
 ];
 
@@ -663,9 +663,9 @@ const DEFAULT = {
   pdocs:false,
   step:0, maxStep:0
 };
-for(let i=1;i<=22;i++) DEFAULT["c"+i]="";
-const LS_KEY="pvgas_tracuu_v2";
-try{localStorage.removeItem("pvgas_tracuu_v1");}catch(e){}
+for(let i=1;i<=22;i++) DEFAULT["c"+i]="khong";
+const LS_KEY="pvgas_tracuu_v3";
+try{localStorage.removeItem("pvgas_tracuu_v1");localStorage.removeItem("pvgas_tracuu_v2");}catch(e){}
 let S = Object.assign({},DEFAULT);
 try{const saved=JSON.parse(localStorage.getItem(LS_KEY)||"null");if(saved&&typeof saved==="object")S=Object.assign({},DEFAULT,saved);}catch(e){}
 function save(){try{localStorage.setItem(LS_KEY,JSON.stringify(S));}catch(e){}}
@@ -804,7 +804,9 @@ function calcAll(){
 
   // Cơ quan thẩm định BCNCKT (Điều 32–35 NĐ 217/2026)
   let tdKey, tdTxt, tdWhy;
-  if(S.anhHuong==="khong"){
+  if(stepErrors(0).length){
+    tdKey="NA"; tdTxt="Chưa xác định"; tdWhy="Cần khai báo đủ thông tin chung tại Bước 1.";
+  } else if(S.anhHuong==="khong"){
     tdKey="CDT";
     tdTxt="Chủ đầu tư tự tổ chức thẩm định thiết kế (KHÔNG bắt buộc qua cơ quan chuyên môn về xây dựng nhà nước)";
     tdWhy="Vì công trình không thuộc danh mục ảnh hưởng lớn đến an toàn, lợi ích cộng đồng (Phụ lục IV NĐ 217/2026/NĐ-CP).";
@@ -900,16 +902,14 @@ function buildSteps(){
   CTDT_GROUPS.forEach(gr=>{
     g+='<div class="grp"><div class="grp-h"><span>'+esc(gr.title)+'</span><span class="badge '+gr.badge+'">'+({QH:"Quốc hội",TTG:"Thủ tướng",TINH:"UBND tỉnh"}[gr.cap])+'</span></div>';
     gr.items.forEach(it=>{
-      g+='<div class="ci" data-ci="'+it[0]+'"><div class="no">'+it[0]+'</div><div class="tx">'+esc(it[1])+(it[2]?'<div class="note">'+esc(it[2])+'</div>':'')+'<div class="sug" data-sug="'+it[0]+'" hidden>● Gợi ý: thường áp dụng cho loại công trình bạn đã chọn</div></div>'+
+      g+='<div class="ci" data-ci="'+it[0]+'"><div class="no">'+it[0]+'</div><div class="tx">'+esc(it[1])+(it[2]?'<div class="note">'+esc(it[2])+'</div>':'')+'<div class="sug" data-sug="'+it[0]+'" hidden>Thường áp dụng với loại công trình đã chọn</div></div>'+
         '<div class="tg" data-tg="c'+it[0]+'"><button type="button" class="y" data-v="co">Có</button><button type="button" class="n" data-v="khong">Không</button></div></div>';
     });
     g+='</div>';
   });
   h.push('<div class="step" data-step="1">'+
-    '<h2>Bước 2 · Diện chấp thuận chủ trương đầu tư</h2><p class="lead">Đối chiếu dự án với từng trường hợp tại Điều 24 Luật Đầu tư 143/2025/QH15 và chọn <b>Có</b> cho mọi trường hợp dự án thuộc. Nếu nhiều trường hợp cùng "Có", áp dụng thẩm quyền <b>cao nhất</b> (Quốc hội > Thủ tướng > UBND tỉnh/Ban Quản lý).</p>'+
+    '<h2>Bước 2 · Diện chấp thuận chủ trương đầu tư</h2><p class="lead">Đối chiếu dự án với từng trường hợp tại Điều 24 Luật Đầu tư 143/2025/QH15 và chọn <b>Có</b> cho các trường hợp dự án thuộc; các trường hợp không chọn được hiểu là <b>Không</b>. Nếu nhiều trường hợp cùng "Có", áp dụng thẩm quyền <b>cao nhất</b> (Quốc hội > Thủ tướng > UBND tỉnh/Ban Quản lý).</p>'+
     g+
-    '<div class="nav" style="margin-top:14px;justify-content:flex-start"><button type="button" class="btn sm" data-allno>Chọn "Không" cho các trường hợp chưa trả lời</button></div>'+
-    '<div class="err" data-err="1"></div>'+
     '<div class="live" id="live1"></div>'+
     '<div class="nav"><button class="btn" data-prev>← Quay lại</button><button class="btn pri" data-next>Tiếp tục →</button></div></div>');
 
@@ -927,21 +927,21 @@ function buildSteps(){
 
   // ---- Bước 4
   h.push('<div class="step" data-step="3">'+
-    '<h2>Bước 4 · Xác định cấp công trình</h2><p class="lead">Theo Thông tư 34/2026/TT-BXD. Nhập các thông số kỹ thuật bạn có - có thể bỏ trống tiêu chí không áp dụng. Cấp công trình là <b>cấp cao nhất</b> trong các tiêu chí.</p>'+
-    '<div class="block" data-show="loai=kho"><h3>🛢 Kho chứa khí hóa lỏng (LNG/LPG)</h3><p class="sub">Mục 1.2.4.6 và Mục 2.4 TT 34/2026 - lấy cấp cao nhất giữa mức độ công suất và kết cấu (đã điều chỉnh).</p><div class="grid2">'+
+    '<h2>Bước 4 · Xác định cấp công trình</h2><p class="lead">Theo Thông tư 34/2026/TT-BXD. Nhập các thông số kỹ thuật hiện có - có thể bỏ trống tiêu chí không áp dụng. Cấp công trình là <b>cấp cao nhất</b> trong các tiêu chí.</p>'+
+    '<div class="block" data-show="loai=kho"><h3>Kho chứa khí hóa lỏng (LNG/LPG)</h3><p class="sub">Mục 1.2.4.6 và Mục 2.4 TT 34/2026 - lấy cấp cao nhất giữa mức độ công suất và kết cấu (đã điều chỉnh).</p><div class="grid2">'+
       numFld("khoCS","Tổng dung tích chứa toàn kho theo công suất","nghìn m³")+numFld("khoDT","Dung tích bể chứa lớn nhất (theo kết cấu)","nghìn m³")+numFld("khoCC","Chiều cao kết cấu bể chứa lớn nhất","m")+'</div>'+
       '<div class="q" style="padding-bottom:0"><span class="ql">Bể có chứa khí hóa lỏng / hóa chất nguy hiểm?</span><p class="help">"Có" = tăng thêm 1 cấp theo quy định. Với LNG/LPG luôn chọn Có.</p>'+seg("khoNH",YN,"yn")+'</div></div>'+
-    '<div class="block" data-show="loai=khocang"><h3>⚓ Kho cảng chứa khí (kho + cảng biển/cầu cảng)</h3><p class="sub">Phần kho (Mục 1.2.4.6, 2.4) và phần cảng (Mục 2.11.1, 1.4.5.1) áp dụng song song - lấy cấp cao nhất.</p>'+
+    '<div class="block" data-show="loai=khocang"><h3>Kho cảng chứa khí (kho + cảng biển/cầu cảng)</h3><p class="sub">Phần kho (Mục 1.2.4.6, 2.4) và phần cảng (Mục 2.11.1, 1.4.5.1) áp dụng song song - lấy cấp cao nhất.</p>'+
       '<h4>Phần kho chứa</h4><div class="grid2">'+numFld("kcCS","Tổng dung tích chứa toàn kho theo công suất","nghìn m³")+numFld("kcDT","Dung tích bể chứa lớn nhất (theo kết cấu)","nghìn m³")+numFld("kcCC","Chiều cao kết cấu bể chứa lớn nhất","m")+'</div>'+
       '<div class="q" style="padding-bottom:0"><span class="ql">Bể có chứa khí hóa lỏng / hóa chất nguy hiểm?</span>'+seg("kcNH",YN,"yn")+'</div>'+
       '<h4>Phần cảng biển / cầu cảng</h4><div class="grid2">'+numFld("benCC","Chiều cao bến cảng","m")+numFld("benDT","Diện tích mặt bến cảng","nghìn m²")+numFld("tau","Tải trọng tàu lớn nhất cập cảng","nghìn DWT")+'</div></div>'+
-    '<div class="block" data-show="loai=ong"><h3>〰 Tuyến đường ống dẫn khí</h3><p class="sub">Mục 2.10.5 TT 34/2026. Nếu tuyến có nhiều đoạn khác nhau, nhập thông số của ĐOẠN có yêu cầu cao nhất.</p><div class="grid2">'+
+    '<div class="block" data-show="loai=ong"><h3>Tuyến đường ống dẫn khí</h3><p class="sub">Mục 2.10.5 TT 34/2026. Nếu tuyến có nhiều đoạn khác nhau, nhập thông số của ĐOẠN có yêu cầu cao nhất.</p><div class="grid2">'+
       numFld("ongDK","Đường kính trong ống lớn nhất trên toàn tuyến","mm")+numFld("ongCD","Tổng chiều dài toàn tuyến","km")+'</div>'+
       '<div class="q" style="padding-bottom:0"><span class="ql">Vị trí xây dựng đoạn có yêu cầu cao nhất</span>'+seg("ongVT",[["dat","Trên đất liền"],["song","Dưới sông"],["bien","Dưới biển"]])+'</div></div>'+
-    '<div class="block" data-show="loai=nhamay"><h3>🏭 Nhà máy chế biến khí / lọc hóa dầu</h3><p class="sub">Mục 1.2.4.3 (chế biến khí) hoặc Mục 1.2.4.2 (lọc hóa dầu) TT 34/2026.</p>'+
+    '<div class="block" data-show="loai=nhamay"><h3>Nhà máy chế biến khí / lọc hóa dầu</h3><p class="sub">Mục 1.2.4.3 (chế biến khí) hoặc Mục 1.2.4.2 (lọc hóa dầu) TT 34/2026.</p>'+
       '<div class="q" style="padding-top:0"><span class="ql">Loại nhà máy</span>'+seg("nmLoai",[["gpp","Chế biến khí (GPP)"],["lhd","Lọc hóa dầu"]])+'</div><div class="grid2">'+numFld("nmCS","Công suất","triệu m³ khí/ngày")+'</div></div>'+
     '<div class="q" data-show="loai=kho,khocang,ong,nhamay" style="margin-top:14px;border-top:0"><span class="ql">Dự án có công trình phụ trợ cần xét cấp không?</span><p class="help">Nhiệt điện đốt khí, trạm biến áp/đường dây nội bộ, ống khói/đuốc đốt, trạm chiết nạp/bán lẻ. Nếu có cấp cao hơn công trình chính sẽ được tính vào.</p>'+seg("ptOn",YN,"yn")+'</div>'+
-    '<div class="block" data-show="loai=phutro|ptOn=co"><h3>⚡ Công trình phụ trợ</h3><p class="sub">Mục 1.2.5.1.b, 1.2.5.11, 2.2.1, 1.2.5.12 TT 34/2026. Chỉ nhập hạng mục dự án có.</p><div class="grid2">'+
+    '<div class="block" data-show="loai=phutro|ptOn=co"><h3>Công trình phụ trợ</h3><p class="sub">Mục 1.2.5.1.b, 1.2.5.11, 2.2.1, 1.2.5.12 TT 34/2026. Chỉ nhập hạng mục dự án có.</p><div class="grid2">'+
       numFld("ndMW","Nhiệt điện đốt khí - công suất tổ máy","MW")+numFld("tbaKV","Trạm biến áp/đường dây nội bộ - điện áp","kV")+numFld("flareH","Ống khói/đuốc đốt/tháp công nghệ - chiều cao","m")+'</div>'+
       '<div class="q" style="padding-bottom:0"><span class="ql">Có trạm chiết nạp / bán lẻ LPG-CNG?</span><p class="help">Mọi quy mô đều là Cấp III.</p>'+seg("tramBL",YN,"yn")+'</div></div>'+
     '<div class="err" data-err="3"></div>'+
@@ -950,7 +950,7 @@ function buildSteps(){
 
   // ---- Bước 5
   h.push('<div class="step" data-step="4"><div id="result"></div>'+
-    '<div class="nav"><button class="btn" data-prev>← Sửa dữ liệu</button><button class="btn" data-reset>↺ Tra cứu dự án khác</button></div></div>');
+    '<div class="nav"><button class="btn" data-prev>← Sửa dữ liệu</button><button class="btn" data-reset>Tra cứu dự án khác</button></div></div>');
 
   $("#steps").innerHTML=h.join("");
 }
@@ -967,10 +967,6 @@ function stepErrors(i){
     if(!S.viTri) e.push("Chọn vị trí thực hiện dự án (trong/ngoài KCN/KCX/KCNC/KKT).");
     if(S.viTri==="trong"&&!S.phuHopQH) e.push("Chọn dự án có phù hợp quy hoạch KCN/KKT đã được phê duyệt hay không.");
     if(!S.anhHuong) e.push("Chọn công trình có ảnh hưởng lớn đến an toàn, lợi ích cộng đồng hay không.");
-  }
-  if(i===1){
-    const miss=[];for(let k=1;k<=22;k++) if(!S["c"+k]) miss.push(k);
-    if(miss.length) e.push("Chưa trả lời Có/Không cho "+miss.length+" trường hợp tại Điều 24: "+miss.join(", ")+".");
   }
   if(i===2&&calcCTDT().cap!=="QH"){
     if(!S.linhVuc) e.push("Chọn lĩnh vực dự án.");
@@ -998,15 +994,15 @@ function evalShow(expr){
 }
 function renderStepper(){
   $("#stepper").innerHTML=STEPS.map((t,i)=>{
-    const cls=(i===S.step?"on":"")+(i<S.step||i<=S.maxStep&&i!==S.step&&!stepErrors(i).length&&i<4?" done":"");
-    return '<button class="stp '+cls+'" data-go="'+i+'"'+(i>S.maxStep?" disabled":"")+'><span class="n">'+(i<S.step?"✓":i+1)+'</span><span class="t">'+t+'</span></button>';
+    const cls=(i===S.step?"on":"")+(i<4&&i!==S.step&&!stepErrors(i).length?" done":"");
+    return '<button class="stp '+cls+'" data-go="'+i+'"'+'><span class="n">'+(i+1)+'</span><span class="t">'+t+'</span></button>';
   }).join("");
 }
 function v(x,pend){return x?'<div class="v">'+esc(x)+'</div>':'<div class="v pend">'+(pend||"Chưa xác định")+'</div>';}
 function renderSummary(R){
-  $("#sum").innerHTML='<h3>Kết quả tạm tính</h3>'+
+  $("#sum").innerHTML='<h3>Kết quả sơ bộ</h3>'+
     '<div class="sr"><div class="k">Loại công trình</div>'+v(S.loai?LOAI_FULL[S.loai]:null,"Chưa chọn")+'</div>'+
-    '<div class="sr"><div class="k">Diện chấp thuận CTĐT</div>'+v(R.ct.dien?"Có":(stepErrors(1).length?null:"Không thuộc diện"))+'</div>'+
+    '<div class="sr"><div class="k">Diện chấp thuận CTĐT</div>'+v(R.ct.dien?"Có":("Không thuộc diện"))+'</div>'+
     '<div class="sr"><div class="k">Thẩm quyền chấp thuận CTĐT</div>'+v(R.ct.cap?R.ct.capTxt:"Không áp dụng")+'</div>'+
     '<div class="sr"><div class="k">Nhóm dự án</div>'+v(R.nhom)+'</div>'+
     '<div class="sr"><div class="k">Cấp công trình</div>'+v(R.cap)+'</div>'+
@@ -1018,12 +1014,8 @@ function renderLive(R){
   const l1=$("#live1");
   if(l1){
     const tk=R.ct.ticked;
-    let chua=0;for(let k=1;k<=22;k++) if(!S["c"+k]) chua++;
-    if(chua){l1.innerHTML='<div class="lbl">Kết quả bước 2</div><div class="val">Chưa đủ dữ liệu</div><div class="sm">Còn '+chua+'/22 trường hợp chưa trả lời Có/Không.</div>';}
-    else{
     l1.innerHTML='<div class="lbl">Kết quả bước 2</div><div class="val">'+(R.ct.dien?"Thuộc diện chấp thuận CTĐT":"Không thuộc diện chấp thuận CTĐT")+'</div>'+
       '<div class="sm">'+(R.ct.dien?"Thẩm quyền: <b>"+esc(R.ct.capTxt)+"</b><br>Các trường hợp đã chọn: "+tk.join(", "):"Theo Điều 24, dự án không thuộc diện phải chấp thuận chủ trương đầu tư (vẫn cần rà soát điều kiện/thủ tục khác theo pháp luật chuyên ngành nếu có).")+'</div>';
-    }
   }
   const l2=$("#live2");
   if(l2){
@@ -1046,7 +1038,7 @@ function syncControls(){
   $$("[data-hint]").forEach(el=>{
     const k=el.dataset.hint, n=parseNum(S[k]);
     el.classList.toggle("bad",n!=null&&isNaN(n));
-    el.textContent = n==null?"": isNaN(n)?"Số chưa hợp lệ - ví dụ: 1.500 hoặc 2,5": "Hiểu là: "+fmt(n);
+    el.textContent = n==null?"": isNaN(n)?"Số chưa hợp lệ - ví dụ: 1.500 hoặc 2,5": "Giá trị ghi nhận: "+fmt(n);
   });
 }
 function update(){
@@ -1055,6 +1047,7 @@ function update(){
   renderLive(R);
   renderSummary(R);
   renderStepper();
+  $$("[data-err]").forEach(el=>{const k=+el.dataset.err,e=k<S.maxStep?stepErrors(k):[];el.innerHTML=e.length?"<b>Thông tin còn thiếu:</b><br>"+e.map(esc).join("<br>"):"";el.classList.toggle("on",e.length>0);});
   if(S.step===4) renderResult(R);
   save();
   return R;
@@ -1062,7 +1055,6 @@ function update(){
 function showStep(i){
   S.step=i; if(i>S.maxStep) S.maxStep=i;
   $$(".step").forEach(el=>{el.hidden=+el.dataset.step!==i;});
-  $$("[data-err]").forEach(el=>el.classList.remove("on"));
   update();
   window.scrollTo({top:0,behavior:"smooth"});
 }
@@ -1105,7 +1097,7 @@ function lawLink(part){
 function citeChips(c){
   return '<div class="sd-cites">'+c.split(";").map(x=>x.trim()).filter(Boolean).map(x=>{
     const u=lawLink(x);
-    return u?'<a class="sd-cite" href="'+esc(u)+'" target="_blank" rel="noopener" title="Mở văn bản gốc trên Thư viện Pháp luật">📖 '+esc(x)+' ↗</a>':'<span class="sd-cite">📖 '+esc(x)+'</span>';
+    return u?'<a class="sd-cite" href="'+esc(u)+'" target="_blank" rel="noopener" title="Mở văn bản gốc trên Thư viện Pháp luật">'+esc(x)+'</a>':'<span class="sd-cite">'+esc(x)+'</span>';
   }).join("")+'</div>';
 }
 function sdCtx(R,i){
@@ -1139,17 +1131,17 @@ function sdStageHtml(i,R,opts){
     const naTxt=cx.na[b.id];
     return '<details class="sd-blk'+(naTxt?" na":"")+'" data-blk="'+b.id+'"'+((opts.open||(!naTxt&&bi===0))?" open":"")+'>'+
       '<summary>'+esc(b.title)+' <span class="who">'+esc(b.who)+'</span><span class="cnt">'+b.items.length+' nội dung</span></summary>'+
-      (naTxt?'<div class="sd-na">⚠ '+esc(naTxt)+'</div>':'')+
+      (naTxt?'<div class="sd-na">'+esc(naTxt)+'</div>':'')+
       '<ol class="sd-list">'+b.items.map((it,k)=>
         '<li class="sd-it"><span class="no">'+(k+1)+'</span><div><div class="tx">'+esc(it[0])+
         (it[2]==="bb"?'<span class="sd-fl bb">Bắt buộc</span>':it[2]==="kn"?'<span class="sd-fl kn">Khuyến nghị</span>':'')+
         '</div>'+citeChips(it[1])+'</div></li>').join("")+'</ol>'+
-      (b.note?'<div class="sd-note">ℹ '+esc(b.note)+'</div>':'')+'</details>';
+      (b.note?'<div class="sd-note">Ghi chú: '+esc(b.note)+'</div>':'')+'</details>';
   }).join("");
   return h;
 }
 function sdSection(R){
-  return '<h3>📑 Nội dung hồ sơ theo giai đoạn</h3><div class="lead" style="margin:0;font-size:13.5px">Nội dung từng hồ sơ, nội dung thẩm định, nội dung quyết định; mỗi nội dung có căn cứ pháp lý, bấm để mở văn bản gốc.</div>'+
+  return '<h3>Nội dung hồ sơ theo giai đoạn</h3><div class="lead" style="margin:0;font-size:13.5px">Nội dung từng hồ sơ, nội dung thẩm định, nội dung quyết định; mỗi nội dung có căn cứ pháp lý, bấm để mở văn bản gốc.</div>'+
     '<div class="sd-tabs">'+SD_STAGES.map((st,i)=>'<button type="button" data-sd="'+i+'"'+(i===SD?' class="on"':'')+'>'+esc(st.title)+'</button>').join("")+'</div>'+
     '<div id="sdBody">'+sdStageHtml(SD,R)+'</div>'+
     '<div class="sd-disc">Nội dung được tóm lược từ văn bản pháp luật; khi lập hồ sơ chính thức phải đối chiếu nguyên văn điều, khoản và biểu mẫu tại văn bản gốc.</div>';
@@ -1161,7 +1153,7 @@ function paintSD(scroll){
 }
 function buildHS(){
   let h='<h2>Nội dung hồ sơ theo giai đoạn</h2><p class="lead">Tổng hợp nội dung hồ sơ, nội dung thẩm định và nội dung quyết định của 03 giai đoạn: chấp thuận chủ trương đầu tư; lập, thẩm định Báo cáo nghiên cứu khả thi; phê duyệt dự án. Mỗi nội dung kèm căn cứ pháp lý, bấm vào căn cứ để mở văn bản gốc trên Thư viện Pháp luật.</p>'+
-    '<input class="txt search" id="hsSearch" placeholder="🔍 Tìm: tổng mức đầu tư, quy hoạch, PCCC, đất, ĐTM...">';
+    '<input class="txt search" id="hsSearch" placeholder="Tìm: tổng mức đầu tư, quy hoạch, PCCC, đất, ĐTM...">';
   SD_STAGES.forEach((st,i)=>{
     h+='<div class="sd-st" data-st="'+i+'"><h3 style="margin:0">'+esc(st.title)+'</h3><div class="bs">Căn cứ chính: '+esc(st.basis)+'</div>'+sdStageHtml(i,null,{open:true})+'</div>';
   });
@@ -1200,7 +1192,9 @@ function renderResult(R){
   ];
   const html=[];
   html.push('<div class="res-head"><div><h2 style="margin:0">Kết quả tra cứu</h2><div class="lead" style="margin:2px 0 0">'+(S.ten?"<b>"+esc(S.ten)+"</b> • ":"")+'Ngày tra cứu: '+dt+'</div></div>'+
-    '<div class="acts"><label class="sd-chk"><input type="checkbox" id="pdocs"'+(S.pdocs?" checked":"")+'> In kèm nội dung hồ sơ</label><button class="btn sm" data-copy>📋 Sao chép</button><button class="btn sm pri" data-print>🖨 In / Lưu PDF</button></div></div>');
+    '<div class="acts"><label class="sd-chk"><input type="checkbox" id="pdocs"'+(S.pdocs?" checked":"")+'> In kèm nội dung hồ sơ</label><button class="btn sm" data-copy>Sao chép</button><button class="btn sm pri" data-print>In / Lưu PDF</button></div></div>');
+  const miss=[0,2,3].map(k=>[k,stepErrors(k)]).filter(x=>x[1].length);
+  if(miss.length) html.push('<div class="err on" style="margin-top:12px"><b>Kết quả chưa đầy đủ do còn thiếu thông tin:</b>'+miss.map(x=>'<div style="margin-top:6px">'+esc(STEPS[x[0]])+': '+x[1].map(esc).join(" ")+' <button type="button" class="btn sm" data-go="'+x[0]+'">Bổ sung</button></div>').join("")+'</div>');
   html.push('<div class="pills">'+
     '<div class="pill">Loại công trình<b>'+esc(LOAI_FULL[S.loai]||"-")+'</b></div>'+
     '<div class="pill">Nhóm dự án<b>'+esc(R.nhom||"-")+'</b></div>'+
@@ -1209,19 +1203,19 @@ function renderResult(R){
   // Sơ đồ trình tự
   html.push('<div class="flow">'+
     '<div class="ph'+(ctNA?" na":"")+'"><div class="pn">Giai đoạn 1</div><div class="pt">Chấp thuận chủ trương đầu tư</div><div class="pv">'+
-      (ctNA?'<div>Không thuộc diện - bỏ qua giai đoạn này</div>':'<div>📥 Nộp hồ sơ: <b>'+esc(R.ct.nhan)+'</b></div><div>✅ Chấp thuận: <b>'+esc(R.ct.capTxt)+'</b></div><div>⏱ '+esc(R.ct.han)+'</div>')+'</div><button type="button" class="btn sm sd-go" data-sd="0" data-sdgo>📑 Nội dung hồ sơ</button></div>'+
-    '<div class="ar">➜</div>'+
-    '<div class="ph"><div class="pn">Giai đoạn 2</div><div class="pt">Thẩm định BCNCKT</div><div class="pv"><div>🏛 <b>'+esc(R.tdTxt)+'</b></div>'+(R.hdKey==="COTHE"?'<div>👥 Có thể thành lập Hội đồng thẩm định</div>':'')+'<div>⏱ '+esc(R.tdHan||"Chưa xác định")+'</div></div><button type="button" class="btn sm sd-go" data-sd="1" data-sdgo>📑 Nội dung hồ sơ</button></div>'+
-    '<div class="ar">➜</div>'+
-    '<div class="ph"><div class="pn">Giai đoạn 3</div><div class="pt">Phê duyệt dự án</div><div class="pv"><div>✍ <b>Người quyết định đầu tư</b></div><div>Theo Luật Doanh nghiệp, Điều lệ và Quy chế phân cấp đầu tư nội bộ của PV GAS; sau khi có kết quả thẩm định BCNCKT</div></div><button type="button" class="btn sm sd-go" data-sd="2" data-sdgo>📑 Nội dung hồ sơ</button></div>'+
+      (ctNA?'<div>Không thuộc diện - bỏ qua giai đoạn này</div>':'<div>Nộp hồ sơ: <b>'+esc(R.ct.nhan)+'</b></div><div>Chấp thuận: <b>'+esc(R.ct.capTxt)+'</b></div><div>Thời hạn: '+esc(R.ct.han)+'</div>')+'</div><button type="button" class="btn sm sd-go" data-sd="0" data-sdgo>Nội dung hồ sơ</button></div>'+
+    '<div class="ar">→</div>'+
+    '<div class="ph"><div class="pn">Giai đoạn 2</div><div class="pt">Thẩm định BCNCKT</div><div class="pv"><div>Cơ quan thẩm định: <b>'+esc(R.tdTxt)+'</b></div>'+(R.hdKey==="COTHE"?'<div>Có thể thành lập Hội đồng thẩm định</div>':'')+'<div>Thời hạn: '+esc(R.tdHan||"Chưa xác định")+'</div></div><button type="button" class="btn sm sd-go" data-sd="1" data-sdgo>Nội dung hồ sơ</button></div>'+
+    '<div class="ar">→</div>'+
+    '<div class="ph"><div class="pn">Giai đoạn 3</div><div class="pt">Phê duyệt dự án</div><div class="pv"><div>Phê duyệt: <b>Người quyết định đầu tư</b></div><div>Theo Luật Doanh nghiệp, Điều lệ và Quy chế phân cấp đầu tư nội bộ của PV GAS; sau khi có kết quả thẩm định BCNCKT</div></div><button type="button" class="btn sm sd-go" data-sd="2" data-sdgo>Nội dung hồ sơ</button></div>'+
   '</div>');
   LASTR=R;
   html.push('<div class="sd-wrap" id="sdWrap">'+sdSection(R)+'</div>');
   html.push('<div class="rlist">'+items.map((it,i)=>
     '<div class="ri"><div class="rn">'+(i+1)+'</div><div><div class="rt">'+esc(it[0])+'</div><div class="rv">'+esc(it[1])+'</div>'+
-    (it[2]?'<div class="why">'+esc(it[2]).replace(/\n/g,"<br>")+'</div>':'')+'<span class="cc">📖 '+esc(it[3])+'</span></div></div>').join("")+'</div>');
-  html.push('<h3 style="margin:24px 0 0">Lưu ý</h3><div class="warns">'+warnings(R).map(x=>'<div class="wn'+(x[0]==="ℹ"?" info":"")+'"><span class="wi">'+x[0]+'</span><span>'+esc(x[1])+'</span></div>').join("")+
-    '<div class="wn"><span class="wi">⚠</span><span><b>Đây là công cụ sàng lọc/tra cứu nhanh.</b> Trước khi trình hồ sơ chính thức, phải đối chiếu đầy đủ hồ sơ dự án, công trình chính, cấp công trình, phạm vi đầu tư, các trường hợp đặc thù tại Điều 32–34 NĐ 217/2026/NĐ-CP và bản gốc các văn bản pháp luật.</span></div></div>');
+    (it[2]?'<div class="why">'+esc(it[2]).replace(/\n/g,"<br>")+'</div>':'')+'<span class="cc">Căn cứ: '+esc(it[3])+'</span></div></div>').join("")+'</div>');
+  html.push('<h3 style="margin:24px 0 0">Lưu ý</h3><div class="warns">'+warnings(R).map((x,i)=>'<div class="wn'+(x[0]==="ℹ"?" info":"")+'"><span class="wi">'+(i+1)+'.</span><span>'+esc(x[1])+'</span></div>').join("")+
+    '<div class="wn"><span class="wi">'+(warnings(R).length+1)+'.</span><span><b>Kết quả có tính chất sàng lọc, tra cứu nhanh.</b> Trước khi trình hồ sơ chính thức, phải đối chiếu đầy đủ hồ sơ dự án, công trình chính, cấp công trình, phạm vi đầu tư, các trường hợp đặc thù tại Điều 32–34 NĐ 217/2026/NĐ-CP và bản gốc các văn bản pháp luật.</span></div></div>');
   // Dữ liệu đầu vào
   const inRows=[
     ["Tên dự án",S.ten||"-"],["Loại công trình chính",LOAI_FULL[S.loai]||"-"],
@@ -1314,7 +1308,7 @@ function copyResult(btn){
     "\nLoại công trình: "+(LOAI_FULL[S.loai]||"-")+" | Nhóm: "+(R.nhom||"-")+" | Cấp: "+(R.cap||"-")+"\n\n";
   const txt=head+$("#result").dataset.text+"\n\nLưu ý: Công cụ sàng lọc/tra cứu nhanh - cần đối chiếu văn bản gốc trước khi trình hồ sơ chính thức."+
     "\nLập bằng công cụ do Võ Việt Anh xây dựng và phát triển - "+QR_URL;
-  const done=()=>{const o=btn.textContent;btn.textContent="✓ Đã sao chép";setTimeout(()=>btn.textContent=o,1600);};
+  const done=()=>{const o=btn.textContent;btn.textContent="Đã sao chép";setTimeout(()=>btn.textContent=o,1600);};
   const fallback=()=>{const ta=document.createElement("textarea");ta.value=txt;document.body.appendChild(ta);ta.select();try{document.execCommand("copy");done();}catch(e){}ta.remove();};
   if(navigator.clipboard&&navigator.clipboard.writeText) navigator.clipboard.writeText(txt).then(done,fallback); else fallback();
 }
@@ -1324,12 +1318,12 @@ function copyResult(btn){
    ============================================================ */
 function buildRefs(){
   // Bảng ngưỡng
-  let h='<h2>Bảng ngưỡng và thời hạn</h2><p class="lead">Các giá trị app đang dùng để tính toán. Nguồn: Thông tư 34/2026/TT-BXD, NĐ 96/2026/NĐ-CP, NĐ 217/2026/NĐ-CP, Luật Xây dựng 135/2025/QH15.</p>';
+  let h='<h2>Bảng ngưỡng và thời hạn</h2><p class="lead">Các giá trị công cụ sử dụng để xác định kết quả. Nguồn: Thông tư 34/2026/TT-BXD, NĐ 96/2026/NĐ-CP, NĐ 217/2026/NĐ-CP, Luật Xây dựng 135/2025/QH15.</p>';
   h+='<h3>Ngưỡng phân nhóm dự án theo quy mô (khoản 2 Điều 17 Luật Xây dựng 135/2025/QH15)</h3><div class="tbl-wrap"><table class="ref-t"><tr><th>Lĩnh vực</th><th>Nhóm A</th><th>Nhóm B</th><th>Nhóm C</th></tr>'+
     LINH_VUC.map(l=>l.a?'<tr><td>'+esc(l.t)+'</td><td class="num">≥ '+fmt(l.a)+' tỷ</td><td class="num">'+fmt(l.b)+' – < '+fmt(l.a)+' tỷ</td><td class="num">< '+fmt(l.b)+' tỷ</td></tr>':'<tr><td>'+esc(l.t)+'</td><td colspan="3">Không phân biệt TMĐT (luôn là Nhóm A)</td></tr>').join("")+'</table></div>';
   h+='<h3>Thời hạn giải quyết</h3><div class="tbl-wrap"><table class="ref-t"><tr><th>Nội dung</th><th>Giá trị</th><th>Căn cứ</th></tr>'+
     TH_ROWS.map(r=>'<tr><td>'+esc(r[0])+'</td><td class="num">'+r[1]+' '+esc(r[2])+'</td><td>'+esc(r[3])+'</td></tr>').join("")+'</table></div>';
-  h+='<h3>Ngưỡng cấp công trình (Thông tư 34/2026/TT-BXD)</h3><input class="txt search" id="ngSearch" placeholder="🔍 Lọc nhanh: ví dụ bể, cảng, ống, kV..."><div id="ngTables">';
+  h+='<h3>Ngưỡng cấp công trình (Thông tư 34/2026/TT-BXD)</h3><input class="txt search" id="ngSearch" placeholder="Lọc nhanh: ví dụ bể, cảng, ống, kV..."><div id="ngTables">';
   NG_GROUPS.forEach(g=>{
     h+='<div class="ng-g"><h3 style="font-size:15px">'+esc(g.title)+'</h3><div class="tbl-wrap"><table class="ref-t"><tr><th>Điều kiện áp dụng</th><th>Giá trị</th><th>Căn cứ</th></tr>'+
       g.rows.map(r=>'<tr class="ng-r"><td>'+esc(r[1])+'</td><td class="num">'+fmt(r[2])+' '+esc(r[3])+'</td><td>'+esc(r[4])+'</td></tr>').join("")+'</table></div></div>';
@@ -1344,7 +1338,7 @@ function buildRefs(){
     DM_ROWS.map(r=>'<tr><td>'+esc(r[0])+'</td><td><b>'+esc(r[1])+'</b></td><td>'+esc(r[2])+'</td><td>'+esc(r[3])+'</td></tr>').join("")+'</table></div>'+
     '<div class="note-box"><b>Nguyên tắc Hội đồng:</b> Hội đồng không phải là một cấp thẩm quyền độc lập song song với cơ quan chuyên môn. Theo Điều 34 khoản 1, Hội đồng do Bộ trưởng bộ quản lý công trình xây dựng chuyên ngành hoặc Chủ tịch UBND cấp tỉnh thành lập đối với các dự án thuộc khoản 2 Điều 33 để thực hiện vai trò thẩm định BCNCKT của cơ quan chuyên môn về xây dựng. Việc thành lập thực hiện theo đề xuất của cơ quan chuyên môn về xây dựng (Điều 34 khoản 2).</div>'+
     '<h3>Nguyên tắc đọc kết quả</h3><ol><li>Điều 32 NĐ 217/2026 xác định thẩm quyền theo phạm vi/điều kiện; Điều 33 quy định một số trường hợp đặc thù.</li><li>Hội đồng chỉ được thành lập đối với trường hợp Điều 33 khoản 2 và khi có quyết định thành lập; khi thành lập, Hội đồng thực hiện vai trò thẩm định của cơ quan chuyên môn về xây dựng.</li><li>Dự án kho cảng LNG phải xác định công trình chính theo Điều 33 khoản 3 trước khi kết luận.</li></ol>'+
-    '<h3>Thứ tự app áp dụng để xác định cơ quan thẩm định</h3><ol>'+
+    '<h3>Thứ tự công cụ áp dụng để xác định cơ quan thẩm định</h3><ol>'+
     '<li>Công trình <b>không</b> ảnh hưởng lớn đến an toàn, lợi ích cộng đồng → Chủ đầu tư tự tổ chức thẩm định.</li>'+
     '<li>Kho cảng có công trình chính là cầu cảng/bến cảng → Bộ Xây dựng (hàng hải).</li>'+
     '<li>Cấp đặc biệt, hoặc liên tỉnh, hoặc Quốc hội chấp thuận CTĐT → Bộ Công Thương.</li>'+
@@ -1353,24 +1347,24 @@ function buildRefs(){
 
   // Rủi ro
   $("#v-rr").innerHTML='<h2>Lưu ý và rủi ro pháp lý</h2><p class="lead">Các điểm rủi ro khi triển khai dự án hạ tầng khí - tuyến ống, kho cảng LNG, KCN/KKT, đất đai. Bấm vào từng mục để xem chi tiết.</p>'+
-    '<input class="txt search" id="rrSearch" placeholder="🔍 Tìm: đất, cảng, hội đồng, ký quỹ..."><div class="risk">'+
+    '<input class="txt search" id="rrSearch" placeholder="Tìm: đất, cảng, hội đồng, ký quỹ..."><div class="risk">'+
     RISKS.map((r,i)=>'<details class="rr"'+(i===0?" open":"")+'><summary>'+esc(r[0])+'</summary><p>'+esc(r[1]).replace(/\n/g,"<br>")+'</p></details>').join("")+'</div>';
 
   // Hướng dẫn
   $("#v-hd").innerHTML='<h2>Hướng dẫn sử dụng</h2><p class="lead">Công cụ giúp xác định nhanh thẩm quyền chấp thuận chủ trương đầu tư, thẩm định Báo cáo nghiên cứu khả thi (BCNCKT) và phê duyệt dự án cho các dự án hạ tầng khí của PV GAS.</p>'+
     '<div class="card panel"><h3 style="margin-top:0">Các bước tra cứu</h3><ol>'+
     '<li><b>Thông tin chung:</b> chọn loại công trình chính, phạm vi hành chính, vị trí (trong/ngoài KCN), mức ảnh hưởng an toàn cộng đồng.</li>'+
-    '<li><b>Chủ trương đầu tư:</b> đánh dấu "Có" cho mọi trường hợp tại Điều 24 Luật Đầu tư mà dự án thuộc. Các mục có gợi ý màu cam là trường hợp thường gặp với loại công trình bạn đã chọn.</li>'+
-    '<li><b>Nhóm dự án:</b> chọn lĩnh vực và nhập tổng mức đầu tư (tỷ đồng) - app tự phân Nhóm A/B/C; dự án do Quốc hội chấp thuận CTĐT được xác định tự động từ Bước 2.</li>'+
-    '<li><b>Cấp công trình:</b> nhập các thông số kỹ thuật có sẵn; app tính cấp cho từng tiêu chí và lấy cấp cao nhất.</li>'+
-    '<li><b>Kết quả:</b> xem 7 kết luận kèm lý do và căn cứ pháp lý; có thể <b>In / Lưu PDF</b> hoặc <b>Sao chép</b> để dán vào văn bản.</li><li><b>Nội dung hồ sơ:</b> bấm nút <b>📑 Nội dung hồ sơ</b> tại từng giai đoạn để xem nội dung Đề xuất dự án đầu tư, nội dung thẩm định, nội dung Quyết định chấp thuận chủ trương đầu tư; nội dung Báo cáo nghiên cứu khả thi, nội dung thẩm định của cơ quan chuyên môn và của người quyết định đầu tư; nội dung Quyết định phê duyệt dự án. Bấm vào căn cứ để mở văn bản gốc. Đánh dấu <b>In kèm nội dung hồ sơ</b> để đưa vào Phiếu kết quả. Tab <b>📑 Hồ sơ giai đoạn</b> tra cứu toàn bộ, không phụ thuộc dự án.</li></ol>'+
-    '<p style="margin-bottom:0">💡 Cột "Kết quả tạm tính" bên phải cập nhật ngay khi bạn thay đổi lựa chọn. Các câu hỏi không có lựa chọn sẵn, người dùng phải tự khai báo từng mục. Dữ liệu đã nhập được tự động lưu trên trình duyệt của bạn; bấm \"Tra cứu dự án khác\" ở bước Kết quả để xóa.</p>'+
-    '<p style="margin-bottom:0">💡 Cách nhập số: <b>25.000</b> hoặc <b>25000</b> (hai mươi lăm nghìn), <b>2,5</b> hoặc <b>2.5</b> (hai phẩy năm). Dòng "Hiểu là" bên dưới ô nhập cho biết app đã đọc số thế nào.</p></div>'+
+    '<li><b>Chủ trương đầu tư:</b> chọn "Có" cho các trường hợp tại Điều 24 Luật Đầu tư mà dự án thuộc; các trường hợp còn lại mặc định là "Không". Các mục có gợi ý màu cam là trường hợp thường gặp với loại công trình đã chọn.</li>'+
+    '<li><b>Nhóm dự án:</b> chọn lĩnh vực và nhập tổng mức đầu tư (tỷ đồng) - công cụ tự phân Nhóm A/B/C; dự án do Quốc hội chấp thuận CTĐT được xác định tự động từ Bước 2.</li>'+
+    '<li><b>Cấp công trình:</b> nhập các thông số kỹ thuật có sẵn; công cụ xác định cấp theo từng tiêu chí và lấy cấp cao nhất.</li>'+
+    '<li><b>Kết quả:</b> xem 7 kết luận kèm lý do và căn cứ pháp lý; có thể <b>In / Lưu PDF</b> hoặc <b>Sao chép</b> để dán vào văn bản.</li><li><b>Nội dung hồ sơ:</b> bấm nút <b>Nội dung hồ sơ</b> tại từng giai đoạn để xem nội dung Đề xuất dự án đầu tư, nội dung thẩm định, nội dung Quyết định chấp thuận chủ trương đầu tư; nội dung Báo cáo nghiên cứu khả thi, nội dung thẩm định của cơ quan chuyên môn và của người quyết định đầu tư; nội dung Quyết định phê duyệt dự án. Bấm vào căn cứ để mở văn bản gốc. Đánh dấu <b>In kèm nội dung hồ sơ</b> để đưa vào Phiếu kết quả. Tab <b>Hồ sơ giai đoạn</b> tra cứu toàn bộ, không phụ thuộc dự án.</li></ol>'+
+    '<p style="margin-bottom:0">Có thể chuyển qua lại giữa các bước theo thứ tự bất kỳ bằng cách bấm vào thanh bước phía trên; mục "Kết quả" luôn xem được, phần còn thiếu thông tin được liệt kê để bổ sung. Cột "Kết quả sơ bộ" bên phải cập nhật theo từng lựa chọn. Dữ liệu đã nhập được lưu trên trình duyệt đang sử dụng; bấm \"Tra cứu dự án khác\" ở bước Kết quả để xóa.</p>'+
+    '<p style="margin-bottom:0">Cách nhập số: <b>25.000</b> hoặc <b>25000</b> (hai mươi lăm nghìn), <b>2,5</b> hoặc <b>2.5</b> (hai phẩy năm). Dòng "Giá trị ghi nhận" bên dưới ô nhập cho biết số đã được đọc như thế nào.</p></div>'+
     '<h3>Các điểm chưa xác minh đầy đủ</h3><div class="warns">'+
-    '<div class="wn"><span class="wi">⚠</span><span><b>Người quyết định đầu tư</b>: xác định theo Luật Doanh nghiệp, Điều lệ và Quy chế phân cấp đầu tư nội bộ của PV GAS; app không tự tính theo giá trị tài sản.</span></div>'+
-    '<div class="wn"><span class="wi">⚠</span><span>Quy tắc giảm 1 cấp cho tuyến ống ≤ 1 km lấy từ Mục 2.10 (chung cho đường ống/cống/hào) - cần đối chiếu riêng cho Mục 2.10.5.</span></div>'+
-    '<div class="wn"><span class="wi">⚠</span><span>Đề nghị đối chiếu bản gốc Luật Đầu tư 143/2025/QH15, NĐ 96/2026/NĐ-CP, NĐ 217/2026/NĐ-CP, Luật Doanh nghiệp 59/2020/QH14, Thông tư 34/2026/TT-BXD trước khi dùng cho hồ sơ chính thức.</span></div></div>'+
-    '<h3>Căn cứ pháp lý</h3><div class="tbl-wrap"><table class="ref-t"><tr><th>Văn bản</th><th>Nội dung sử dụng trong app</th></tr>'+
+    '<div class="wn"><span class="wi">-</span><span><b>Người quyết định đầu tư</b>: xác định theo Luật Doanh nghiệp, Điều lệ và Quy chế phân cấp đầu tư nội bộ của PV GAS; công cụ không tự xác định theo giá trị tài sản.</span></div>'+
+    '<div class="wn"><span class="wi">-</span><span>Quy tắc giảm 1 cấp cho tuyến ống ≤ 1 km lấy từ Mục 2.10 (chung cho đường ống/cống/hào) - cần đối chiếu riêng cho Mục 2.10.5.</span></div>'+
+    '<div class="wn"><span class="wi">-</span><span>Đề nghị đối chiếu bản gốc Luật Đầu tư 143/2025/QH15, NĐ 96/2026/NĐ-CP, NĐ 217/2026/NĐ-CP, Luật Doanh nghiệp 59/2020/QH14, Thông tư 34/2026/TT-BXD trước khi dùng cho hồ sơ chính thức.</span></div></div>'+
+    '<h3>Căn cứ pháp lý</h3><div class="tbl-wrap"><table class="ref-t"><tr><th>Văn bản</th><th>Nội dung sử dụng trong công cụ</th></tr>'+
     '<tr><td>Luật Đầu tư 143/2025/QH15</td><td>Điều 24 (diện chấp thuận CTĐT), Điều 25 (thẩm quyền chấp thuận)</td></tr>'+
     '<tr><td>Nghị định 96/2026/NĐ-CP</td><td>Điều 32 khoản 6 (cơ quan tiếp nhận), Điều 34 (thời hạn chấp thuận của Thủ tướng Chính phủ), Điều 35 (thời hạn cấp tỉnh, dự án liên tỉnh)</td></tr>'+
     '<tr><td>Luật Xây dựng 135/2025/QH15</td><td>Điều 27 (Hội đồng thẩm định)</td></tr>'+
@@ -1378,7 +1372,7 @@ function buildRefs(){
     '<tr><td>Thông tư 55/2026/TT-BTC</td><td>Mẫu I.1.1, I.1.3 (hồ sơ đề nghị, đề xuất dự án), Mẫu I.2.1, I.2.3 (quyết định chấp thuận chủ trương đầu tư)</td></tr><tr><td>Nghị định 96/2026/NĐ-CP (bổ sung)</td><td>Khoản 1, 7 Điều 32 (hồ sơ, nội dung thẩm định); khoản 2, 8 Điều 34 và khoản 6, 7, 8 Điều 35 (hồ sơ, báo cáo thẩm định, nội dung quyết định chấp thuận CTĐT)</td></tr><tr><td>Luật Xây dựng 135/2025/QH15 (bổ sung)</td><td>Điều 24 (nội dung BCNCKT), khoản 3, 4 Điều 26 (người quyết định đầu tư thẩm định), khoản 4 Điều 27 (nội dung thẩm định của cơ quan chuyên môn)</td></tr><tr><td>Nghị định 217/2026/NĐ-CP (bổ sung)</td><td>Điều 29 (nội dung BCNCKT), Điều 35, 36 (hồ sơ, trình tự thẩm định), khoản 4 Điều 38, Điều 39 (nội dung quyết định phê duyệt dự án, Mẫu số 09, 10)</td></tr><tr><td>Luật PCCC và CNCH 55/2024/QH15; Nghị định 105/2025/NĐ-CP</td><td>Khoản 1 Điều 16 Luật (nội dung thẩm định thiết kế PCCC tích hợp); khoản 3 Điều 8, khoản 3 Điều 9 Nghị định (tự thẩm định Mẫu PC13, nội dung PCCC trong BCNCKT)</td></tr><tr><td>Thông tư 34/2026/TT-BXD</td><td>Phân cấp công trình (Mục 1.2.4, 1.2.5, 1.4.5, 2.2, 2.4, 2.10, 2.11)</td></tr>'+
     '<tr><td>Luật Xây dựng 135/2025/QH15</td><td>Khoản 2 Điều 17 (phân loại dự án theo quy mô: dự án do Quốc hội chấp thuận CTĐT, Nhóm A/B/C)</td></tr>'+
     '<tr><td>Luật Doanh nghiệp 59/2020/QH14 (sửa đổi, bổ sung bởi Luật 76/2025/QH15)</td><td>Thẩm quyền quyết định dự án đầu tư của công ty cổ phần - áp dụng cùng Điều lệ, Quy chế phân cấp đầu tư nội bộ PV GAS</td></tr>'+
-    '<tr><td>Luật Quản lý và đầu tư vốn nhà nước tại doanh nghiệp 68/2025/QH15; Nghị định 366/2025/NĐ-CP</td><td>Thay thế Luật 69/2014/QH13 từ 01/8/2025; tham chiếu cho quản lý vốn nhà nước, người đại diện phần vốn - không dùng để tính toán trong app</td></tr></table></div>';
+    '<tr><td>Luật Quản lý và đầu tư vốn nhà nước tại doanh nghiệp 68/2025/QH15; Nghị định 366/2025/NĐ-CP</td><td>Thay thế Luật 69/2014/QH13 từ 01/8/2025; tham chiếu cho quản lý vốn nhà nước, người đại diện phần vốn - không dùng để xác định kết quả trong công cụ</td></tr></table></div>';
 }
 
 /* ============================================================
@@ -1404,18 +1398,11 @@ function bind(){
     if(tg&&t.dataset.v){S[tg.dataset.tg]=t.dataset.v;update();return;}
     if(t.dataset.tmdt){S.tmdt=fmt(+t.dataset.tmdt);$("#f_tmdt").value=S.tmdt;update();return;}
     if(t.hasAttribute("data-next")){
-      const errs=stepErrors(S.step);
-      const box=$('[data-err="'+S.step+'"]');
-      if(errs.length){ if(box){box.innerHTML=errs.map(esc).join("<br>");box.classList.add("on");box.scrollIntoView({behavior:"smooth",block:"center"});} return; }
-      if(S.step===3){const fi=firstInvalid(); if(fi>=0){showStep(fi);const b=$('[data-err="'+fi+'"]');if(b){b.innerHTML=stepErrors(fi).map(esc).join("<br>");b.classList.add("on");}return;}}
-      showStep(S.step+1); return;
+      showStep(Math.min(4,S.step+1)); return;
     }
-    if(t.hasAttribute("data-allno")){for(let k=1;k<=22;k++) if(!S["c"+k]) S["c"+k]="khong";update();return;}
     if(t.hasAttribute("data-prev")){showStep(Math.max(0,S.step-1));return;}
-    if(t.dataset.go!=null&&!t.disabled){
-      const i=+t.dataset.go;
-      if(i===4){const fi=firstInvalid(); if(fi>=0){showStep(fi);const b=$('[data-err="'+fi+'"]');if(b){b.innerHTML=stepErrors(fi).map(esc).join("<br>");b.classList.add("on");}return;}}
-      showStep(i); return;
+    if(t.dataset.go!=null){
+      showStep(+t.dataset.go); return;
     }
     if(t.dataset.sd!=null&&t.closest("#v-wiz")){SD=+t.dataset.sd;paintSD(t.hasAttribute("data-sdgo"));return;}
     if(t.hasAttribute("data-print")){prepPrint();window.print();return;}
