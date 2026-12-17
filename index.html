@@ -212,14 +212,111 @@ table.ref-t td.num{font-weight:700;white-space:nowrap}
 .search{width:100%;max-width:420px;margin:10px 0 4px}
 footer{color:var(--muted);font-size:12.5px;text-align:center;padding:0 16px 30px}
 
+/* ================= IN / LƯU PDF (A4) ================= */
+#printDoc{display:none}
+.pd{font-family:"Times New Roman",Times,serif;font-size:11.5pt;line-height:1.4;color:#000;background:#fff}
+.pd-top{display:flex;justify-content:space-between;align-items:flex-end;gap:12pt;border-bottom:2pt solid #1f3864;padding-bottom:5pt;margin-bottom:12pt}
+.pd-top .org{font-weight:700;font-size:10.5pt;color:#1f3864;text-transform:uppercase;letter-spacing:.02em}
+.pd-top .sub{font-size:8.5pt;color:#555;margin-top:1pt}
+.pd-top .meta{font-size:9.5pt;text-align:right;color:#333;white-space:nowrap}
+.pd-top .rt{display:flex;align-items:flex-end;gap:8pt}
+.pd-top .qrb{text-align:center;font-size:7pt;color:#444;line-height:1.2}
+.pd-top .qr{display:block;width:21mm;height:21mm;margin:0 auto 1pt}
+.pd-top .code{font-weight:700;color:#1f3864;font-size:10.5pt}
+.pd .by{margin-top:8pt;text-align:center;font-style:italic;font-size:10pt;color:#1f3864}
+footer .au{display:block;margin-top:4px;font-weight:600;color:var(--text)}
+.pd h1{font-size:16pt;text-align:center;margin:6pt 0 2pt;color:#1f3864;letter-spacing:.04em}
+.pd .st{text-align:center;font-style:italic;font-size:11pt;margin:0}
+.pd .pj{text-align:center;font-weight:700;font-size:12.5pt;margin:8pt 0 4pt}
+.pd h2{font-size:11.5pt;margin:14pt 0 6pt;color:#1f3864;text-transform:uppercase;border-bottom:.75pt solid #9fb1cc;padding-bottom:2pt;break-after:avoid;page-break-after:avoid}
+.pd table{width:100%;border-collapse:collapse;font-size:10.5pt;table-layout:fixed}
+.pd th,.pd td{border:.75pt solid #8c99a8;padding:4pt 6pt;vertical-align:top;text-align:left;word-wrap:break-word}
+.pd th{background:#dfe6f0;font-weight:700;text-align:center;color:#1f3864}
+.pd tr{break-inside:avoid;page-break-inside:avoid}
+.pd thead{display:table-header-group}
+.pd .kpi td{text-align:center;vertical-align:middle;background:#f3f6fa}
+.pd .kpi .k{display:block;font-size:9pt;color:#555}
+.pd .kpi .v{display:block;font-size:11.5pt;font-weight:700;margin-top:1pt}
+.pd .flowt td{font-size:10pt}
+.pd .flowt .na{color:#666;font-style:italic}
+.pd td.num{text-align:center}
+.pd .res{font-weight:700}
+.pd .why{font-size:9.5pt;color:#333;margin-top:2pt}
+.pd td.cc{font-size:9.5pt}
+.pd ol{margin:0;padding-left:18pt}
+.pd li{margin:2pt 0;break-inside:avoid}
+.pd .kv td{padding:3pt 6pt}
+.pd .kv td:first-child{width:38%;background:#f3f6fa;font-weight:600}
+.pd table.kv.cap{margin-top:8pt}
+.pd .kv.cap td:first-child{width:auto;font-weight:400}
+.pd .kv.cap td:last-child{text-align:center}
+.pd .disc{margin-top:12pt;border:.75pt solid #c9a227;background:#fff8e1;padding:6pt 8pt;font-size:9.5pt;break-inside:avoid}
+.pd table.sign{margin-top:18pt;break-inside:avoid;page-break-inside:avoid}
+.pd table.sign td{border:0;text-align:center;padding:0}
+.pd .sign b{display:block;font-size:11pt}
+.pd .sign i{display:block;font-size:9.5pt}
+.pd .sign .sp{height:62pt}
+
 @media print{
-  header,.stepper,aside,.nav,.res-head .acts,footer,.no-print{display:none!important}
-  body{background:#fff;color:#000;font-size:12.5px}
-  .layout{display:block}
-  .card,.ri,.ph,.block{box-shadow:none;border-color:#bbb;break-inside:avoid}
-  .inputs-sum[open] summary{display:none}
+  @page{size:A4 portrait;margin:15mm 14mm 16mm 18mm;
+    @bottom-left{content:"Công cụ tra cứu thẩm quyền - trình tự dự án đầu tư PV GAS - Tác giả: Võ Việt Anh";font:8pt "Times New Roman",serif;color:#666}
+    @bottom-right{content:"Trang " counter(page) "/" counter(pages);font:8pt "Times New Roman",serif;color:#666}}
+  :root:not(#_){--bg:#fff;--surface:#fff;--surface2:#f1f3f6;--text:#000;--muted:#444;--border:#bbb;--primary:#1f3864;--primary-weak:#e8edf5;--ok-weak:#eaf5ee;--warn-weak:#fff6e5;--danger-weak:#fdecea;--violet-weak:#f1ecfb}
+  *{-webkit-print-color-adjust:exact;print-color-adjust:exact}
+  html,body{background:#fff!important;color:#000}
+  /* In thông thường (các tab tham chiếu, các bước nhập liệu) */
+  header,.stepper,aside,.nav,.res-head .acts,footer,.no-print,.search{display:none!important}
+  body{font-size:11pt}
   main{padding:0}
+  .wrap{max-width:none;padding:0}
+  .layout{display:block}
+  .card,.ri,.ph,.block,.risk details,.wn{box-shadow:none;border-color:#bbb;break-inside:avoid}
+  .tbl-wrap{overflow:visible;border-color:#bbb}
+  table.ref-t{min-width:0!important;font-size:10pt}
+  table.ref-t tr{break-inside:avoid}
+  .inputs-sum[open] summary{display:none}
+  /* In phiếu kết quả: chỉ in bản trình bày A4 */
+  body.print-report > *:not(#printDoc){display:none!important}
+  body.print-report #printDoc{display:block}
 }
+
+/* ================= NỘI DUNG HỒ SƠ THEO GIAI ĐOẠN ================= */
+.ph .sd-go{margin-top:10px;width:100%}
+.sd-wrap{scroll-margin-top:140px;margin:22px 0 6px;border:1.5px solid var(--border);border-radius:12px;background:var(--surface);padding:14px 16px}
+.sd-wrap h3{margin:0 0 4px}
+.sd-tabs{display:flex;gap:6px;flex-wrap:wrap;margin:10px 0 12px}
+.sd-tabs button{border:1.5px solid var(--border);background:var(--surface2);color:var(--text);border-radius:999px;padding:6px 14px;font:inherit;font-size:13.5px;cursor:pointer}
+.sd-tabs button.on{background:var(--primary);border-color:var(--primary);color:var(--primary-text);font-weight:600}
+.sd-ctx{font-size:13.5px;background:var(--primary-weak);border-radius:10px;padding:9px 12px;margin:0 0 10px}
+.sd-blk{border:1px solid var(--border);border-radius:10px;margin:10px 0;background:var(--surface)}
+.sd-blk>summary{cursor:pointer;padding:10px 12px;font-weight:700;list-style:none;display:flex;gap:8px;align-items:baseline;flex-wrap:wrap}
+.sd-blk>summary::-webkit-details-marker{display:none}
+.sd-blk>summary::before{content:"▸";color:var(--muted);transition:transform .15s}
+.sd-blk[open]>summary::before{transform:rotate(90deg)}
+.sd-blk .who{font-size:11.5px;font-weight:600;padding:1px 8px;border-radius:6px;background:var(--surface2);color:var(--muted)}
+.sd-blk .cnt{font-size:12px;font-weight:400;color:var(--muted);margin-left:auto}
+.sd-blk.na{opacity:.6;border-style:dashed}
+.sd-na{font-size:13px;color:var(--warn);background:var(--warn-weak);border-radius:8px;padding:6px 10px;margin:0 12px 8px}
+.sd-list{list-style:none;margin:0;padding:0 12px 6px}
+.sd-it{display:grid;grid-template-columns:26px 1fr;gap:8px;padding:8px 0;border-top:1px solid var(--border)}
+.sd-it .no{font-size:12px;font-weight:700;color:var(--primary);background:var(--primary-weak);border-radius:6px;height:22px;display:grid;place-items:center}
+.sd-it .tx{font-size:14px}
+.sd-fl{display:inline-block;font-size:11px;font-weight:700;padding:0 7px;border-radius:6px;margin-left:6px;vertical-align:1px}
+.sd-fl.bb{background:var(--ok-weak);color:var(--ok)}
+.sd-fl.kn{background:var(--surface2);color:var(--muted)}
+.sd-cites{display:flex;flex-wrap:wrap;gap:6px;margin-top:5px}
+.sd-cite{font-size:12px;padding:2px 9px;border-radius:6px;background:var(--surface2);color:var(--muted);text-decoration:none;border:1px solid transparent}
+a.sd-cite{color:var(--primary)}
+a.sd-cite:hover{border-color:var(--primary)}
+.sd-note{font-size:13px;color:var(--muted);padding:8px 12px 12px;border-top:1px dashed var(--border)}
+.sd-disc{font-size:12.5px;color:var(--muted);margin-top:8px}
+.sd-chk{display:inline-flex;align-items:center;gap:6px;font-size:13px;color:var(--muted);cursor:pointer;user-select:none}
+.sd-st{margin:22px 0 4px}
+.sd-st .bs{font-size:12.5px;color:var(--muted)}
+.pd h3.sdh{font-size:11pt;margin:10pt 0 4pt;color:#1f3864;break-after:avoid;page-break-after:avoid}
+.pd .sdb{font-weight:700;background:#f3f6fa}
+.pd .sdn{font-size:9.5pt;font-style:italic;color:#333}
+@media print{.sd-wrap{display:none!important}}
 </style>
 </head>
 <body>
@@ -229,13 +326,14 @@ footer{color:var(--muted);font-size:12.5px;text-align:center;padding:0 16px 30px
       <div class="logo" aria-hidden="true">TC</div>
       <div>
         <h1>Tra cứu thẩm quyền – trình tự dự án đầu tư PV GAS</h1>
-        <p>Luật Đầu tư 143/2025 • Luật Xây dựng 135/2025 • NĐ 96/2026 • NĐ 217/2026 • TT 34/2026/TT-BXD • Luật Đầu tư công 58/2024</p>
+        <p>Luật Đầu tư 143/2025 • Luật Xây dựng 135/2025 • NĐ 96/2026 • TT 55/2026/TT-BTC • NĐ 217/2026 • TT 34/2026/TT-BXD • Luật Doanh nghiệp 2020</p>
       </div>
     </div>
     <nav class="tabs" id="tabs">
       <button data-view="v-wiz" class="on">🔎 Tra cứu</button>
       <button data-view="v-ng">📏 Bảng ngưỡng</button>
       <button data-view="v-qt">🏛 Quy tắc thẩm định</button>
+      <button data-view="v-hs">📑 Hồ sơ giai đoạn</button>
       <button data-view="v-rr">⚠ Lưu ý rủi ro</button>
       <button data-view="v-hd">❓ Hướng dẫn</button>
     </nav>
@@ -255,10 +353,12 @@ footer{color:var(--muted);font-size:12.5px;text-align:center;padding:0 16px 30px
   <!-- ================= REFERENCE VIEWS ================= -->
   <section class="view ref" id="v-ng"></section>
   <section class="view ref" id="v-qt"></section>
+  <section class="view ref" id="v-hs"></section>
   <section class="view ref" id="v-rr"></section>
   <section class="view ref guide" id="v-hd"></section>
 </main>
-<footer>Công cụ sàng lọc, tra cứu nhanh — không thay thế việc rà soát hồ sơ dự án và đối chiếu văn bản pháp luật gốc.</footer>
+<footer>Công cụ sàng lọc, tra cứu nhanh - không thay thế việc rà soát hồ sơ dự án và đối chiếu văn bản pháp luật gốc.<span class="au">Tác giả: Võ Việt Anh - Kỹ sư phát triển dự án - Công ty Quản lý dự án Khí (DAK)</span></footer>
+<div id="printDoc" aria-hidden="true"></div>
 
 <script>
 (function(){
@@ -268,19 +368,19 @@ footer{color:var(--muted);font-size:12.5px;text-align:center;padding:0 16px 30px
    DỮ LIỆU (nguồn: TRA_CUU_PVGAS_BCNCKT_217_2026_HOP_NHAT2.xlsx)
    ============================================================ */
 
-// Ngưỡng cấp công trình — sheet DU_LIEU_NGUONG
+// Ngưỡng cấp công trình - sheet DU_LIEU_NGUONG
 const NG_GROUPS = [
-  {title:"A. Kho chứa khí hóa lỏng (LNG/LPG) — mức độ công suất (Mục 1.2.4.6)", rows:[
+  {title:"A. Kho chứa khí hóa lỏng (LNG/LPG) - mức độ công suất (Mục 1.2.4.6)", rows:[
     ["KHO_DACBIET","Tổng dung tích chứa toàn kho: LỚN HƠN ngưỡng ⇒ Cấp đặc biệt",100,"nghìn m³","Mục 1.2.4.6 Bảng 1.2"],
     ["KHO_CAPI","Tổng dung tích chứa toàn kho: TỪ ngưỡng trở lên (và ≤ ngưỡng đặc biệt) ⇒ Cấp I; dưới ngưỡng ⇒ Cấp II",5,"nghìn m³","Mục 1.2.4.6 Bảng 1.2"]]},
-  {title:"B. Kết cấu bể chứa — dung tích và chiều cao (Mục 2.4)", rows:[
+  {title:"B. Kết cấu bể chứa - dung tích và chiều cao (Mục 2.4)", rows:[
     ["BE_DT_CAPI","Dung tích bể chứa: LỚN HƠN ngưỡng ⇒ Cấp I",15,"nghìn m³","Mục 2.4.a Bảng 2"],
     ["BE_DT_CAPII","Dung tích bể chứa: TỪ ngưỡng trở lên ⇒ Cấp II",5,"nghìn m³","Mục 2.4.a Bảng 2"],
     ["BE_DT_CAPIII","Dung tích bể chứa: TỪ ngưỡng trở lên ⇒ Cấp III; dưới ngưỡng ⇒ Cấp IV",1,"nghìn m³","Mục 2.4.a Bảng 2"],
     ["BE_CC_CAPI","Chiều cao kết cấu bể: TỪ ngưỡng trở lên ⇒ Cấp I",75,"m","Mục 2.4.b Bảng 2"],
     ["BE_CC_CAPII","Chiều cao kết cấu bể: LỚN HƠN ngưỡng ⇒ Cấp II",28,"m","Mục 2.4.b Bảng 2"],
     ["BE_CC_CAPIII","Chiều cao kết cấu bể: TỪ ngưỡng trở lên ⇒ Cấp III; dưới ngưỡng ⇒ Cấp IV",6,"m","Mục 2.4.b Bảng 2"]]},
-  {title:"C. Bến cảng / cầu cảng — chiều cao, diện tích, tải trọng tàu (Mục 2.11.1, 1.4.5.1)", rows:[
+  {title:"C. Bến cảng / cầu cảng - chiều cao, diện tích, tải trọng tàu (Mục 2.11.1, 1.4.5.1)", rows:[
     ["BEN_CC_DACBIET","Chiều cao bến cảng: LỚN HƠN ngưỡng ⇒ Cấp đặc biệt",20,"m","Mục 2.11.1.a Bảng 2"],
     ["BEN_CC_CAPI","Chiều cao bến cảng: LỚN HƠN ngưỡng ⇒ Cấp I",15,"m","Mục 2.11.1.a Bảng 2"],
     ["BEN_CC_CAPII","Chiều cao bến cảng: LỚN HƠN ngưỡng ⇒ Cấp II",10,"m","Mục 2.11.1.a Bảng 2"],
@@ -292,9 +392,9 @@ const NG_GROUPS = [
     ["TAU_CAPI","Tải trọng tàu cập cảng: LỚN HƠN ngưỡng ⇒ Cấp I",40,"nghìn DWT","Mục 1.4.5.1.a Bảng 1.4"],
     ["TAU_CAPII","Tải trọng tàu cập cảng: LỚN HƠN ngưỡng ⇒ Cấp II",20,"nghìn DWT","Mục 1.4.5.1.a Bảng 1.4"],
     ["TAU_CAPIII","Tải trọng tàu cập cảng: LỚN HƠN ngưỡng ⇒ Cấp III; còn lại ⇒ Cấp IV",5,"nghìn DWT","Mục 1.4.5.1.a Bảng 1.4"]]},
-  {title:"D. Tuyến đường ống dẫn khí — đường kính và chiều dài (Mục 2.10.5)", rows:[
+  {title:"D. Tuyến đường ống dẫn khí - đường kính và chiều dài (Mục 2.10.5)", rows:[
     ["ONG_DK_CAPI","Đường kính trong ống: TỪ ngưỡng trở lên ⇒ Cấp I; dưới ngưỡng ⇒ Cấp II",300,"mm","Mục 2.10.5.a Bảng 2"],
-    ["ONG_CD_GIAM","Tổng chiều dài tuyến: TỪ ngưỡng trở xuống ⇒ giảm 1 cấp (không thấp hơn Cấp IV)",1,"km","Mục 2.10 (áp dụng chung nhóm đường ống/cống/hào — cần đối chiếu riêng cho 2.10.5)"]]},
+    ["ONG_CD_GIAM","Tổng chiều dài tuyến: TỪ ngưỡng trở xuống ⇒ giảm 1 cấp (không thấp hơn Cấp IV)",1,"km","Mục 2.10 (áp dụng chung nhóm đường ống/cống/hào - cần đối chiếu riêng cho 2.10.5)"]]},
   {title:"E. Nhà máy chế biến khí / lọc hóa dầu (Mục 1.2.4.2, 1.2.4.3)", rows:[
     ["NM_CBK_DACBIET","Nhà máy chế biến khí (GPP): công suất TỪ ngưỡng trở lên ⇒ Cấp đặc biệt; dưới ngưỡng ⇒ Cấp I",10,"triệu m³ khí/ngày","Mục 1.2.4.3 Bảng 1.2"],
     ["NM_LHD_DACBIET","Nhà máy lọc hóa dầu: công suất TỪ ngưỡng trở lên ⇒ Cấp đặc biệt; dưới ngưỡng ⇒ Cấp I",5,"triệu tấn/năm","Mục 1.2.4.2 Bảng 1.2"]]},
@@ -316,20 +416,21 @@ const NG_GROUPS = [
 const NG = {};
 NG_GROUPS.forEach(g=>g.rows.forEach(r=>{NG[r[0]]=r[2];}));
 
-// Thời hạn — sheet DU_LIEU_THOI_HAN
-const TH = {CTDT_TINH:17, QUOCGIA:60, A_CAPI:25, A_KHAC:20, B_CAPI:20, B_KHAC:16, C_CAPI:15, C_KHAC:12};
+// Thời hạn - sheet DU_LIEU_THOI_HAN
+const TH = {CTDT_TTG:25, CTDT_TINH:17, QUOCGIA:60, A_CAPI:25, A_KHAC:20, B_CAPI:20, B_KHAC:16, C_CAPI:15, C_KHAC:12};
 const TH_ROWS = [
-  ["Chấp thuận CTĐT — thẩm quyền Chủ tịch UBND cấp tỉnh (14 ngày thẩm định + 3 ngày ban hành quyết định)",TH.CTDT_TINH,"ngày làm việc","Điều 35 NĐ 96/2026/NĐ-CP"],
-  ["Thẩm định BCNCKT — dự án quan trọng quốc gia",TH.QUOCGIA,"ngày","Điều 37 khoản 1 NĐ 217/2026/NĐ-CP"],
-  ["Thẩm định BCNCKT — Nhóm A, công trình Cấp I trở lên",TH.A_CAPI,"ngày làm việc","Điều 37 khoản 1 NĐ 217/2026/NĐ-CP"],
-  ["Thẩm định BCNCKT — Nhóm A, các trường hợp còn lại",TH.A_KHAC,"ngày làm việc","Điều 37 khoản 1 NĐ 217/2026/NĐ-CP"],
-  ["Thẩm định BCNCKT — Nhóm B, công trình Cấp I trở lên",TH.B_CAPI,"ngày làm việc","Điều 37 khoản 1 NĐ 217/2026/NĐ-CP"],
-  ["Thẩm định BCNCKT — Nhóm B, các trường hợp còn lại",TH.B_KHAC,"ngày làm việc","Điều 37 khoản 1 NĐ 217/2026/NĐ-CP"],
-  ["Thẩm định BCNCKT — Nhóm C, công trình Cấp I trở lên",TH.C_CAPI,"ngày làm việc","Điều 37 khoản 1 NĐ 217/2026/NĐ-CP"],
-  ["Thẩm định BCNCKT — Nhóm C, các trường hợp còn lại",TH.C_KHAC,"ngày làm việc","Điều 37 khoản 1 NĐ 217/2026/NĐ-CP"]
+  ["Chấp thuận CTĐT - thẩm quyền Thủ tướng Chính phủ (20 ngày Bộ Tài chính thẩm định, trình + 05 ngày Thủ tướng xem xét, chấp thuận)",TH.CTDT_TTG,"ngày làm việc","Điều 34 NĐ 96/2026/NĐ-CP"],
+  ["Chấp thuận CTĐT - thẩm quyền Chủ tịch UBND cấp tỉnh (14 ngày thẩm định + 3 ngày ban hành quyết định)",TH.CTDT_TINH,"ngày làm việc","Điều 35 NĐ 96/2026/NĐ-CP"],
+  ["Thẩm định BCNCKT - dự án do Quốc hội quyết định/chấp thuận chủ trương đầu tư",TH.QUOCGIA,"ngày","Điều 37 khoản 1 NĐ 217/2026/NĐ-CP"],
+  ["Thẩm định BCNCKT - Nhóm A, công trình Cấp I trở lên",TH.A_CAPI,"ngày làm việc","Điều 37 khoản 1 NĐ 217/2026/NĐ-CP"],
+  ["Thẩm định BCNCKT - Nhóm A, các trường hợp còn lại",TH.A_KHAC,"ngày làm việc","Điều 37 khoản 1 NĐ 217/2026/NĐ-CP"],
+  ["Thẩm định BCNCKT - Nhóm B, công trình Cấp I trở lên",TH.B_CAPI,"ngày làm việc","Điều 37 khoản 1 NĐ 217/2026/NĐ-CP"],
+  ["Thẩm định BCNCKT - Nhóm B, các trường hợp còn lại",TH.B_KHAC,"ngày làm việc","Điều 37 khoản 1 NĐ 217/2026/NĐ-CP"],
+  ["Thẩm định BCNCKT - Nhóm C, công trình Cấp I trở lên",TH.C_CAPI,"ngày làm việc","Điều 37 khoản 1 NĐ 217/2026/NĐ-CP"],
+  ["Thẩm định BCNCKT - Nhóm C, các trường hợp còn lại",TH.C_KHAC,"ngày làm việc","Điều 37 khoản 1 NĐ 217/2026/NĐ-CP"]
 ];
 
-// Ngưỡng phân nhóm — sheet NHOM_DU_AN_PVGAS (Luật Đầu tư công 58/2024)
+// Ngưỡng phân nhóm dự án theo quy mô - khoản 2 Điều 17 Luật Xây dựng 135/2025/QH15
 const LINH_VUC = [
   {v:"daukhi", t:"Khai thác dầu khí", a:4600, b:240},
   {v:"hatang", t:"Cấp thoát nước, xử lý rác thải và hạ tầng kỹ thuật khác", a:3000, b:160},
@@ -338,19 +439,12 @@ const LINH_VUC = [
   {v:"kcn", t:"Hạ tầng khu công nghiệp, khu chế xuất, khu công nghệ cao", a:0, b:0},
   {v:"docHai", t:"Sản xuất chất độc hại, chất nổ (trừ quốc phòng – an ninh)", a:0, b:0}
 ];
-const QTQG_CRIT = [
-  "Sử dụng vốn đầu tư công từ 30.000 tỷ đồng trở lên;",
-  "Ảnh hưởng lớn đến môi trường hoặc tiềm ẩn khả năng ảnh hưởng nghiêm trọng đến môi trường: (a) nhà máy điện hạt nhân; (b) chuyển mục đích sử dụng đất rừng đặc dụng ≥ 50 ha; rừng phòng hộ đầu nguồn, biên giới ≥ 50 ha; rừng phòng hộ chắn gió, chắn cát bay, chắn sóng, lấn biển ≥ 500 ha; rừng sản xuất ≥ 1.000 ha;",
-  "Chuyển mục đích sử dụng đất trồng lúa nước từ hai vụ trở lên với quy mô ≥ 500 ha;",
-  "Di dân tái định cư từ 20.000 người trở lên ở miền núi, từ 50.000 người trở lên ở các vùng khác;",
-  "Dự án đòi hỏi áp dụng cơ chế, chính sách đặc biệt cần được Quốc hội quyết định."
-];
 
-// Danh mục Điều 24 — sheet CHECKLIST_XAC_DINH_CTDT
+// Danh mục Điều 24 - sheet CHECKLIST_XAC_DINH_CTDT
 const CTDT_GROUPS = [
-  {cap:"QH", title:"Nhóm 1 — Thẩm quyền Quốc hội", badge:"b-qh", items:[
+  {cap:"QH", title:"Nhóm 1 - Thẩm quyền Quốc hội", badge:"b-qh", items:[
     [1,"Dự án đầu tư có yêu cầu áp dụng cơ chế, chính sách đặc biệt, khác với quy định của luật, nghị quyết của Quốc hội","Rất hiếm gặp với dự án hạ tầng khí PV GAS thông thường"]]},
-  {cap:"TTG", title:"Nhóm 2 — Thẩm quyền Thủ tướng Chính phủ", badge:"b-ttg", items:[
+  {cap:"TTG", title:"Nhóm 2 - Thẩm quyền Thủ tướng Chính phủ", badge:"b-ttg", items:[
     [2,"Dự án chuyển mục đích sử dụng đất rừng đặc dụng/phòng hộ đầu nguồn/biên giới ≥ 50 ha; rừng phòng hộ chắn gió, chắn cát bay và chắn sóng, lấn biển ≥ 500 ha; rừng sản xuất ≥ 1.000 ha"],
     [3,"Dự án chuyển mục đích sử dụng đất trồng lúa nước từ 2 vụ trở lên, quy mô ≥ 500 ha"],
     [4,"Dự án tái định cư từ 20.000 người trở lên ở miền núi, từ 50.000 người trở lên ở vùng khác"],
@@ -359,7 +453,7 @@ const CTDT_GROUPS = [
     [7,"Dự án đầu tư nhà máy điện hạt nhân"],
     [8,"Dự án của nhà đầu tư nước ngoài trong lĩnh vực kinh doanh dịch vụ viễn thông có hạ tầng mạng, trồng rừng, xuất bản, báo chí"],
     [9,"Dự án đầu tư khác thuộc diện chấp thuận chủ trương đầu tư của Thủ tướng Chính phủ theo quy định của pháp luật khác"]]},
-  {cap:"TINH", title:"Nhóm 3 — Thẩm quyền Chủ tịch UBND cấp tỉnh", badge:"b-tinh", items:[
+  {cap:"TINH", title:"Nhóm 3 - Thẩm quyền Chủ tịch UBND cấp tỉnh", badge:"b-tinh", items:[
     [10,"Dự án tái định cư từ 10.000 đến dưới 20.000 người ở miền núi, từ 20.000 đến dưới 50.000 người ở vùng khác"],
     [11,"Dự án tại khu vực bảo vệ I, II của di tích quốc gia, di tích quốc gia đặc biệt (trừ khu vực bảo vệ I của di tích quốc gia đặc biệt thuộc di sản thế giới)"],
     [12,"Dự án có đề nghị Nhà nước giao đất, cho thuê đất KHÔNG qua đấu giá quyền sử dụng đất, KHÔNG qua đấu thầu lựa chọn nhà đầu tư; hoặc có đề nghị CHUYỂN MỤC ĐÍCH sử dụng đất","★ Thường gặp nhất với dự án kho LNG/LPG, tuyến ống"],
@@ -393,7 +487,7 @@ const LOAI_FULL = {
   phutro:"Công trình phụ trợ khác (Nhiệt điện/Trạm biến áp/Ống khói/Trạm bán lẻ)"
 };
 
-// Ma trận thẩm quyền thẩm định — sheet DM_THAM_QUYEN_THAM_DINH
+// Ma trận thẩm quyền thẩm định - sheet DM_THAM_QUYEN_THAM_DINH
 const DM_ROWS = [
   ["Dự án thuộc lĩnh vực hàng hải (bến cảng, khu bến cảng, cầu cảng biển...)","Cơ quan chuyên môn về xây dựng thuộc BỘ XÂY DỰNG","Không mặc nhiên; chỉ áp dụng Hội đồng nếu thuộc khoản 2 Điều 33 và được thành lập","Điều 33 khoản 1 điểm b; Điều 34 NĐ 217/2026/NĐ-CP"],
   ["Dự án: (i) quan trọng quốc gia do bộ/cơ quan trung ương là cơ quan chủ quản; (ii) do Quốc hội quyết định/chấp thuận CTĐT; (iii) do Thủ tướng Chính phủ giao thẩm định; (iv) thực hiện trên địa bàn từ 02 tỉnh/thành phố trở lên; hoặc (v) có công trình cấp đặc biệt","Cơ quan chuyên môn về xây dựng thuộc BỘ QUẢN LÝ CÔNG TRÌNH XÂY DỰNG CHUYÊN NGÀNH; đối với công trình dầu khí PV GAS thuộc phạm vi quản lý của Bộ Công Thương: BỘ CÔNG THƯƠNG","Riêng dự án quan trọng quốc gia và dự án do Quốc hội quyết định/chấp thuận CTĐT: CÓ THỂ thành lập Hội đồng; nếu thành lập thì Hội đồng thực hiện vai trò thẩm định BCNCKT. Các trường hợp khác: không mặc nhiên có Hội đồng.","Điều 32 khoản 2; Điều 33 khoản 2; Điều 34 NĐ 217/2026/NĐ-CP"],
@@ -404,25 +498,129 @@ const DM_ROWS = [
   ["Dự án chỉ yêu cầu lập Báo cáo kinh tế - kỹ thuật theo quy định pháp luật","Không thuộc trường hợp phải thẩm định BCNCKT tại cơ quan chuyên môn về xây dựng","Không áp dụng","Luật Xây dựng 2025 và NĐ 217/2026/NĐ-CP"]
 ];
 
-// Lưu ý rủi ro — sheet LUU_Y_RUI_RO
+// Lưu ý rủi ro - sheet LUU_Y_RUI_RO
 const RISKS = [
-  ["Xác định sai thẩm quyền chấp thuận chủ trương đầu tư","RỦI RO TRỌNG YẾU: xác định sai cấp thẩm quyền (Thủ tướng Chính phủ hay Chủ tịch UBND cấp tỉnh) có thể dẫn đến hồ sơ bị trả lại hoặc Quyết định CTĐT bị vô hiệu. Một dự án có thể đồng thời rơi vào nhiều khoản của Điều 24 (ví dụ tuyến ống vừa xin giao đất, vừa đi qua khu vực ảnh hưởng quốc phòng – an ninh) — cần rà soát TOÀN BỘ các trường hợp, không chỉ chọn 1 trường hợp thuận tiện nhất."],
-  ["Tuyến đường ống dẫn khí — đa tỉnh và hành lang an toàn","Nếu dự án đầu tư xây dựng trên địa bàn từ 02 tỉnh/thành phố trở lên thì thẩm quyền thẩm định BCNCKT chuyển lên cơ quan chuyên môn về xây dựng thuộc bộ quản lý công trình xây dựng chuyên ngành; đối với dự án dầu khí PV GAS thuộc phạm vi quản lý của Bộ Công Thương: Bộ Công Thương. Căn cứ Điều 32 khoản 2 NĐ 217/2026/NĐ-CP."],
-  ["Tuyến đường ống dẫn khí — cấp công trình theo đoạn tuyến","Cấp công trình của tuyến ống được xác định theo CÔNG TRÌNH/ĐOẠN CÓ CẤP CAO NHẤT trên toàn tuyến (ví dụ đoạn qua sông/biển có thể có cấp khác đoạn trên đất liền theo Mục 2.10.5.b TT 34/2026) — không được lấy cấp của đoạn tuyến \"thuận lợi\" để né thẩm quyền cấp cao hơn."],
-  ["Kho cảng chứa LNG — hai chế độ thẩm quyền song song","Dự án kho cảng LNG thường có 2 nhóm công trình chính với thẩm quyền thẩm định KHÁC NHAU: (i) Kho chứa khí hóa lỏng → theo hệ thống Công Thương (Bộ/Sở tùy cấp, phạm vi); (ii) Cầu cảng/bến cảng → theo hệ thống Bộ Xây dựng (lĩnh vực hàng hải, Điều 33.1.b NĐ 217/2026). Cần XÁC ĐỊNH RÕ CÔNG TRÌNH CHÍNH của dự án trước khi trình thẩm định để tránh trình sai cơ quan hoặc phải làm lại thủ tục."],
-  ["Kho cảng chứa LNG — quy tắc tăng cấp cho bể chứa khí hóa lỏng","Theo TT 34/2026/TT-BXD, kết cấu bể/kho chứa khí hóa lỏng (chất khí nguy hiểm) sau khi xác định cấp theo bảng thông thường phải TĂNG LÊN 01 CẤP, không thấp hơn Cấp II và không có Cấp đặc biệt. Bỏ sót quy tắc này dẫn đến xác định sai cấp công trình và sai thẩm quyền."],
-  ["Kho cảng chứa LNG — giao khu vực biển","Nếu có hạng mục cầu cảng, phao rót dầu/khí ngoài khơi, dự án có thể đồng thời thuộc diện \"đề nghị Nhà nước giao khu vực biển\" (Điều 24 Luật Đầu tư) — phát sinh thêm thủ tục giao khu vực biển theo pháp luật tài nguyên, môi trường biển và hải đảo, độc lập với thủ tục giao đất trên bờ."],
-  ["Dự án trong KCN/KKT — điều kiện áp dụng thẩm quyền Ban Quản lý","Thẩm quyền của Ban Quản lý KCN/KCX/KCNC/KKT theo Điều 25 khoản 4 Luật Đầu tư CHỈ áp dụng khi: (i) dự án PHÙ HỢP quy hoạch KCN/KKT đã được cấp có thẩm quyền phê duyệt; và (ii) dự án vốn dĩ thuộc thẩm quyền cấp TỈNH (không áp dụng nếu dự án thuộc thẩm quyền Thủ tướng/Quốc hội). Nếu dự án không phù hợp quy hoạch KCN/KKT đã duyệt, thẩm quyền vẫn thuộc Chủ tịch UBND cấp tỉnh, KHÔNG chuyển sang Ban Quản lý."],
-  ["Dự án trong KCN/KKT — thẩm định BCNCKT vẫn có thể thuộc Bộ","Không mặc định Ban Quản lý: theo Điều 32 khoản 3 NĐ 217/2026/NĐ-CP, Ban Quản lý thẩm định các dự án thuộc khoản 1 Điều 32 trên địa bàn quản lý, TRỪ dự án thuộc khoản 2 Điều 32."],
-  ["Hội đồng thẩm định — không đồng nhất với \"cơ quan Bộ\"","Theo khoản 2 Điều 33, đối với dự án quan trọng quốc gia và dự án do Quốc hội quyết định/chấp thuận CTĐT, Bộ quản lý công trình xây dựng chuyên ngành hoặc UBND cấp tỉnh được thành lập Hội đồng; theo khoản 1 Điều 34, Hội đồng thực hiện vai trò thẩm định BCNCKT của cơ quan chuyên môn về xây dựng. Việc thành lập thực hiện theo đề xuất của cơ quan chuyên môn về xây dựng."],
-  ["Giao đất/cho thuê đất và chuyển mục đích sử dụng đất — điều kiện khác nhau","\"Giao đất, cho thuê đất không qua đấu giá, đấu thầu\" và \"chuyển mục đích sử dụng đất\" tuy cùng một trường hợp tại Điều 24 nhưng có ĐIỀU KIỆN ÁP DỤNG và HỒ SƠ KHÁC NHAU (xem Điều 35 khoản 2–4 NĐ 96/2026) — đặc biệt lưu ý các trường hợp LOẠI TRỪ tại Điều 24 (ví dụ dự án của cá nhân không thuộc diện phải có văn bản chấp thuận, dự án hạ tầng cụm công nghiệp, dự án khai thác khoáng sản đấu giá...) và tại Điều 35 khoản 4 (dự án điện lực không phải làm thủ tục CTĐT theo pháp luật điện lực)."],
-  ["Giao đất / chuyển mục đích sử dụng đất — chuyển đất lúa, đất rừng","Nếu dự án đề xuất chuyển mục đích sử dụng đất trồng lúa, đất rừng phòng hộ, đất rừng đặc dụng hoặc chuyển mục đích sử dụng rừng, hồ sơ phải được lấy ý kiến thẩm định RIÊNG của Bộ Nông nghiệp và Môi trường (đối với dự án thuộc thẩm quyền Thủ tướng) hoặc cơ quan chuyên môn cấp tỉnh tương ứng — đây là bước thường bị bỏ sót làm kéo dài thời gian thẩm định."],
-  ["Phân biệt Phương án tổng thể GPMB và Phương án bồi thường chi tiết","Phương án tổng thể về bồi thường, hỗ trợ, tái định cư lập ở giai đoạn nghiên cứu khả thi (theo NĐ 217/2026) khác biệt về bản chất pháp lý với Phương án bồi thường chi tiết theo Luật Đất đai — không được đánh đồng hai loại tài liệu này khi lập hồ sơ."],
-  ["Vai trò của chủ đầu tư trong công tác GPMB","Chủ đầu tư dự án KHÔNG lập, thẩm định, phê duyệt phương án bồi thường — các chức năng này thuộc đơn vị thực hiện bồi thường và UBND cấp có thẩm quyền. Vai trò của chủ đầu tư là phối hợp và cam kết ứng vốn."],
+  ["Xác định sai thẩm quyền chấp thuận chủ trương đầu tư","RỦI RO TRỌNG YẾU: xác định sai cấp thẩm quyền (Thủ tướng Chính phủ hay Chủ tịch UBND cấp tỉnh) có thể dẫn đến hồ sơ bị trả lại hoặc Quyết định CTĐT bị vô hiệu. Một dự án có thể đồng thời rơi vào nhiều khoản của Điều 24 (ví dụ tuyến ống vừa xin giao đất, vừa đi qua khu vực ảnh hưởng quốc phòng – an ninh) - cần rà soát TOÀN BỘ các trường hợp, không chỉ chọn 1 trường hợp thuận tiện nhất."],
+  ["Tuyến đường ống dẫn khí - đa tỉnh và hành lang an toàn","Nếu dự án đầu tư xây dựng trên địa bàn từ 02 tỉnh/thành phố trở lên thì thẩm quyền thẩm định BCNCKT chuyển lên cơ quan chuyên môn về xây dựng thuộc bộ quản lý công trình xây dựng chuyên ngành; đối với dự án dầu khí PV GAS thuộc phạm vi quản lý của Bộ Công Thương: Bộ Công Thương. Căn cứ Điều 32 khoản 2 NĐ 217/2026/NĐ-CP."],
+  ["Tuyến đường ống dẫn khí - cấp công trình theo đoạn tuyến","Cấp công trình của tuyến ống được xác định theo CÔNG TRÌNH/ĐOẠN CÓ CẤP CAO NHẤT trên toàn tuyến (ví dụ đoạn qua sông/biển có thể có cấp khác đoạn trên đất liền theo Mục 2.10.5.b TT 34/2026) - không được lấy cấp của đoạn tuyến \"thuận lợi\" để né thẩm quyền cấp cao hơn."],
+  ["Kho cảng chứa LNG - hai chế độ thẩm quyền song song","Dự án kho cảng LNG thường có 2 nhóm công trình chính với thẩm quyền thẩm định KHÁC NHAU: (i) Kho chứa khí hóa lỏng → theo hệ thống Công Thương (Bộ/Sở tùy cấp, phạm vi); (ii) Cầu cảng/bến cảng → theo hệ thống Bộ Xây dựng (lĩnh vực hàng hải, Điều 33.1.b NĐ 217/2026). Cần XÁC ĐỊNH RÕ CÔNG TRÌNH CHÍNH của dự án trước khi trình thẩm định để tránh trình sai cơ quan hoặc phải làm lại thủ tục."],
+  ["Kho cảng chứa LNG - quy tắc tăng cấp cho bể chứa khí hóa lỏng","Theo TT 34/2026/TT-BXD, kết cấu bể/kho chứa khí hóa lỏng (chất khí nguy hiểm) sau khi xác định cấp theo bảng thông thường phải TĂNG LÊN 01 CẤP, không thấp hơn Cấp II và không có Cấp đặc biệt. Bỏ sót quy tắc này dẫn đến xác định sai cấp công trình và sai thẩm quyền."],
+  ["Kho cảng chứa LNG - giao khu vực biển","Nếu có hạng mục cầu cảng, phao rót dầu/khí ngoài khơi, dự án có thể đồng thời thuộc diện \"đề nghị Nhà nước giao khu vực biển\" (Điều 24 Luật Đầu tư) - phát sinh thêm thủ tục giao khu vực biển theo pháp luật tài nguyên, môi trường biển và hải đảo, độc lập với thủ tục giao đất trên bờ."],
+  ["Dự án trong KCN/KKT - điều kiện áp dụng thẩm quyền Ban Quản lý","Thẩm quyền của Ban Quản lý KCN/KCX/KCNC/KKT theo Điều 25 khoản 4 Luật Đầu tư CHỈ áp dụng khi: (i) dự án PHÙ HỢP quy hoạch KCN/KKT đã được cấp có thẩm quyền phê duyệt; và (ii) dự án vốn dĩ thuộc thẩm quyền cấp TỈNH (không áp dụng nếu dự án thuộc thẩm quyền Thủ tướng/Quốc hội). Nếu dự án không phù hợp quy hoạch KCN/KKT đã duyệt, thẩm quyền vẫn thuộc Chủ tịch UBND cấp tỉnh, KHÔNG chuyển sang Ban Quản lý."],
+  ["Dự án trong KCN/KKT - thẩm định BCNCKT vẫn có thể thuộc Bộ","Không mặc định Ban Quản lý: theo Điều 32 khoản 3 NĐ 217/2026/NĐ-CP, Ban Quản lý thẩm định các dự án thuộc khoản 1 Điều 32 trên địa bàn quản lý, TRỪ dự án thuộc khoản 2 Điều 32."],
+  ["Hội đồng thẩm định - không đồng nhất với \"cơ quan Bộ\"","Theo khoản 2 Điều 33, đối với dự án quan trọng quốc gia và dự án do Quốc hội quyết định/chấp thuận CTĐT, Bộ quản lý công trình xây dựng chuyên ngành hoặc UBND cấp tỉnh được thành lập Hội đồng; theo khoản 1 Điều 34, Hội đồng thực hiện vai trò thẩm định BCNCKT của cơ quan chuyên môn về xây dựng. Việc thành lập thực hiện theo đề xuất của cơ quan chuyên môn về xây dựng."],
+  ["Giao đất/cho thuê đất và chuyển mục đích sử dụng đất - điều kiện khác nhau","\"Giao đất, cho thuê đất không qua đấu giá, đấu thầu\" và \"chuyển mục đích sử dụng đất\" tuy cùng một trường hợp tại Điều 24 nhưng có ĐIỀU KIỆN ÁP DỤNG và HỒ SƠ KHÁC NHAU (xem Điều 35 khoản 2–4 NĐ 96/2026) - đặc biệt lưu ý các trường hợp LOẠI TRỪ tại Điều 24 (ví dụ dự án của cá nhân không thuộc diện phải có văn bản chấp thuận, dự án hạ tầng cụm công nghiệp, dự án khai thác khoáng sản đấu giá...) và tại Điều 35 khoản 4 (dự án điện lực không phải làm thủ tục CTĐT theo pháp luật điện lực)."],
+  ["Giao đất / chuyển mục đích sử dụng đất - chuyển đất lúa, đất rừng","Nếu dự án đề xuất chuyển mục đích sử dụng đất trồng lúa, đất rừng phòng hộ, đất rừng đặc dụng hoặc chuyển mục đích sử dụng rừng, hồ sơ phải được lấy ý kiến thẩm định RIÊNG của Bộ Nông nghiệp và Môi trường (đối với dự án thuộc thẩm quyền Thủ tướng) hoặc cơ quan chuyên môn cấp tỉnh tương ứng - đây là bước thường bị bỏ sót làm kéo dài thời gian thẩm định."],
+  ["Phân biệt Phương án tổng thể GPMB và Phương án bồi thường chi tiết","Phương án tổng thể về bồi thường, hỗ trợ, tái định cư lập ở giai đoạn nghiên cứu khả thi (theo NĐ 217/2026) khác biệt về bản chất pháp lý với Phương án bồi thường chi tiết theo Luật Đất đai - không được đánh đồng hai loại tài liệu này khi lập hồ sơ."],
+  ["Vai trò của chủ đầu tư trong công tác GPMB","Chủ đầu tư dự án KHÔNG lập, thẩm định, phê duyệt phương án bồi thường - các chức năng này thuộc đơn vị thực hiện bồi thường và UBND cấp có thẩm quyền. Vai trò của chủ đầu tư là phối hợp và cam kết ứng vốn."],
   ["Ký quỹ bảo đảm thực hiện dự án","Có 03 trường hợp được xem xét miễn/giảm nghĩa vụ ký quỹ: sự kiện bất khả kháng; chậm trễ do thủ tục hành chính; điều chỉnh dự án bắt buộc do thay đổi quy hoạch. Cần chủ động chuẩn bị hồ sơ chứng minh để được xem xét miễn trừ."],
   ["Văn bản pháp luật mới ban hành năm 2025–2026","Luật Đầu tư 143/2025, Luật Xây dựng 135/2025, NĐ 96/2026, NĐ 217/2026, TT 34/2026, TT 55/2026 đều là văn bản mới ban hành, có khả năng phát sinh văn bản sửa đổi, hướng dẫn bổ sung. Cần kiểm tra hiệu lực và các văn bản sửa đổi (nếu có) tại Cổng thông tin điện tử Chính phủ, Công báo trước khi sử dụng chính thức."],
-  ["Doanh nghiệp nhà nước (PV GAS) — thủ tục nội bộ bổ sung","Ngoài trình tự pháp luật đầu tư/xây dựng chung, dự án của PV GAS còn phải tuân thủ trình tự quyết định đầu tư nội bộ theo Điều lệ doanh nghiệp và pháp luật về quản lý, sử dụng vốn nhà nước đầu tư vào sản xuất, kinh doanh tại doanh nghiệp (không thuộc phạm vi công cụ tra cứu này)."],
-  ["Giấy phép xây dựng — chưa được xây dựng đầy đủ trong công cụ này","Thẩm quyền cấp Giấy phép xây dựng theo cấp công trình (Điều 44 NĐ 217/2026) và giấy phép hoạt động cảng biển theo pháp luật hàng hải CHƯA được trích dẫn đầy đủ trong công cụ này — cần bổ sung khi triển khai giai đoạn thiết kế/cấp phép."]
+  ["PV GAS - trình tự quyết định đầu tư nội bộ (công ty cổ phần do PVN nắm cổ phần chi phối)","Ngoài thủ tục hành chính theo pháp luật đầu tư, xây dựng, dự án sử dụng vốn của PV GAS còn phải thực hiện trình tự quyết định đầu tư nội bộ. Phần này không được app tự động tính toán.\n(1) Tư cách pháp lý: PV GAS là công ty cổ phần; Tập đoàn Dầu khí Việt Nam (PVN) nắm giữ cổ phần chi phối (khoảng 95,76% vốn điều lệ theo thông tin công bố năm 2025). Không mặc nhiên gọi PV GAS là \"doanh nghiệp nhà nước\"; việc xác định phải đối chiếu khoản 11 Điều 4 và Điều 88 Luật Doanh nghiệp (sửa đổi, bổ sung bởi Luật số 76/2025/QH15).\n(2) Căn cứ: Luật Doanh nghiệp số 59/2020/QH14 (sửa đổi, bổ sung bởi Luật số 76/2025/QH15, hiệu lực từ 01/7/2025); Luật Quản lý và đầu tư vốn nhà nước tại doanh nghiệp số 68/2025/QH15 (hiệu lực từ 01/8/2025, thay thế Luật số 69/2014/QH13) và Nghị định số 366/2025/NĐ-CP hướng dẫn thi hành; Điều lệ, quy chế quản lý đầu tư và phân cấp của PV GAS; quy chế người đại diện phần vốn của PVN.\n(3) Thẩm quyền quyết định đầu tư: người quyết định đầu tư, phê duyệt dự án được xác định theo quy định của Luật Doanh nghiệp, Điều lệ của PV GAS và Quy chế phân cấp đầu tư nội bộ. Người đại diện phần vốn của PVN thực hiện xin ý kiến PVN trước khi biểu quyết theo quy chế của PVN.\n(4) Lồng ghép trình tự: phê duyệt chủ trương/đề xuất đầu tư nội bộ trước khi nộp hồ sơ đề nghị chấp thuận CTĐT; quyết định đầu tư sau khi có kết quả thẩm định BCNCKT của cơ quan chuyên môn về xây dựng.\nLưu ý: không viện dẫn \"Luật Quản lý, sử dụng vốn nhà nước đầu tư vào sản xuất, kinh doanh tại doanh nghiệp\" (Luật số 69/2014/QH13) vì đã được thay thế từ 01/8/2025."],
+  ["Giấy phép xây dựng - chưa được xây dựng đầy đủ trong công cụ này","Thẩm quyền cấp Giấy phép xây dựng theo cấp công trình (Điều 44 NĐ 217/2026) và giấy phép hoạt động cảng biển theo pháp luật hàng hải CHƯA được trích dẫn đầy đủ trong công cụ này - cần bổ sung khi triển khai giai đoạn thiết kế/cấp phép."]
+];
+
+/* ============================================================
+   NỘI DUNG HỒ SƠ THEO GIAI ĐOẠN (căn cứ pháp lý từng nội dung)
+   Cờ: "bb" = bắt buộc; "kn" = không bắt buộc với dự án đầu tư kinh doanh, khuyến nghị lập
+   ============================================================ */
+const SD_STAGES = [
+  {title:"Giai đoạn 1 · Chấp thuận chủ trương đầu tư", basis:"Luật Đầu tư 143/2025/QH15; NĐ 96/2026/NĐ-CP; TT 55/2026/TT-BTC", blocks:[
+    {id:"g1a", who:"Nhà đầu tư lập", title:"Hồ sơ đề nghị chấp thuận chủ trương đầu tư (gồm Đề xuất dự án đầu tư)", items:[
+      ["Văn bản đề nghị thực hiện dự án đầu tư, gồm cam kết chịu mọi chi phí, rủi ro nếu dự án không được chấp thuận","điểm a khoản 1 Điều 32 NĐ 96/2026/NĐ-CP; Mẫu I.1.1 TT 55/2026/TT-BTC"],
+      ["Tài liệu về tư cách pháp lý của nhà đầu tư","điểm b khoản 1 Điều 32 NĐ 96/2026/NĐ-CP"],
+      ["Tài liệu chứng minh năng lực tài chính: báo cáo tài chính 02 năm gần nhất, hoặc cam kết hỗ trợ tài chính của công ty mẹ, tổ chức tài chính, hoặc bảo lãnh năng lực tài chính, hoặc tài liệu khác","điểm c khoản 1 Điều 32 NĐ 96/2026/NĐ-CP"],
+      ["Đề xuất dự án đầu tư: nhà đầu tư hoặc hình thức lựa chọn nhà đầu tư; mục tiêu, quy mô, vốn đầu tư, phương án huy động vốn; địa điểm, thời hạn, tiến độ; hiện trạng và nhu cầu sử dụng đất, rừng, khu vực biển (nếu có); nhu cầu lao động; đề xuất ưu đãi đầu tư; tác động, hiệu quả kinh tế - xã hội; đánh giá sơ bộ tác động môi trường","điểm d khoản 1 Điều 32 NĐ 96/2026/NĐ-CP; Mẫu I.1.3 TT 55/2026/TT-BTC"],
+      ["Giấy tờ về quyền sử dụng đất hoặc tài liệu xác định quyền sử dụng địa điểm; chỉ bắt buộc khi dự án KHÔNG đề nghị Nhà nước giao đất, cho thuê đất, chuyển mục đích sử dụng đất","điểm đ khoản 1 Điều 32 NĐ 96/2026/NĐ-CP"],
+      ["Nội dung giải trình về công nghệ sử dụng trong dự án (dự án thuộc diện thẩm định, lấy ý kiến về công nghệ)","điểm e khoản 1 Điều 32 NĐ 96/2026/NĐ-CP"],
+      ["Hợp đồng BCC (nếu đầu tư theo hình thức hợp đồng hợp tác kinh doanh)","điểm g khoản 1 Điều 32 NĐ 96/2026/NĐ-CP"],
+      ["Tài liệu khác liên quan; yêu cầu về điều kiện, năng lực của nhà đầu tư theo pháp luật chuyên ngành (nếu có)","điểm h khoản 1 Điều 32 NĐ 96/2026/NĐ-CP"],
+      ["Trường hợp nhận chuyển nhượng, nhận góp vốn, thuê quyền sử dụng đất nông nghiệp: văn bản của cơ quan có thẩm quyền chấp thuận việc thỏa thuận nhận quyền sử dụng đất","điểm d khoản 3 Điều 32 NĐ 96/2026/NĐ-CP; Điều 60 NĐ 102/2024/NĐ-CP"]
+    ], note:"Hồ sơ trình Thủ tướng Chính phủ (khoản 2 Điều 34) và trình Chủ tịch UBND cấp tỉnh (khoản 6 Điều 35) đều lập theo Điều 32 NĐ 96/2026/NĐ-CP. Trước khi nộp, đề xuất đầu tư phải được cấp có thẩm quyền nội bộ PV GAS chấp thuận theo Điều lệ, Quy chế phân cấp đầu tư."},
+    {id:"g1b", who:"Cơ quan thẩm định", title:"Nội dung thẩm định đề nghị chấp thuận chủ trương đầu tư", items:[
+      ["Sự phù hợp của dự án với một trong các quy hoạch thuộc hệ thống quy hoạch; nếu phải đánh giá với quy hoạch đô thị và nông thôn thì đánh giá với quy hoạch phân khu (hoặc quy hoạch chung khi khu vực không phải lập, hoặc quy hoạch phân khu đang điều chỉnh)","điểm a khoản 7 Điều 32 NĐ 96/2026/NĐ-CP"],
+      ["Nhu cầu sử dụng đất, sử dụng rừng, sử dụng khu vực biển (nếu có) phù hợp với mục tiêu, quy mô, địa điểm, yêu cầu hoạt động của dự án","điểm b khoản 7 Điều 32 NĐ 96/2026/NĐ-CP"],
+      ["Sơ bộ hiệu quả kinh tế - xã hội; đánh giá sơ bộ tác động môi trường (nếu có)","khoản 7 Điều 32 NĐ 96/2026/NĐ-CP"],
+      ["Ưu đãi đầu tư và điều kiện hưởng ưu đãi (nếu có)","khoản 7 Điều 32 NĐ 96/2026/NĐ-CP"],
+      ["Công nghệ sử dụng trong dự án (dự án thuộc diện thẩm định, lấy ý kiến về công nghệ)","khoản 7 Điều 32 NĐ 96/2026/NĐ-CP"],
+      ["Sự phù hợp với yêu cầu bảo vệ, phát huy giá trị di tích, di sản (nếu dự án tại khu vực có di tích)","khoản 7 Điều 32 NĐ 96/2026/NĐ-CP"],
+      ["Căn cứ, điều kiện áp dụng hình thức lựa chọn nhà đầu tư; trường hợp chấp thuận chủ trương đầu tư đồng thời chấp thuận nhà đầu tư: việc đáp ứng một trong các trường hợp tại khoản 4 Điều 23 Luật Đầu tư","khoản 7 Điều 32 NĐ 96/2026/NĐ-CP; khoản 4 Điều 23 Luật Đầu tư 143/2025/QH15; khoản 6 Điều 30 NĐ 96/2026/NĐ-CP"],
+      ["Dự án nhà ở, khu đô thị: sự phù hợp với định hướng phát triển đô thị, chương trình, kế hoạch phát triển nhà ở (thường không áp dụng với công trình khí)","khoản 7 Điều 32 NĐ 96/2026/NĐ-CP"]
+    ]},
+    {id:"g1c", who:"Cấp có thẩm quyền ban hành", title:"Nội dung Quyết định chấp thuận chủ trương đầu tư", items:[
+      ["Nhà đầu tư thực hiện dự án (trường hợp chấp thuận chủ trương đầu tư đồng thời chấp thuận nhà đầu tư) hoặc hình thức lựa chọn nhà đầu tư","điểm a khoản 8 Điều 34 NĐ 96/2026/NĐ-CP"],
+      ["Tên dự án; mục tiêu; quy mô (quy mô, công suất thiết kế, quy mô xây dựng, quy mô sử dụng đất, sử dụng khu vực biển nếu có); vốn đầu tư (sơ bộ tổng chi phí thực hiện dự án, nếu có); thời hạn hoạt động của dự án","điểm b khoản 8 Điều 34 NĐ 96/2026/NĐ-CP"],
+      ["Địa điểm thực hiện dự án; diện tích đất, khu vực biển sử dụng (nếu có)","điểm c khoản 8 Điều 34 NĐ 96/2026/NĐ-CP"],
+      ["Tiến độ thực hiện dự án","khoản 8 Điều 34 NĐ 96/2026/NĐ-CP"],
+      ["Nội dung về công nghệ áp dụng dự kiến sử dụng (nếu có)","khoản 8 Điều 34 NĐ 96/2026/NĐ-CP"],
+      ["Ưu đãi, hỗ trợ đầu tư và điều kiện áp dụng (nếu có)","khoản 8 Điều 34 NĐ 96/2026/NĐ-CP"],
+      ["Các điều kiện khác để thực hiện dự án (nếu có); trách nhiệm của nhà đầu tư, cơ quan liên quan; hiệu lực của quyết định","khoản 8 Điều 34 NĐ 96/2026/NĐ-CP"]
+    ], note:"Quyết định của Chủ tịch UBND cấp tỉnh gồm các nội dung như trên (khoản 8 Điều 35 NĐ 96/2026/NĐ-CP). Mẫu: I.2.1 (chấp thuận chủ trương đầu tư), I.2.3 (đồng thời chấp thuận nhà đầu tư) TT 55/2026/TT-BTC. Quyết định là căn cứ ký quỹ bảo đảm thực hiện dự án (Điều 26, 27 NĐ 96/2026/NĐ-CP), giao đất, cho thuê đất và lập Báo cáo nghiên cứu khả thi."}
+  ]},
+  {title:"Giai đoạn 2 · Lập, thẩm định Báo cáo nghiên cứu khả thi", basis:"Luật Xây dựng 135/2025/QH15; NĐ 217/2026/NĐ-CP; Luật PCCC và CNCH 55/2024/QH15", blocks:[
+    {id:"g2a", who:"Chủ đầu tư lập", title:"Nội dung Báo cáo nghiên cứu khả thi (thuyết minh và thiết kế)", items:[
+      ["Sự cần thiết, mục tiêu đầu tư xây dựng, quy mô công suất; đánh giá sự phù hợp với chủ trương đầu tư đã chấp thuận","điểm a khoản 1 Điều 29 NĐ 217/2026/NĐ-CP; khoản 2 Điều 24 Luật Xây dựng 135/2025/QH15","bb"],
+      ["Địa điểm xây dựng, diện tích và chức năng sử dụng đất; đánh giá sự phù hợp với quy hoạch được sử dụng làm căn cứ lập dự án","điểm b khoản 1 Điều 29 NĐ 217/2026/NĐ-CP","bb"],
+      ["Điều kiện tự nhiên, kinh tế - kỹ thuật; sử dụng tài nguyên, lao động; lựa chọn công nghệ, thiết bị; giải pháp tổ chức quản lý thực hiện, khai thác, sử dụng","điểm c khoản 1 Điều 29 NĐ 217/2026/NĐ-CP","bb"],
+      ["Phân chia dự án thành phần, phân kỳ đầu tư (nếu có)","điểm d khoản 1 Điều 29 NĐ 217/2026/NĐ-CP","bb"],
+      ["Đánh giá tác động môi trường, giải pháp bảo vệ môi trường","điểm đ khoản 1 Điều 29 NĐ 217/2026/NĐ-CP","bb"],
+      ["Phương án tổng thể bồi thường, hỗ trợ, tái định cư (nếu có)","điểm e khoản 1 Điều 29 NĐ 217/2026/NĐ-CP","bb"],
+      ["Dự kiến thời gian thực hiện dự án; các mốc thời gian chính theo yêu cầu tại chủ trương đầu tư (nếu có)","điểm g khoản 1 Điều 29 NĐ 217/2026/NĐ-CP","bb"],
+      ["Tổng mức đầu tư xây dựng","điểm h khoản 1 Điều 29 NĐ 217/2026/NĐ-CP","kn"],
+      ["Nguồn vốn, khả năng thu hồi vốn, phân tích tài chính - rủi ro, chi phí khai thác, sử dụng","điểm i khoản 1 Điều 29 NĐ 217/2026/NĐ-CP","kn"],
+      ["Hiệu quả kinh tế - xã hội; bảo đảm quốc phòng, an ninh","điểm k khoản 1 Điều 29 NĐ 217/2026/NĐ-CP","kn"],
+      ["Phương án đào tạo, chuyển giao công nghệ, vận hành, duy tu, bảo trì (nếu có)","điểm l khoản 1 Điều 29 NĐ 217/2026/NĐ-CP","kn"],
+      ["Kiến nghị cơ chế phối hợp, chính sách ưu đãi, hỗ trợ thực hiện dự án","điểm m khoản 1 Điều 29 NĐ 217/2026/NĐ-CP","kn"],
+      ["Các nội dung cần thiết khác","điểm n khoản 1 Điều 29 NĐ 217/2026/NĐ-CP","kn"],
+      ["Kế hoạch tổng thể lựa chọn nhà thầu, phương án phân chia gói thầu (khi lập thiết kế FEED hoặc thiết kế kỹ thuật tại Báo cáo nghiên cứu khả thi)","điểm o khoản 1 Điều 29 NĐ 217/2026/NĐ-CP","kn"],
+      ["Phát triển đô thị tăng trưởng xanh, thích ứng biến đổi khí hậu (dự án tại đô thị)","điểm p khoản 1 Điều 29 NĐ 217/2026/NĐ-CP","bb"],
+      ["Thiết kế xây dựng: thiết kế cơ sở, hoặc thiết kế FEED, thiết kế kỹ thuật thay thế theo quyết định của người quyết định đầu tư; tuân thủ quy chuẩn, tiêu chuẩn áp dụng","khoản 3, khoản 4 Điều 24 Luật Xây dựng 135/2025/QH15","bb"],
+      ["Nội dung phòng cháy, chữa cháy: danh mục tiêu chuẩn, quy chuẩn; bảng tính tiêu chí an toàn; bậc chịu lửa, ngăn cháy, chống cháy lan, thoát khói; tổng mặt bằng, sơ đồ nguyên lý hệ thống phòng cháy, chữa cháy","khoản 3 Điều 9 NĐ 105/2025/NĐ-CP","bb"]
+    ], note:"Dự án đầu tư kinh doanh (dự án của PV GAS) bắt buộc các điểm a, b, c, d, đ, e, g và p khoản 1 Điều 29 và các nội dung theo yêu cầu của người quyết định đầu tư (khoản 2 Điều 29 NĐ 217/2026/NĐ-CP)."},
+    {id:"g2h", who:"Chủ đầu tư trình", title:"Hồ sơ trình thẩm định tại cơ quan chuyên môn về xây dựng", items:[
+      ["Tờ trình thẩm định Báo cáo nghiên cứu khả thi (Mẫu số 01 Phụ lục I)","Điều 35 NĐ 217/2026/NĐ-CP"],
+      ["Báo cáo nghiên cứu khả thi kèm văn bản pháp lý: văn bản chấp thuận chủ trương đầu tư; quyết định phê duyệt quy hoạch làm căn cứ lập dự án; văn bản thỏa thuận đấu nối hạ tầng kỹ thuật; văn bản khác có liên quan","Điều 35 NĐ 217/2026/NĐ-CP"],
+      ["Hồ sơ khảo sát xây dựng; thiết kế cơ sở hoặc thiết kế FEED, thiết kế kỹ thuật","Điều 35 NĐ 217/2026/NĐ-CP"],
+      ["Báo cáo kết quả thẩm tra thiết kế xây dựng (nếu có, Mẫu số 02 Phụ lục I)","Điều 35 NĐ 217/2026/NĐ-CP"],
+      ["Thông tin năng lực của nhà thầu tư vấn khảo sát, lập dự án, thiết kế, thẩm tra","Điều 35 NĐ 217/2026/NĐ-CP"]
+    ], note:"Trong 05 ngày làm việc kể từ khi nhận hồ sơ, cơ quan chuyên môn yêu cầu bổ sung một lần hoặc từ chối tiếp nhận (Điều 36 NĐ 217/2026/NĐ-CP); thời hạn thẩm định theo Điều 37."},
+    {id:"g2b", who:"Cơ quan chuyên môn về xây dựng", title:"Nội dung thẩm định của cơ quan chuyên môn về xây dựng (hoặc Hội đồng thẩm định)", items:[
+      ["Sự phù hợp của thiết kế xây dựng với quy hoạch được sử dụng làm căn cứ lập dự án","khoản 4 Điều 27 Luật Xây dựng 135/2025/QH15; khoản 4 Điều 38 NĐ 217/2026/NĐ-CP"],
+      ["Khả năng kết nối hạ tầng kỹ thuật khu vực","khoản 4 Điều 27 Luật Xây dựng 135/2025/QH15"],
+      ["Sự tuân thủ quy chuẩn kỹ thuật, tiêu chuẩn áp dụng; yếu tố bảo đảm an toàn xây dựng; giải pháp phòng cháy, chữa cháy","khoản 4 Điều 27 Luật Xây dựng 135/2025/QH15"],
+      ["Phòng cháy, chữa cháy được thẩm định tích hợp: khoảng cách an toàn; giao thông, bãi đỗ, khoảng trống phục vụ chữa cháy; giải pháp thoát nạn; bậc chịu lửa, ngăn cháy, chống cháy lan; giải pháp chống khói","điểm a đến điểm đ khoản 1 Điều 16 Luật PCCC và CNCH 55/2024/QH15; Điều 6 NĐ 105/2025/NĐ-CP"],
+      ["Sự tuân thủ quy định về quản lý chi phí đầu tư xây dựng: chỉ áp dụng với dự án đầu tư công, dự án PPP, KHÔNG áp dụng với dự án đầu tư kinh doanh của PV GAS","khoản 4 Điều 27 Luật Xây dựng 135/2025/QH15"]
+    ], note:"Kết quả: Thông báo kết quả thẩm định Báo cáo nghiên cứu khả thi (Mẫu số 03 Phụ lục I NĐ 217/2026/NĐ-CP), nêu yêu cầu chỉnh sửa, bổ sung (nếu có)."},
+    {id:"g2c", who:"Người quyết định đầu tư tổ chức", title:"Nội dung thẩm định của người quyết định đầu tư (chủ đầu tư)", items:[
+      ["Sự phù hợp của dự án với chủ trương đầu tư","điểm a khoản 3 Điều 26 Luật Xây dựng 135/2025/QH15","bb"],
+      ["Sự phù hợp của thiết kế xây dựng với nhiệm vụ thiết kế","điểm c khoản 3 Điều 26 Luật Xây dựng 135/2025/QH15","bb"],
+      ["Sự phù hợp của thiết kế công nghệ (nếu có) với yêu cầu của dự án","điểm d khoản 3 Điều 26 Luật Xây dựng 135/2025/QH15","bb"],
+      ["Các yêu cầu về đầu tư, kinh doanh khác theo quy định của pháp luật","khoản 4 Điều 26 Luật Xây dựng 135/2025/QH15","bb"],
+      ["Xác định tổng mức đầu tư (phục vụ quyết định đầu tư nội bộ)","điểm b khoản 3 Điều 26 Luật Xây dựng 135/2025/QH15","kn"],
+      ["Việc thực hiện thủ tục về bảo vệ môi trường (đánh giá tác động môi trường)","điểm đ khoản 3 Điều 26 Luật Xây dựng 135/2025/QH15","kn"],
+      ["Hình thức tổ chức quản lý dự án","điểm e khoản 3 Điều 26 Luật Xây dựng 135/2025/QH15","kn"]
+    ], note:"Đối với dự án đầu tư kinh doanh, người quyết định đầu tư phải bảo đảm thẩm định các điểm a, c, d khoản 3 Điều 26 và yêu cầu về đầu tư, kinh doanh khác (khoản 4 Điều 26 Luật Xây dựng); các điểm b, đ, e khuyến nghị thẩm định phục vụ quản trị nội bộ."}
+  ]},
+  {title:"Giai đoạn 3 · Phê duyệt dự án, quyết định đầu tư", basis:"NĐ 217/2026/NĐ-CP; Luật Doanh nghiệp; Điều lệ, Quy chế phân cấp đầu tư PV GAS", blocks:[
+    {id:"g3a", who:"Người quyết định đầu tư ban hành", title:"Nội dung Quyết định phê duyệt dự án (quyết định đầu tư xây dựng)", items:[
+      ["Tên dự án; loại, nhóm dự án; loại, cấp công trình chính; mã định danh dự án; mục tiêu dự án","điểm a Điều 39 NĐ 217/2026/NĐ-CP"],
+      ["Địa điểm xây dựng; hướng tuyến công trình (đối với công trình theo tuyến); diện tích sử dụng đất","điểm b Điều 39 NĐ 217/2026/NĐ-CP"],
+      ["Người quyết định đầu tư; chủ đầu tư; nhà thầu tư vấn lập dự án, thiết kế xây dựng; nhà thầu tư vấn thẩm tra (nếu có)","điểm c Điều 39 NĐ 217/2026/NĐ-CP"],
+      ["Quy mô đầu tư xây dựng: quy mô công suất, khả năng phục vụ; chỉ tiêu, thông số chính; phân chia dự án thành phần (nếu có); danh mục quy chuẩn kỹ thuật, tiêu chuẩn áp dụng","điểm d Điều 39 NĐ 217/2026/NĐ-CP"],
+      ["Tổng mức đầu tư; giá trị các khoản mục chi phí; nguồn vốn và dự kiến bố trí kế hoạch vốn; thời gian thực hiện dự án, giai đoạn, phân kỳ đầu tư; hình thức tổ chức quản lý dự án","điểm đ Điều 39 NĐ 217/2026/NĐ-CP"],
+      ["Các nội dung khác theo yêu cầu của dự án; tổ chức thực hiện","Điều 39 NĐ 217/2026/NĐ-CP"]
+    ], note:"Mẫu quyết định: Mẫu số 09, Mẫu số 10 Phụ lục I NĐ 217/2026/NĐ-CP."},
+    {id:"g3b", who:"Điều kiện trước khi phê duyệt", title:"Căn cứ, điều kiện để phê duyệt dự án", items:[
+      ["Có kết quả thẩm định Báo cáo nghiên cứu khả thi của cơ quan chuyên môn về xây dựng (dự án thuộc diện) và kết quả thẩm định của người quyết định đầu tư","Điều 39 NĐ 217/2026/NĐ-CP; Điều 26, Điều 27 Luật Xây dựng 135/2025/QH15"],
+      ["Có quyết định phê duyệt kết quả thẩm định báo cáo đánh giá tác động môi trường (dự án thuộc diện phải lập)","Luật Bảo vệ môi trường 72/2020/QH14 (sửa đổi, bổ sung)"],
+      ["Người quyết định đầu tư xác định theo Luật Doanh nghiệp, Điều lệ và Quy chế phân cấp đầu tư nội bộ của PV GAS; người đại diện phần vốn của PVN xin ý kiến PVN trước khi biểu quyết theo quy chế của PVN","Luật Doanh nghiệp 59/2020/QH14 (sửa đổi, bổ sung bởi Luật 76/2025/QH15); Điều lệ, Quy chế phân cấp đầu tư PV GAS"]
+    ]}
+  ]}
+];
+const TVPL_DOCS = [
+  [/96\/2026/, "https://thuvienphapluat.vn/van-ban/Dau-tu/Nghi-dinh-96-2026-ND-CP-huong-dan-Luat-Dau-tu-690303.aspx"],
+  [/217\/2026/, "https://thuvienphapluat.vn/van-ban/Xay-dung-Do-thi/Nghi-dinh-217-2026-ND-CP-huong-dan-Luat-Xay-dung-quan-ly-hoat-dong-xay-dung-696494.aspx"],
+  [/Luật Đầu tư|143\/2025/, "https://thuvienphapluat.vn/van-ban/Dau-tu/Luat-Dau-tu-2025-so-143-2025-QH15-681550.aspx"],
+  [/Luật Xây dựng|135\/2025/, "https://thuvienphapluat.vn/van-ban/Xay-dung-Do-thi/Luat-Xay-dung-2025-so-135-2025-QH15-675213.aspx"]
 ];
 
 /* ============================================================
@@ -456,12 +654,13 @@ const capIorAbove = c=>c==="Cấp I"||c==="Cấp đặc biệt";
    ============================================================ */
 const DEFAULT = {
   ten:"", phamVi:"1tinh", viTri:"ngoai", phuHopQH:"co", loai:"", ctChinh:"", anhHuong:"co",
-  linhVuc:"", tmdt:"", qtqg:"khong",
+  linhVuc:"", tmdt:"",
   khoCS:"", khoDT:"", khoCC:"", khoNH:"co",
   kcCS:"", kcDT:"", kcCC:"", kcNH:"co", benCC:"", benDT:"", tau:"",
   ongDK:"", ongVT:"", ongCD:"",
   nmLoai:"gpp", nmCS:"",
   ptOn:"khong", ndMW:"", tbaKV:"", flareH:"", tramBL:"khong",
+  pdocs:false,
   step:0, maxStep:0
 };
 for(let i=1;i<=22;i++) DEFAULT["c"+i]="khong";
@@ -502,19 +701,20 @@ function calcCTDT(){
   };
   const HAN = {
     QH:"Theo chương trình kỳ họp Quốc hội",
-    TTG:"CHƯA XÁC MINH số ngày cụ thể — đối chiếu Điều 34 NĐ 96/2026/NĐ-CP",
-    LIENTINH:"Không có thời hạn cứng — phụ thuộc tiến độ lấy ý kiến TẤT CẢ các tỉnh liên quan",
+    TTG:TH.CTDT_TTG+" ngày làm việc kể từ khi hồ sơ hợp lệ (20 ngày Bộ Tài chính thẩm định + 05 ngày Thủ tướng chấp thuận)",
+    LIENTINH:"Không có thời hạn cứng - phụ thuộc tiến độ lấy ý kiến TẤT CẢ các tỉnh liên quan",
     BQL:TH.CTDT_TINH+" ngày làm việc (áp dụng tương ứng)",
     TINH:TH.CTDT_TINH+" ngày làm việc kể từ khi hồ sơ hợp lệ"
   };
   return {ticked,dien,cap,
-    capTxt: cap?CAP_TXT[cap]:"Không áp dụng — dự án không thuộc diện chấp thuận CTĐT",
-    nhan: cap?NHAN[cap]:"Không áp dụng — dự án không thuộc diện chấp thuận CTĐT",
+    capTxt: cap?CAP_TXT[cap]:"Không áp dụng - dự án không thuộc diện chấp thuận CTĐT",
+    nhan: cap?NHAN[cap]:"Không áp dụng - dự án không thuộc diện chấp thuận CTĐT",
     han: cap?HAN[cap]:"Không áp dụng"};
 }
 
+const NHOM_QH = "Dự án do Quốc hội chấp thuận chủ trương đầu tư";
 function calcNhom(){
-  if(S.qtqg==="co") return {nhom:"Dự án quan trọng quốc gia", nguong:"Thuộc tiêu chí Điều 8 Luật Đầu tư công (vốn đầu tư công ≥ 30.000 tỷ đồng hoặc tiêu chí đặc biệt khác) — với dự án vốn khác cần ý kiến cấp có thẩm quyền"};
+  if(calcCTDT().cap==="QH") return {nhom:NHOM_QH, nguong:"Dự án thuộc thẩm quyền chấp thuận chủ trương đầu tư của Quốc hội (Điều 24, 25 Luật Đầu tư 143/2025/QH15); phân loại theo khoản 2 Điều 17 Luật Xây dựng 135/2025/QH15"};
   const lv=LINH_VUC.find(x=>x.v===S.linhVuc);
   const t=num("tmdt");
   if(!lv||t==null) return {nhom:null,nguong:lv?nguongTxt(lv):""};
@@ -526,7 +726,7 @@ function nguongTxt(lv){
   return "Nhóm A: ≥ "+fmt(lv.a)+" tỷ đồng • Nhóm B: "+fmt(lv.b)+" – < "+fmt(lv.a)+" tỷ đồng • Nhóm C: < "+fmt(lv.b)+" tỷ đồng";
 }
 
-// Cấp công trình — TRACUUCAPCONGTRINH
+// Cấp công trình - TRACUUCAPCONGTRINH
 function tinhKho(cs,dt,cc,nh,tr,pre){
   const c1 = cs==null?null: cs>NG.KHO_DACBIET?"Cấp đặc biệt": cs>=NG.KHO_CAPI?"Cấp I":"Cấp II";
   const c2 = dt==null?null: dt>NG.BE_DT_CAPI?"Cấp I": dt>=NG.BE_DT_CAPII?"Cấp II": dt>=NG.BE_DT_CAPIII?"Cấp III":"Cấp IV";
@@ -599,7 +799,7 @@ function calcCap(){
 function calcAll(){
   const ct=calcCTDT(), nh=calcNhom(), cp=calcCap();
   const cap=cp.cap, nhom=nh.nhom;
-  const qhLike = ct.cap==="QH"||nhom==="Dự án quan trọng quốc gia";
+  const qhLike = ct.cap==="QH";
 
   // Cơ quan thẩm định BCNCKT (Điều 32–35 NĐ 217/2026)
   let tdKey, tdTxt, tdWhy;
@@ -610,13 +810,12 @@ function calcAll(){
   } else if(S.loai==="khocang"&&S.ctChinh==="cang"){
     tdKey="BXD";
     tdTxt="Cơ quan chuyên môn về xây dựng thuộc BỘ XÂY DỰNG (lĩnh vực hàng hải)";
-    tdWhy="Vì công trình chính của dự án kho cảng là cầu cảng/bến cảng — lĩnh vực hàng hải (Điều 33 khoản 1 điểm b NĐ 217/2026).";
+    tdWhy="Vì công trình chính của dự án kho cảng là cầu cảng/bến cảng - lĩnh vực hàng hải (Điều 33 khoản 1 điểm b NĐ 217/2026).";
   } else {
     const r=[];
     if(cap==="Cấp đặc biệt") r.push("có công trình cấp đặc biệt");
     if(S.phamVi==="lientinh") r.push("dự án thực hiện trên địa bàn từ 02 tỉnh/thành phố trở lên");
     if(ct.cap==="QH") r.push("chủ trương đầu tư do Quốc hội quyết định/chấp thuận");
-    if(nhom==="Dự án quan trọng quốc gia") r.push("là dự án quan trọng quốc gia");
     if(r.length){
       tdKey="BCT";
       tdTxt="Cơ quan chuyên môn về xây dựng thuộc BỘ CÔNG THƯƠNG";
@@ -642,8 +841,8 @@ function calcAll(){
     hdKey="KHONG_AD"; hdTxt="Không áp dụng";
     hdWhy="Chủ đầu tư tự tổ chức thẩm định, không qua cơ quan chuyên môn về xây dựng nhà nước.";
   } else {
-    hdKey="KHONG_MN"; hdTxt="Không thành lập Hội đồng — cơ quan chuyên môn về xây dựng trực tiếp thẩm định";
-    hdWhy="Hội đồng chỉ được thành lập với dự án quan trọng quốc gia hoặc dự án do Quốc hội quyết định chủ trương đầu tư — không dựa vào phân loại Nhóm A/B/C.";
+    hdKey="KHONG_MN"; hdTxt="Không thành lập Hội đồng - cơ quan chuyên môn về xây dựng trực tiếp thẩm định";
+    hdWhy="Hội đồng chỉ được thành lập với dự án quan trọng quốc gia hoặc dự án do Quốc hội quyết định chủ trương đầu tư - không dựa vào phân loại Nhóm A/B/C.";
   }
   if(qhLike&&tdKey!=="CDT"){
     tdWhy += " Nếu thành lập Hội đồng thẩm định (mục 5), Hội đồng thay thế vai trò thẩm định của cơ quan này.";
@@ -651,7 +850,7 @@ function calcAll(){
 
   // Thời hạn thẩm định BCNCKT (Điều 37)
   let tdHan=null, tdHanWhy="";
-  if(nhom==="Dự án quan trọng quốc gia"){tdHan="Không quá "+TH.QUOCGIA+" ngày";tdHanWhy="Dự án quan trọng quốc gia.";}
+  if(nhom===NHOM_QH){tdHan="Không quá "+TH.QUOCGIA+" ngày";tdHanWhy="Dự án do Quốc hội chấp thuận chủ trương đầu tư.";}
   else if(nhom&&cap){
     const hi=capIorAbove(cap);
     const d = nhom==="Nhóm A"?(hi?TH.A_CAPI:TH.A_KHAC): nhom==="Nhóm B"?(hi?TH.B_CAPI:TH.B_KHAC):(hi?TH.C_CAPI:TH.C_KHAC);
@@ -660,13 +859,13 @@ function calcAll(){
   }
 
   const pheDuyet = "NGƯỜI QUYẾT ĐỊNH ĐẦU TƯ phê duyệt dự án/quyết định đầu tư xây dựng";
-  const pheDuyetWhy = "• Vốn doanh nghiệp PV GAS (không phải vốn đầu tư công): thường là Hội đồng quản trị/Tổng Giám đốc PV GAS theo Điều lệ và phân cấp Luật số 68/2025/QH15.\n• Vốn đầu tư công: người quyết định đầu tư xác định theo Điều 8–11 Luật Đầu tư công 58/2024/QH15 tương ứng "+(nhom||"nhóm dự án")+".\nCần xác định rõ nguồn vốn của dự án để áp dụng chính xác.";
+  const pheDuyetWhy = "Đối với dự án sử dụng vốn của PV GAS (công ty cổ phần do PVN nắm cổ phần chi phối), người quyết định đầu tư, phê duyệt dự án được xác định theo quy định của Luật Doanh nghiệp, Điều lệ của doanh nghiệp và Quy chế phân cấp đầu tư nội bộ. Việc phê duyệt dự án thực hiện sau khi có kết quả thẩm định Báo cáo nghiên cứu khả thi (Điều 39 Nghị định số 217/2026/NĐ-CP).";
 
   return {ct,nh,cp,cap,nhom,qhLike,tdKey,tdTxt,tdWhy,hdKey,hdTxt,hdWhy,tdHan,tdHanWhy,pheDuyet,pheDuyetWhy};
 }
 
 /* ============================================================
-   GIAO DIỆN — HÀM DỰNG
+   GIAO DIỆN - HÀM DỰNG
    ============================================================ */
 function seg(key,opts,cls){
   return '<div class="seg '+(cls||"")+'" data-seg="'+key+'">'+opts.map(o=>
@@ -684,7 +883,7 @@ function buildSteps(){
   // ---- Bước 1
   h.push('<div class="step" data-step="0">'+
     '<h2>Bước 1 · Thông tin chung về dự án</h2><p class="lead">Chọn đặc điểm cơ bản của dự án. Các lựa chọn này quyết định cơ quan có thẩm quyền ở các bước sau.</p>'+
-    '<div class="q"><label for="f_ten">Tên dự án <span style="font-weight:400;color:var(--muted)">(không bắt buộc — để in kết quả)</span></label><input class="txt" id="f_ten" data-txt="ten" placeholder="Ví dụ: Kho cảng LNG ..."></div>'+
+    '<div class="q"><label for="f_ten">Tên dự án <span style="font-weight:400;color:var(--muted)">(không bắt buộc - để in kết quả)</span></label><input class="txt" id="f_ten" data-txt="ten" placeholder="Ví dụ: Kho cảng LNG ..."></div>'+
     '<div class="q"><span class="ql">Loại / lĩnh vực công trình chính <span style="color:var(--danger)">*</span></span>'+seg("loai",LOAI.map(l=>[l.v,l.t,l.s,l.ic]),"cards")+'</div>'+
     '<div class="q" data-show="loai=khocang"><span class="ql">Công trình chính của dự án kho cảng là gì? <span style="color:var(--danger)">*</span></span><p class="help">Theo Điều 33 khoản 3 NĐ 217/2026, phải xác định công trình chính trước khi kết luận cơ quan thẩm định: kho chứa đi theo hệ thống Công Thương, cầu cảng/bến cảng đi theo Bộ Xây dựng (hàng hải).</p>'+
       seg("ctChinh",[["kho","Kho chứa khí","→ hệ thống Công Thương"],["cang","Cầu cảng / bến cảng","→ Bộ Xây dựng (hàng hải)"]])+'</div>'+
@@ -713,11 +912,8 @@ function buildSteps(){
 
   // ---- Bước 3
   h.push('<div class="step" data-step="2">'+
-    '<h2>Bước 3 · Phân nhóm dự án</h2><p class="lead">Theo Điều 8–11 Luật Đầu tư công 58/2024/QH15 (sửa đổi bởi Luật 90/2025/QH15). Nhóm dự án dùng để xác định thời hạn thẩm định BCNCKT.</p>'+
-    '<div class="q"><span class="ql">Dự án có thuộc tiêu chí dự án quan trọng quốc gia không?</span>'+
-      '<details class="help" style="margin:0 0 10px"><summary style="cursor:pointer">Xem các tiêu chí (Điều 8 Luật Đầu tư công)</summary><ol style="margin:6px 0 0;padding-left:20px">'+QTQG_CRIT.map(c=>'<li>'+esc(c)+'</li>').join("")+'</ol></details>'+
-      seg("qtqg",YN,"yn")+'</div>'+
-    '<div data-show="qtqg=khong">'+
+    '<h2>Bước 3 · Phân nhóm dự án</h2><p class="lead">Theo khoản 2 Điều 17 Luật Xây dựng 135/2025/QH15, dự án đầu tư xây dựng được phân loại theo quy mô thành Nhóm A, B, C theo tiêu chí quy mô (lĩnh vực, tổng mức đầu tư) do pháp luật quy định. Nhóm dự án dùng để xác định thời hạn thẩm định BCNCKT (Điều 37 NĐ 217/2026/NĐ-CP). Dự án do Quốc hội chấp thuận chủ trương đầu tư được tự động xác định từ Bước 2.</p>'+
+    '<div>'+
     '<div class="q"><span class="ql">Lĩnh vực dự án <span style="color:var(--danger)">*</span></span>'+seg("linhVuc",LINH_VUC.map(l=>[l.v,l.t,l.a?"A ≥ "+fmt(l.a)+" • B ≥ "+fmt(l.b)+" tỷ":"Luôn là Nhóm A"]),"cards")+'</div>'+
     '<div class="q"><div class="fld" style="max-width:420px"><label for="f_tmdt">Tổng mức đầu tư dự kiến <span style="color:var(--danger)">*</span></label><div class="inp"><input id="f_tmdt" data-num="tmdt" inputmode="decimal" autocomplete="off" placeholder="Ví dụ: 25.000"><span class="u">tỷ đồng</span></div><div class="hint" data-hint="tmdt"></div></div>'+
       '<div class="chips" id="tmdtChips">'+[500,1000,2000,5000,10000,20000,30000].map(v=>'<button type="button" data-tmdt="'+v+'">'+fmt(v)+'</button>').join("")+'</div></div>'+
@@ -728,11 +924,11 @@ function buildSteps(){
 
   // ---- Bước 4
   h.push('<div class="step" data-step="3">'+
-    '<h2>Bước 4 · Xác định cấp công trình</h2><p class="lead">Theo Thông tư 34/2026/TT-BXD. Nhập các thông số kỹ thuật bạn có — có thể bỏ trống tiêu chí không áp dụng. Cấp công trình là <b>cấp cao nhất</b> trong các tiêu chí.</p>'+
-    '<div class="block" data-show="loai=kho"><h3>🛢 Kho chứa khí hóa lỏng (LNG/LPG)</h3><p class="sub">Mục 1.2.4.6 và Mục 2.4 TT 34/2026 — lấy cấp cao nhất giữa mức độ công suất và kết cấu (đã điều chỉnh).</p><div class="grid2">'+
+    '<h2>Bước 4 · Xác định cấp công trình</h2><p class="lead">Theo Thông tư 34/2026/TT-BXD. Nhập các thông số kỹ thuật bạn có - có thể bỏ trống tiêu chí không áp dụng. Cấp công trình là <b>cấp cao nhất</b> trong các tiêu chí.</p>'+
+    '<div class="block" data-show="loai=kho"><h3>🛢 Kho chứa khí hóa lỏng (LNG/LPG)</h3><p class="sub">Mục 1.2.4.6 và Mục 2.4 TT 34/2026 - lấy cấp cao nhất giữa mức độ công suất và kết cấu (đã điều chỉnh).</p><div class="grid2">'+
       numFld("khoCS","Tổng dung tích chứa toàn kho theo công suất","nghìn m³")+numFld("khoDT","Dung tích bể chứa lớn nhất (theo kết cấu)","nghìn m³")+numFld("khoCC","Chiều cao kết cấu bể chứa lớn nhất","m")+'</div>'+
       '<div class="q" style="padding-bottom:0"><span class="ql">Bể có chứa khí hóa lỏng / hóa chất nguy hiểm?</span><p class="help">"Có" = tăng thêm 1 cấp theo quy định. Với LNG/LPG luôn chọn Có.</p>'+seg("khoNH",YN,"yn")+'</div></div>'+
-    '<div class="block" data-show="loai=khocang"><h3>⚓ Kho cảng chứa khí (kho + cảng biển/cầu cảng)</h3><p class="sub">Phần kho (Mục 1.2.4.6, 2.4) và phần cảng (Mục 2.11.1, 1.4.5.1) áp dụng song song — lấy cấp cao nhất.</p>'+
+    '<div class="block" data-show="loai=khocang"><h3>⚓ Kho cảng chứa khí (kho + cảng biển/cầu cảng)</h3><p class="sub">Phần kho (Mục 1.2.4.6, 2.4) và phần cảng (Mục 2.11.1, 1.4.5.1) áp dụng song song - lấy cấp cao nhất.</p>'+
       '<h4>Phần kho chứa</h4><div class="grid2">'+numFld("kcCS","Tổng dung tích chứa toàn kho theo công suất","nghìn m³")+numFld("kcDT","Dung tích bể chứa lớn nhất (theo kết cấu)","nghìn m³")+numFld("kcCC","Chiều cao kết cấu bể chứa lớn nhất","m")+'</div>'+
       '<div class="q" style="padding-bottom:0"><span class="ql">Bể có chứa khí hóa lỏng / hóa chất nguy hiểm?</span>'+seg("kcNH",YN,"yn")+'</div>'+
       '<h4>Phần cảng biển / cầu cảng</h4><div class="grid2">'+numFld("benCC","Chiều cao bến cảng","m")+numFld("benDT","Diện tích mặt bến cảng","nghìn m²")+numFld("tau","Tải trọng tàu lớn nhất cập cảng","nghìn DWT")+'</div></div>'+
@@ -743,7 +939,7 @@ function buildSteps(){
       '<div class="q" style="padding-top:0"><span class="ql">Loại nhà máy</span>'+seg("nmLoai",[["gpp","Chế biến khí (GPP)"],["lhd","Lọc hóa dầu"]])+'</div><div class="grid2">'+numFld("nmCS","Công suất","triệu m³ khí/ngày")+'</div></div>'+
     '<div class="q" data-show="loai=kho,khocang,ong,nhamay" style="margin-top:14px;border-top:0"><span class="ql">Dự án có công trình phụ trợ cần xét cấp không?</span><p class="help">Nhiệt điện đốt khí, trạm biến áp/đường dây nội bộ, ống khói/đuốc đốt, trạm chiết nạp/bán lẻ. Nếu có cấp cao hơn công trình chính sẽ được tính vào.</p>'+seg("ptOn",YN,"yn")+'</div>'+
     '<div class="block" data-show="loai=phutro|ptOn=co"><h3>⚡ Công trình phụ trợ</h3><p class="sub">Mục 1.2.5.1.b, 1.2.5.11, 2.2.1, 1.2.5.12 TT 34/2026. Chỉ nhập hạng mục dự án có.</p><div class="grid2">'+
-      numFld("ndMW","Nhiệt điện đốt khí — công suất tổ máy","MW")+numFld("tbaKV","Trạm biến áp/đường dây nội bộ — điện áp","kV")+numFld("flareH","Ống khói/đuốc đốt/tháp công nghệ — chiều cao","m")+'</div>'+
+      numFld("ndMW","Nhiệt điện đốt khí - công suất tổ máy","MW")+numFld("tbaKV","Trạm biến áp/đường dây nội bộ - điện áp","kV")+numFld("flareH","Ống khói/đuốc đốt/tháp công nghệ - chiều cao","m")+'</div>'+
       '<div class="q" style="padding-bottom:0"><span class="ql">Có trạm chiết nạp / bán lẻ LPG-CNG?</span><p class="help">Mọi quy mô đều là Cấp III.</p>'+seg("tramBL",YN,"yn")+'</div></div>'+
     '<div class="err" data-err="3"></div>'+
     '<div class="live" id="live3"></div>'+
@@ -765,7 +961,7 @@ function stepErrors(i){
     if(!S.loai) e.push("Chọn loại / lĩnh vực công trình chính.");
     if(S.loai==="khocang"&&!S.ctChinh) e.push("Chọn công trình chính của dự án kho cảng (kho chứa hay cầu cảng).");
   }
-  if(i===2&&S.qtqg!=="co"){
+  if(i===2&&calcCTDT().cap!=="QH"){
     if(!S.linhVuc) e.push("Chọn lĩnh vực dự án.");
     const t=parseNum(S.tmdt);
     if(t==null) e.push("Nhập tổng mức đầu tư dự kiến.");
@@ -830,7 +1026,7 @@ function syncControls(){
   $$("[data-hint]").forEach(el=>{
     const k=el.dataset.hint, n=parseNum(S[k]);
     el.classList.toggle("bad",n!=null&&isNaN(n));
-    el.textContent = n==null?"": isNaN(n)?"Số chưa hợp lệ — ví dụ: 1.500 hoặc 2,5": "Hiểu là: "+fmt(n);
+    el.textContent = n==null?"": isNaN(n)?"Số chưa hợp lệ - ví dụ: 1.500 hoặc 2,5": "Hiểu là: "+fmt(n);
   });
 }
 function update(){
@@ -856,53 +1052,151 @@ function showStep(i){
    ============================================================ */
 function warnings(R){
   const w=[];
-  if(R.ct.cap==="TTG") w.push(["⚠","Thời hạn chấp thuận CTĐT thuộc thẩm quyền Thủ tướng Chính phủ chưa được xác minh số ngày cụ thể — cần đối chiếu Điều 34 NĐ 96/2026/NĐ-CP bản gốc."]);
   if(R.ct.cap==="LIENTINH") w.push(["⚠","Dự án liên tỉnh: nhà đầu tư được lựa chọn tỉnh nộp hồ sơ (nơi có phần lớn diện tích đất/công trình chính/phần lớn hoạt động dự án); Chủ tịch UBND tỉnh đó lấy ý kiến các tỉnh liên quan và chỉ chấp thuận khi TẤT CẢ các tỉnh đồng ý (khoản 11 Điều 35 NĐ 96/2026)."]);
   if(S.viTri==="trong"&&S.phuHopQH!=="co"&&R.ct.dien) w.push(["⚠","Dự án trong KCN/KKT nhưng không phù hợp quy hoạch đã duyệt: thẩm quyền chấp thuận CTĐT thuộc Chủ tịch UBND cấp tỉnh, KHÔNG chuyển sang Ban Quản lý."]);
   if(S.viTri==="trong"&&R.tdKey==="BCT") w.push(["ℹ","Dự án trong KCN/KKT nhưng thuộc khoản 2 Điều 32 NĐ 217/2026, nên thẩm định BCNCKT thuộc Bộ, không phải Ban Quản lý."]);
   if(S.loai==="khocang"){
-    w.push(["⚠","Kho cảng có hai chế độ thẩm quyền song song: kho chứa → hệ thống Công Thương; cầu cảng/bến cảng → Bộ Xây dựng (hàng hải). Kết quả đang tính theo công trình chính là "+(S.ctChinh==="cang"?"cầu cảng/bến cảng":"kho chứa")+" — cần xác nhận lại công trình chính trước khi trình."]);
-    if(S.c14!=="co") w.push(["ℹ","Nếu có hạng mục cầu cảng, phao rót ngoài khơi, dự án có thể thuộc diện \"đề nghị Nhà nước giao khu vực biển\" (trường hợp 14) — phát sinh thêm thủ tục giao khu vực biển."]);
+    w.push(["⚠","Kho cảng có hai chế độ thẩm quyền song song: kho chứa → hệ thống Công Thương; cầu cảng/bến cảng → Bộ Xây dựng (hàng hải). Kết quả đang tính theo công trình chính là "+(S.ctChinh==="cang"?"cầu cảng/bến cảng":"kho chứa")+" - cần xác nhận lại công trình chính trước khi trình."]);
+    if(S.c14!=="co") w.push(["ℹ","Nếu có hạng mục cầu cảng, phao rót ngoài khơi, dự án có thể thuộc diện \"đề nghị Nhà nước giao khu vực biển\" (trường hợp 14) - phát sinh thêm thủ tục giao khu vực biển."]);
   }
   if(S.loai==="ong"){
-    w.push(["ℹ","Cấp tuyến ống được xác định theo đoạn có cấp cao nhất trên toàn tuyến (Mục 2.10.5.b TT 34/2026) — không lấy cấp của đoạn \"thuận lợi\"."]);
-    const cd=num("ongCD"); if(cd!=null&&cd<=NG.ONG_CD_GIAM) w.push(["⚠","Quy tắc giảm 1 cấp cho tuyến ≤ 1 km áp dụng chung cho nhóm đường ống/cống/hào kỹ thuật (Mục 2.10) — đề nghị đối chiếu bản gốc để xác nhận áp dụng đúng cho Mục 2.10.5."]);
+    w.push(["ℹ","Cấp tuyến ống được xác định theo đoạn có cấp cao nhất trên toàn tuyến (Mục 2.10.5.b TT 34/2026) - không lấy cấp của đoạn \"thuận lợi\"."]);
+    const cd=num("ongCD"); if(cd!=null&&cd<=NG.ONG_CD_GIAM) w.push(["⚠","Quy tắc giảm 1 cấp cho tuyến ≤ 1 km áp dụng chung cho nhóm đường ống/cống/hào kỹ thuật (Mục 2.10) - đề nghị đối chiếu bản gốc để xác nhận áp dụng đúng cho Mục 2.10.5."]);
   }
   if(R.ct.ticked.includes(12)) w.push(["ℹ","Giao đất/cho thuê đất không qua đấu giá, đấu thầu và chuyển mục đích sử dụng đất có điều kiện áp dụng và hồ sơ khác nhau (Điều 35 khoản 2–4 NĐ 96/2026); lưu ý các trường hợp loại trừ."]);
-  if(R.ct.ticked.some(i=>[2,3].includes(i))) w.push(["⚠","Chuyển mục đích đất lúa/đất rừng: hồ sơ phải lấy ý kiến thẩm định riêng của Bộ Nông nghiệp và Môi trường — bước thường bị bỏ sót."]);
-  w.push(["ℹ","Người phê duyệt dự án phụ thuộc NGUỒN VỐN (vốn doanh nghiệp PV GAS hay vốn đầu tư công) — cần xác định rõ trước khi áp dụng."]);
+  if(R.ct.ticked.some(i=>[2,3].includes(i))) w.push(["⚠","Chuyển mục đích đất lúa/đất rừng: hồ sơ phải lấy ý kiến thẩm định riêng của Bộ Nông nghiệp và Môi trường - bước thường bị bỏ sót."]);
+  w.push(["ℹ","Người quyết định đầu tư, phê duyệt dự án xác định theo Luật Doanh nghiệp, Điều lệ và Quy chế phân cấp đầu tư nội bộ của PV GAS."]);
+  if(R.nhom===NHOM_QH) w.push(["⚠","Dự án do Quốc hội chấp thuận chủ trương đầu tư: thời hạn thẩm định BCNCKT áp dụng mức không quá "+TH.QUOCGIA+" ngày - đề nghị đối chiếu khoản 1 Điều 37 NĐ 217/2026/NĐ-CP bản gốc."]);
   return w;
 }
+/* ---------- Nội dung hồ sơ theo giai đoạn ---------- */
+let SD=0, LASTR=null;
+function lawLink(part){
+  const t=part.trim();
+  for(const d of TVPL_DOCS){
+    if(d[0].test(t)){
+      const m=t.match(/Điều\s+(\d+)/);
+      return d[1]+(m?"?anchor=dieu_"+m[1]:"");
+    }
+  }
+  const n=t.match(/\d+\/\d{4}\/[A-ZĐ0-9\-]+/);
+  return n?"https://thuvienphapluat.vn/page/tim-van-ban.aspx?keyword="+encodeURIComponent(n[0]):null;
+}
+function citeChips(c){
+  return '<div class="sd-cites">'+c.split(";").map(x=>x.trim()).filter(Boolean).map(x=>{
+    const u=lawLink(x);
+    return u?'<a class="sd-cite" href="'+esc(u)+'" target="_blank" rel="noopener" title="Mở văn bản gốc trên Thư viện Pháp luật">📖 '+esc(x)+' ↗</a>':'<span class="sd-cite">📖 '+esc(x)+'</span>';
+  }).join("")+'</div>';
+}
+function sdCtx(R,i){
+  if(!R) return {txt:"",na:{}};
+  const na={};
+  if(i===0){
+    if(!R.ct.dien){["g1a","g1b","g1c"].forEach(k=>na[k]="Theo kết quả tra cứu, dự án không thuộc diện chấp thuận chủ trương đầu tư; nội dung dưới đây chỉ để tham khảo.");
+      return {txt:"Dự án không thuộc diện chấp thuận chủ trương đầu tư (không có trường hợp nào tại Điều 24 Luật Đầu tư được chọn).",na};}
+    let t="Cấp chấp thuận: <b>"+esc(R.ct.capTxt)+"</b>. Nơi nộp hồ sơ: <b>"+esc(R.ct.nhan)+"</b>. ";
+    if(R.ct.cap==="TTG") t+="Hồ sơ theo khoản 2 Điều 34; Bộ Tài chính lấy ý kiến, lập báo cáo thẩm định; nội dung quyết định theo khoản 8 Điều 34 NĐ 96/2026/NĐ-CP.";
+    else if(R.ct.cap==="QH") t+="Dự án thuộc thẩm quyền Quốc hội: trình tự lập, thẩm định hồ sơ thực hiện theo quy định riêng của Luật Đầu tư và NĐ 96/2026/NĐ-CP; các nội dung dưới đây dùng để đối chiếu.";
+    else t+="Hồ sơ theo khoản 6 Điều 35; cơ quan đăng ký đầu tư lập báo cáo thẩm định trong 14 ngày làm việc (khoản 7 Điều 35); nội dung quyết định theo khoản 8 Điều 35 NĐ 96/2026/NĐ-CP.";
+    return {txt:t,na};
+  }
+  if(i===1){
+    if(R.tdKey==="CDT"){
+      const w="Công trình không ảnh hưởng lớn đến an toàn, lợi ích cộng đồng: không thẩm định tại cơ quan chuyên môn về xây dựng; chủ đầu tư tự tổ chức thẩm định.";
+      na.g2h=w; na.g2b=w;
+      return {txt:"Cơ quan thẩm định: <b>"+esc(R.tdTxt)+"</b>. Thẩm định thiết kế về phòng cháy, chữa cháy do chủ đầu tư tự thực hiện (Mẫu PC13, khoản 3 Điều 8 NĐ 105/2025/NĐ-CP), trừ trường hợp thuộc diện cơ quan Công an thẩm định.",na};
+    }
+    return {txt:"Cơ quan chủ trì thẩm định: <b>"+esc(R.tdTxt)+"</b>"+(R.hdKey==="COTHE"?" (có thể thành lập Hội đồng thẩm định)":"")+". Thời hạn: "+esc(R.tdHan||"chưa xác định")+". Người quyết định đầu tư vẫn phải thẩm định các nội dung tại khoản 3, 4 Điều 26 Luật Xây dựng.",na};
+  }
+  return {txt:"Thẩm quyền phê duyệt: <b>"+esc(R.pheDuyet)+"</b> Người quyết định đầu tư xác định theo Luật Doanh nghiệp, Điều lệ và Quy chế phân cấp đầu tư của PV GAS; chỉ phê duyệt sau khi có kết quả thẩm định Báo cáo nghiên cứu khả thi.",na};
+}
+function sdStageHtml(i,R,opts){
+  opts=opts||{};
+  const st=SD_STAGES[i], cx=sdCtx(R,i);
+  let h='';
+  if(cx.txt) h+='<div class="sd-ctx">'+cx.txt+'</div>';
+  h+=st.blocks.map((b,bi)=>{
+    const naTxt=cx.na[b.id];
+    return '<details class="sd-blk'+(naTxt?" na":"")+'" data-blk="'+b.id+'"'+((opts.open||(!naTxt&&bi===0))?" open":"")+'>'+
+      '<summary>'+esc(b.title)+' <span class="who">'+esc(b.who)+'</span><span class="cnt">'+b.items.length+' nội dung</span></summary>'+
+      (naTxt?'<div class="sd-na">⚠ '+esc(naTxt)+'</div>':'')+
+      '<ol class="sd-list">'+b.items.map((it,k)=>
+        '<li class="sd-it"><span class="no">'+(k+1)+'</span><div><div class="tx">'+esc(it[0])+
+        (it[2]==="bb"?'<span class="sd-fl bb">Bắt buộc</span>':it[2]==="kn"?'<span class="sd-fl kn">Khuyến nghị</span>':'')+
+        '</div>'+citeChips(it[1])+'</div></li>').join("")+'</ol>'+
+      (b.note?'<div class="sd-note">ℹ '+esc(b.note)+'</div>':'')+'</details>';
+  }).join("");
+  return h;
+}
+function sdSection(R){
+  return '<h3>📑 Nội dung hồ sơ theo giai đoạn</h3><div class="lead" style="margin:0;font-size:13.5px">Nội dung từng hồ sơ, nội dung thẩm định, nội dung quyết định; mỗi nội dung có căn cứ pháp lý, bấm để mở văn bản gốc.</div>'+
+    '<div class="sd-tabs">'+SD_STAGES.map((st,i)=>'<button type="button" data-sd="'+i+'"'+(i===SD?' class="on"':'')+'>'+esc(st.title)+'</button>').join("")+'</div>'+
+    '<div id="sdBody">'+sdStageHtml(SD,R)+'</div>'+
+    '<div class="sd-disc">Nội dung được tóm lược từ văn bản pháp luật; khi lập hồ sơ chính thức phải đối chiếu nguyên văn điều, khoản và biểu mẫu tại văn bản gốc.</div>';
+}
+function paintSD(scroll){
+  const w=$("#sdWrap"); if(!w) return;
+  w.innerHTML=sdSection(LASTR);
+  if(scroll) w.scrollIntoView({behavior:"smooth",block:"start"});
+}
+function buildHS(){
+  let h='<h2>Nội dung hồ sơ theo giai đoạn</h2><p class="lead">Tổng hợp nội dung hồ sơ, nội dung thẩm định và nội dung quyết định của 03 giai đoạn: chấp thuận chủ trương đầu tư; lập, thẩm định Báo cáo nghiên cứu khả thi; phê duyệt dự án. Mỗi nội dung kèm căn cứ pháp lý, bấm vào căn cứ để mở văn bản gốc trên Thư viện Pháp luật.</p>'+
+    '<input class="txt search" id="hsSearch" placeholder="🔍 Tìm: tổng mức đầu tư, quy hoạch, PCCC, đất, ĐTM...">';
+  SD_STAGES.forEach((st,i)=>{
+    h+='<div class="sd-st" data-st="'+i+'"><h3 style="margin:0">'+esc(st.title)+'</h3><div class="bs">Căn cứ chính: '+esc(st.basis)+'</div>'+sdStageHtml(i,null,{open:true})+'</div>';
+  });
+  h+='<div class="note-box">Nội dung được tóm lược từ văn bản pháp luật hiện hành; khi lập hồ sơ chính thức phải đối chiếu nguyên văn điều, khoản, biểu mẫu tại văn bản gốc và kiểm tra văn bản sửa đổi, bổ sung (nếu có).</div>';
+  $("#v-hs").innerHTML=h;
+}
+function sdPrintHtml(R){
+  let h='<h2>VI. Nội dung hồ sơ theo giai đoạn</h2>';
+  SD_STAGES.forEach((st,i)=>{
+    const cx=sdCtx(R,i);
+    h+='<h3 class="sdh">'+pt(st.title.replace(" · ",": "))+'</h3>';
+    if(cx.txt) h+='<p class="sdn">'+cx.txt.replace(/<\/?b>/g,"")+'</p>';
+    h+='<table><colgroup><col style="width:6%"><col><col style="width:33%"></colgroup><thead><tr><th>TT</th><th>Nội dung</th><th>Căn cứ</th></tr></thead>';
+    st.blocks.forEach(b=>{
+      h+='<tr><td colspan="3" class="sdb">'+pt(b.title)+' ('+pt(b.who)+')'+(cx.na[b.id]?' - không áp dụng với kết quả tra cứu này':'')+'</td></tr>';
+      h+=b.items.map((it,k)=>'<tr><td class="num">'+(k+1)+'</td><td>'+pt(it[0])+(it[2]==="bb"?' <i>(bắt buộc)</i>':it[2]==="kn"?' <i>(khuyến nghị)</i>':'')+'</td><td class="cc">'+pt(it[1])+'</td></tr>').join("");
+      if(b.note) h+='<tr><td></td><td colspan="2" class="sdn">'+pt(b.note)+'</td></tr>';
+    });
+    h+='</table>';
+  });
+  return h;
+}
+
 function renderResult(R){
   const d=new Date();
   const dt=d.toLocaleDateString("vi-VN");
   const ctNA=!R.ct.dien;
   const items=[
     ["Cơ quan tiếp nhận hồ sơ đề nghị chấp thuận CTĐT",R.ct.nhan,R.ct.dien?"Theo cấp thẩm quyền chấp thuận CTĐT đã xác định ở mục 3.":"Không có trường hợp nào tại Điều 24 được chọn.","Điều 32 khoản 6 NĐ 96/2026/NĐ-CP"],
-    ["Thời hạn giải quyết tham khảo – chấp thuận CTĐT",R.ct.han,"","Điều 35 NĐ 96/2026/NĐ-CP"],
+    ["Thời hạn giải quyết tham khảo – chấp thuận CTĐT",R.ct.han,"",R.ct.cap==="TTG"?"Điều 34 NĐ 96/2026/NĐ-CP":"Điều 35 NĐ 96/2026/NĐ-CP"],
     ["Cơ quan/cấp có thẩm quyền chấp thuận CTĐT",R.ct.capTxt,R.ct.dien?"Dự án thuộc trường hợp "+R.ct.ticked.join(", ")+" (Điều 24); áp dụng thẩm quyền cao nhất.":"","Điều 25 Luật Đầu tư 143/2025/QH15"],
     ["Cơ quan chủ trì thẩm định BCNCKT / thiết kế tại BCNCKT",R.tdTxt,R.tdWhy,"Điều 32–35 NĐ 217/2026/NĐ-CP"],
     ["Cơ chế Hội đồng thẩm định BCNCKT",R.hdTxt,R.hdWhy,"Điều 27 Luật XD 2025; Điều 33 khoản 2, Điều 34 NĐ 217/2026/NĐ-CP"],
-    ["Thời hạn giải quyết tham khảo – thẩm định BCNCKT",R.tdHan||"Chưa xác định — kiểm tra Nhóm dự án/Cấp công trình",R.tdHanWhy+(R.tdKey==="CDT"?" Áp dụng khi thẩm định tại cơ quan chuyên môn về xây dựng.":""),"Điều 37 NĐ 217/2026/NĐ-CP"],
-    ["Người/cấp có thẩm quyền phê duyệt dự án, quyết định đầu tư",R.pheDuyet,R.pheDuyetWhy,"Điều 39 NĐ 217/2026/NĐ-CP"]
+    ["Thời hạn giải quyết tham khảo – thẩm định BCNCKT",R.tdHan||"Chưa xác định - kiểm tra Nhóm dự án/Cấp công trình",R.tdHanWhy+(R.tdKey==="CDT"?" Áp dụng khi thẩm định tại cơ quan chuyên môn về xây dựng.":""),"Điều 37 NĐ 217/2026/NĐ-CP"],
+    ["Người/cấp có thẩm quyền phê duyệt dự án, quyết định đầu tư",R.pheDuyet,R.pheDuyetWhy,"Điều 39 NĐ 217/2026/NĐ-CP; Luật Doanh nghiệp; Điều lệ, Quy chế phân cấp đầu tư nội bộ PV GAS"]
   ];
   const html=[];
   html.push('<div class="res-head"><div><h2 style="margin:0">Kết quả tra cứu</h2><div class="lead" style="margin:2px 0 0">'+(S.ten?"<b>"+esc(S.ten)+"</b> • ":"")+'Ngày tra cứu: '+dt+'</div></div>'+
-    '<div class="acts"><button class="btn sm" data-copy>📋 Sao chép</button><button class="btn sm pri" data-print>🖨 In / Lưu PDF</button></div></div>');
+    '<div class="acts"><label class="sd-chk"><input type="checkbox" id="pdocs"'+(S.pdocs?" checked":"")+'> In kèm nội dung hồ sơ</label><button class="btn sm" data-copy>📋 Sao chép</button><button class="btn sm pri" data-print>🖨 In / Lưu PDF</button></div></div>');
   html.push('<div class="pills">'+
-    '<div class="pill">Loại công trình<b>'+esc(LOAI_FULL[S.loai]||"—")+'</b></div>'+
-    '<div class="pill">Nhóm dự án<b>'+esc(R.nhom||"—")+'</b></div>'+
-    '<div class="pill">Cấp công trình<b>'+esc(R.cap||"—")+'</b></div>'+
+    '<div class="pill">Loại công trình<b>'+esc(LOAI_FULL[S.loai]||"-")+'</b></div>'+
+    '<div class="pill">Nhóm dự án<b>'+esc(R.nhom||"-")+'</b></div>'+
+    '<div class="pill">Cấp công trình<b>'+esc(R.cap||"-")+'</b></div>'+
     '<div class="pill">Phạm vi<b>'+(S.phamVi==="lientinh"?"Liên tỉnh":"01 tỉnh")+" • "+(S.viTri==="trong"?"Trong KCN/KKT":"Ngoài KCN/KKT")+'</b></div></div>');
   // Sơ đồ trình tự
   html.push('<div class="flow">'+
     '<div class="ph'+(ctNA?" na":"")+'"><div class="pn">Giai đoạn 1</div><div class="pt">Chấp thuận chủ trương đầu tư</div><div class="pv">'+
-      (ctNA?'<div>Không thuộc diện — bỏ qua giai đoạn này</div>':'<div>📥 Nộp hồ sơ: <b>'+esc(R.ct.nhan)+'</b></div><div>✅ Chấp thuận: <b>'+esc(R.ct.capTxt)+'</b></div><div>⏱ '+esc(R.ct.han)+'</div>')+'</div></div>'+
+      (ctNA?'<div>Không thuộc diện - bỏ qua giai đoạn này</div>':'<div>📥 Nộp hồ sơ: <b>'+esc(R.ct.nhan)+'</b></div><div>✅ Chấp thuận: <b>'+esc(R.ct.capTxt)+'</b></div><div>⏱ '+esc(R.ct.han)+'</div>')+'</div><button type="button" class="btn sm sd-go" data-sd="0" data-sdgo>📑 Nội dung hồ sơ</button></div>'+
     '<div class="ar">➜</div>'+
-    '<div class="ph"><div class="pn">Giai đoạn 2</div><div class="pt">Thẩm định BCNCKT</div><div class="pv"><div>🏛 <b>'+esc(R.tdTxt)+'</b></div>'+(R.hdKey==="COTHE"?'<div>👥 Có thể thành lập Hội đồng thẩm định</div>':'')+'<div>⏱ '+esc(R.tdHan||"Chưa xác định")+'</div></div></div>'+
+    '<div class="ph"><div class="pn">Giai đoạn 2</div><div class="pt">Thẩm định BCNCKT</div><div class="pv"><div>🏛 <b>'+esc(R.tdTxt)+'</b></div>'+(R.hdKey==="COTHE"?'<div>👥 Có thể thành lập Hội đồng thẩm định</div>':'')+'<div>⏱ '+esc(R.tdHan||"Chưa xác định")+'</div></div><button type="button" class="btn sm sd-go" data-sd="1" data-sdgo>📑 Nội dung hồ sơ</button></div>'+
     '<div class="ar">➜</div>'+
-    '<div class="ph"><div class="pn">Giai đoạn 3</div><div class="pt">Phê duyệt dự án</div><div class="pv"><div>✍ <b>Người quyết định đầu tư</b></div><div>Tùy nguồn vốn: HĐQT/TGĐ PV GAS (vốn doanh nghiệp) hoặc theo Luật Đầu tư công</div></div></div>'+
+    '<div class="ph"><div class="pn">Giai đoạn 3</div><div class="pt">Phê duyệt dự án</div><div class="pv"><div>✍ <b>Người quyết định đầu tư</b></div><div>Theo Luật Doanh nghiệp, Điều lệ và Quy chế phân cấp đầu tư nội bộ của PV GAS; sau khi có kết quả thẩm định BCNCKT</div></div><button type="button" class="btn sm sd-go" data-sd="2" data-sdgo>📑 Nội dung hồ sơ</button></div>'+
   '</div>');
+  LASTR=R;
+  html.push('<div class="sd-wrap" id="sdWrap">'+sdSection(R)+'</div>');
   html.push('<div class="rlist">'+items.map((it,i)=>
     '<div class="ri"><div class="rn">'+(i+1)+'</div><div><div class="rt">'+esc(it[0])+'</div><div class="rv">'+esc(it[1])+'</div>'+
     (it[2]?'<div class="why">'+esc(it[2]).replace(/\n/g,"<br>")+'</div>':'')+'<span class="cc">📖 '+esc(it[3])+'</span></div></div>').join("")+'</div>');
@@ -910,25 +1204,96 @@ function renderResult(R){
     '<div class="wn"><span class="wi">⚠</span><span><b>Đây là công cụ sàng lọc/tra cứu nhanh.</b> Trước khi trình hồ sơ chính thức, phải đối chiếu đầy đủ hồ sơ dự án, công trình chính, cấp công trình, phạm vi đầu tư, các trường hợp đặc thù tại Điều 32–34 NĐ 217/2026/NĐ-CP và bản gốc các văn bản pháp luật.</span></div></div>');
   // Dữ liệu đầu vào
   const inRows=[
-    ["Tên dự án",S.ten||"—"],["Loại công trình chính",LOAI_FULL[S.loai]||"—"],
+    ["Tên dự án",S.ten||"-"],["Loại công trình chính",LOAI_FULL[S.loai]||"-"],
     ...(S.loai==="khocang"?[["Công trình chính",S.ctChinh==="cang"?"Cầu cảng / bến cảng":"Kho chứa khí"]]:[]),
     ["Phạm vi hành chính",S.phamVi==="lientinh"?"Liên tỉnh/thành phố":"Trong 01 tỉnh/thành phố"],
     ["Vị trí",S.viTri==="trong"?"Trong KCN/KCX/KCNC/KKT"+(S.phuHopQH==="co"?" (phù hợp quy hoạch)":" (không phù hợp quy hoạch)"):"Ngoài KCN/KCX/KCNC/KKT"],
     ["Ảnh hưởng an toàn, lợi ích cộng đồng",S.anhHuong==="co"?"Có":"Không"],
     ["Trường hợp Điều 24 đã chọn",R.ct.ticked.length?R.ct.ticked.join(", "):"Không có"],
-    ["Dự án quan trọng quốc gia",S.qtqg==="co"?"Có":"Không"],
-    ...(S.qtqg!=="co"?[["Lĩnh vực",(LINH_VUC.find(x=>x.v===S.linhVuc)||{}).t||"—"],["Tổng mức đầu tư",num("tmdt")!=null?fmt(num("tmdt"))+" tỷ đồng":"—"]]:[]),
+    ...(R.nhom!==NHOM_QH?[["Lĩnh vực",(LINH_VUC.find(x=>x.v===S.linhVuc)||{}).t||"-"],["Tổng mức đầu tư",num("tmdt")!=null?fmt(num("tmdt"))+" tỷ đồng":"-"]]:[]),
     ...R.cp.trace.map(t=>["Cấp: "+t[0],t[1]])
   ];
   html.push('<details class="inputs-sum" open><summary>Dữ liệu đầu vào đã dùng</summary><table class="kv">'+inRows.map(r=>'<tr><td>'+esc(r[0])+'</td><td>'+esc(r[1])+'</td></tr>').join("")+'</table></details>');
   $("#result").innerHTML=html.join("");
   $("#result").dataset.text = items.map((it,i)=>(i+1)+". "+it[0]+": "+it[1]+" ["+it[3]+"]").join("\n");
+  LAST={items,inRows,warns:warnings(R)};
 }
+
+/* ---------- Bản in A4 (Phiếu kết quả tra cứu) ---------- */
+let LAST=null, PRINT_TITLE=null, PHIEU=null;
+const QR_URL="https://vietanhcivil-eric.github.io/TRA-CUU-DU-AN-DAU-TU-PVGAS/";
+const QR_SVG="<svg class=\"qr\" role=\"img\" aria-label=\"Mã QR trang tra cứu\" xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 41 41\" class=\"segno\"><path fill=\"#fff\" d=\"M0 0h41v41h-41z\"/><path class=\"qrline\" stroke=\"#000\" d=\"M2 2.5h7m1 0h2m2 0h2m1 0h2m2 0h5m1 0h1m1 0h1m2 0h7m-37 1h1m5 0h1m1 0h5m1 0h1m3 0h2m1 0h1m1 0h2m1 0h1m3 0h1m5 0h1m-37 1h1m1 0h3m1 0h1m1 0h3m2 0h2m1 0h1m2 0h1m1 0h1m1 0h1m1 0h4m1 0h1m1 0h3m1 0h1m-37 1h1m1 0h3m1 0h1m2 0h2m2 0h1m1 0h3m2 0h6m2 0h1m1 0h1m1 0h3m1 0h1m-37 1h1m1 0h3m1 0h1m1 0h3m2 0h1m1 0h1m2 0h2m1 0h1m4 0h1m1 0h1m1 0h1m1 0h3m1 0h1m-37 1h1m5 0h1m6 0h1m1 0h2m5 0h2m1 0h2m1 0h1m1 0h1m5 0h1m-37 1h7m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h7m-28 1h2m2 0h1m2 0h3m3 0h1m1 0h3m-27 1h1m2 0h7m1 0h2m1 0h1m6 0h3m1 0h2m2 0h1m2 0h1m1 0h3m-36 1h1m1 0h2m3 0h1m3 0h3m1 0h3m2 0h1m2 0h3m3 0h6m-34 1h3m1 0h3m1 0h2m1 0h4m2 0h2m1 0h2m2 0h3m1 0h1m1 0h2m2 0h1m-37 1h2m1 0h3m1 0h1m1 0h3m2 0h1m1 0h2m1 0h2m1 0h3m1 0h1m2 0h1m1 0h1m1 0h4m-37 1h4m1 0h2m2 0h1m1 0h1m3 0h1m2 0h1m1 0h1m2 0h2m3 0h1m1 0h1m3 0h1m1 0h1m-37 1h1m1 0h2m3 0h1m2 0h1m2 0h2m1 0h1m1 0h1m1 0h2m1 0h1m1 0h1m1 0h2m3 0h2m2 0h1m-37 1h1m1 0h1m2 0h5m1 0h1m1 0h1m1 0h1m2 0h2m4 0h1m1 0h3m1 0h1m1 0h5m-37 1h2m2 0h1m2 0h1m1 0h1m1 0h1m1 0h1m1 0h2m2 0h6m2 0h1m1 0h3m1 0h4m-37 1h2m1 0h4m1 0h8m1 0h2m2 0h4m5 0h1m1 0h1m1 0h1m-32 1h3m1 0h1m1 0h2m11 0h2m3 0h2m1 0h2m1 0h2m-34 1h1m4 0h1m3 0h1m1 0h3m1 0h1m2 0h1m4 0h1m2 0h1m1 0h1m2 0h1m1 0h1m1 0h1m-36 1h1m1 0h1m1 0h1m1 0h2m3 0h1m2 0h2m2 0h2m1 0h2m1 0h2m1 0h3m5 0h1m-35 1h1m1 0h4m3 0h2m1 0h1m1 0h1m2 0h1m3 0h1m2 0h8m-33 1h1m1 0h1m5 0h1m1 0h1m1 0h1m3 0h1m1 0h1m2 0h2m2 0h2m4 0h1m1 0h1m-34 1h1m2 0h4m1 0h2m1 0h1m2 0h2m4 0h1m1 0h1m2 0h3m1 0h2m1 0h1m1 0h2m-37 1h2m5 0h1m1 0h5m4 0h1m1 0h1m2 0h1m2 0h1m1 0h1m1 0h5m1 0h1m-37 1h3m2 0h2m1 0h2m1 0h3m3 0h1m1 0h7m1 0h1m1 0h3m4 0h1m-37 1h2m2 0h2m5 0h1m2 0h1m3 0h2m1 0h2m1 0h1m3 0h1m2 0h4m-35 1h2m2 0h6m2 0h2m1 0h1m5 0h2m1 0h2m1 0h6m1 0h3m-37 1h1m1 0h3m2 0h1m3 0h1m4 0h1m1 0h2m4 0h1m4 0h3m1 0h3m-36 1h1m1 0h1m2 0h2m2 0h1m1 0h1m2 0h2m1 0h1m1 0h1m2 0h4m1 0h7m-26 1h1m4 0h5m1 0h3m6 0h1m3 0h1m1 0h1m1 0h1m-37 1h7m1 0h2m1 0h1m1 0h3m1 0h4m2 0h1m2 0h1m1 0h1m1 0h1m1 0h1m3 0h1m-37 1h1m5 0h1m1 0h4m2 0h1m4 0h3m3 0h1m1 0h2m3 0h1m2 0h2m-37 1h1m1 0h3m1 0h1m1 0h2m2 0h5m1 0h1m1 0h2m1 0h2m2 0h6m2 0h2m-37 1h1m1 0h3m1 0h1m1 0h1m1 0h5m5 0h1m1 0h1m1 0h3m1 0h3m3 0h2m-36 1h1m1 0h3m1 0h1m2 0h2m2 0h1m4 0h1m2 0h3m8 0h1m2 0h2m-37 1h1m5 0h1m2 0h1m1 0h3m1 0h1m1 0h2m3 0h1m4 0h2m3 0h5m-37 1h7m1 0h1m4 0h2m1 0h2m1 0h2m3 0h1m1 0h1m1 0h1m1 0h2m1 0h2m1 0h1\"/></svg>";
+const SEQ_KEY="pvgas_phieu_seq_v1";
+function newPhieu(){
+  const d=new Date(), ymd=d.getFullYear()+String(d.getMonth()+1).padStart(2,"0")+String(d.getDate()).padStart(2,"0");
+  let o={d:ymd,n:0};
+  try{const v=JSON.parse(localStorage.getItem(SEQ_KEY)||"null");if(v&&v.d===ymd)o=v;}catch(e){}
+  o.n=(+o.n||0)+1;
+  try{localStorage.setItem(SEQ_KEY,JSON.stringify(o));}catch(e){}
+  return "VVA-"+ymd+"-"+String(o.n).padStart(3,"0");
+}
+const pt = s=>esc(s).replace(/\s+[-–]\s+/g," - ").replace(/[-–]/g,"-").replace(/\n/g,"<br>");
+function buildPrint(){
+  const R=calcAll(); renderResult(R);
+  const L=LAST, d=new Date();
+  const dt=d.toLocaleDateString("vi-VN"), tm=d.toLocaleTimeString("vi-VN",{hour:"2-digit",minute:"2-digit"});
+  const ctNA=!R.ct.dien;
+  let h='<div class="pd">';
+  h+='<div class="pd-top"><div><div class="org">Công cụ tra cứu thẩm quyền - trình tự dự án đầu tư PV GAS</div>'+
+     '<div class="sub">Luật Đầu tư 143/2025/QH15 • Luật Xây dựng 135/2025/QH15 • NĐ 96/2026/NĐ-CP • NĐ 217/2026/NĐ-CP • TT 34/2026/TT-BXD • Luật Doanh nghiệp 59/2020/QH14</div></div>'+
+     '<div class="rt"><div class="meta">Mã phiếu: <span class="code">'+esc(PHIEU||"(chưa cấp mã)")+'</span><br>Ngày tra cứu: <b>'+dt+'</b><br>Thời điểm in: '+tm+'</div>'+
+     '<div class="qrb">'+QR_SVG+'Quét để tra cứu lại</div></div></div>';
+  h+='<h1>PHIẾU KẾT QUẢ TRA CỨU</h1><p class="st">Thẩm quyền chấp thuận chủ trương đầu tư, thẩm định Báo cáo nghiên cứu khả thi và phê duyệt dự án</p>';
+  h+='<p class="pj">'+(S.ten?pt(S.ten):'(Tên dự án)')+'</p>';
+  h+='<h2>I. Thông tin tổng hợp</h2><table class="kpi"><tr>'+
+     [["Loại công trình",LOAI_FULL[S.loai]||"-"],["Nhóm dự án",R.nhom||"-"],["Cấp công trình",R.cap||"-"],
+      ["Phạm vi, vị trí",(S.phamVi==="lientinh"?"Liên tỉnh":"Trong 01 tỉnh")+"; "+(S.viTri==="trong"?"trong KCN/KKT":"ngoài KCN/KKT")]]
+     .map(x=>'<td><span class="k">'+x[0]+'</span><span class="v">'+pt(x[1])+'</span></td>').join("")+'</tr></table>';
+  h+='<h2>II. Trình tự thực hiện</h2><table class="flowt"><thead><tr><th>Giai đoạn 1<br>Chấp thuận chủ trương đầu tư</th><th>Giai đoạn 2<br>Thẩm định BCNCKT</th><th>Giai đoạn 3<br>Phê duyệt dự án</th></tr></thead><tr>'+
+     '<td>'+(ctNA?'<span class="na">Không thuộc diện chấp thuận CTĐT - bỏ qua giai đoạn này.</span>':'<b>Nộp hồ sơ:</b> '+pt(R.ct.nhan)+'<br><b>Chấp thuận:</b> '+pt(R.ct.capTxt)+'<br><b>Thời hạn:</b> '+pt(R.ct.han))+'</td>'+
+     '<td><b>Cơ quan thẩm định:</b> '+pt(R.tdTxt)+(R.hdKey==="COTHE"?'<br>Có thể thành lập Hội đồng thẩm định.':'')+'<br><b>Thời hạn:</b> '+pt(R.tdHan||"Chưa xác định")+'</td>'+
+     '<td><b>Người quyết định đầu tư</b><br>Theo Luật Doanh nghiệp, Điều lệ và Quy chế phân cấp đầu tư nội bộ của PV GAS; sau khi có kết quả thẩm định BCNCKT.</td></tr></table>';
+  h+='<h2>III. Kết luận tra cứu</h2><table><colgroup><col style="width:6%"><col style="width:24%"><col><col style="width:21%"></colgroup>'+
+     '<thead><tr><th>TT</th><th>Nội dung</th><th>Kết quả và lý do</th><th>Căn cứ</th></tr></thead>'+
+     L.items.map((it,i)=>'<tr><td class="num">'+(i+1)+'</td><td>'+pt(it[0])+'</td><td><div class="res">'+pt(it[1])+'</div>'+(it[2]?'<div class="why">'+pt(it[2])+'</div>':'')+'</td><td class="cc">'+pt(it[3])+'</td></tr>').join("")+'</table>';
+  h+='<h2>IV. Lưu ý</h2><ol>'+L.warns.map(w=>'<li>'+pt(w[1])+'</li>').join("")+'</ol>';
+  const rIn=L.inRows.filter(r=>!/^Cấp: /.test(r[0])), rCap=L.inRows.filter(r=>/^Cấp: /.test(r[0]));
+  h+='<h2>V. Dữ liệu đầu vào đã dùng</h2><table class="kv">'+rIn.map(r=>'<tr><td>'+pt(r[0])+'</td><td>'+pt(r[1])+'</td></tr>').join("")+'</table>';
+  if(rCap.length) h+='<table class="kv cap"><colgroup><col style="width:72%"><col></colgroup><thead><tr><th>Tiêu chí xác định cấp công trình (TT 34/2026/TT-BXD)</th><th>Cấp</th></tr></thead>'+
+     rCap.map(r=>'<tr><td>'+pt(r[0].replace(/^Cấp: /,""))+'</td><td>'+pt(r[1])+'</td></tr>').join("")+
+     '<tr><td><b>Cấp công trình (cấp cao nhất trong các tiêu chí)</b></td><td><b>'+pt(R.cap||"-")+'</b></td></tr></table>';
+  if(S.pdocs) h+=sdPrintHtml(R);
+  h+='<div class="disc"><b>Lưu ý sử dụng:</b> Phiếu này là kết quả sàng lọc, tra cứu nhanh; không thay thế việc rà soát hồ sơ dự án và đối chiếu bản gốc văn bản pháp luật. Trước khi trình hồ sơ chính thức phải kiểm tra công trình chính, cấp công trình, phạm vi đầu tư, các trường hợp đặc thù tại Điều 32-34 NĐ 217/2026/NĐ-CP và hiệu lực của văn bản.</div>';
+  h+='<div class="by">Phiếu được lập bằng công cụ do Võ Việt Anh xây dựng và phát triển.<br><span style="font-style:normal;font-size:9pt;color:#444">Tra cứu lại tại: '+esc(QR_URL)+'</span></div>';
+  h+='<table class="sign"><tr><td><b>NGƯỜI TRA CỨU</b><i>(Ký, ghi rõ họ tên)</i><div class="sp"></div></td><td><b>NGƯỜI KIỂM TRA</b><i>(Ký, ghi rõ họ tên)</i><div class="sp"></div></td></tr></table>';
+  h+='</div>';
+  $("#printDoc").innerHTML=h;
+}
+function prepPrint(){
+  const report=$("#v-wiz").classList.contains("on")&&S.step===4;
+  document.body.classList.toggle("print-report",report);
+  if(report){
+    if(!PHIEU) PHIEU=newPhieu();
+    buildPrint();
+    if(PRINT_TITLE==null) PRINT_TITLE=document.title;
+    document.title=PHIEU+" - Phiếu tra cứu thẩm quyền"+(S.ten?" - "+S.ten:"");
+  }
+  $$("#v-rr details").forEach(el=>{if(!el.open){el.dataset.po="1";el.open=true;}});
+}
+function endPrint(){
+  PHIEU=null;
+  if(PRINT_TITLE!=null){document.title=PRINT_TITLE;PRINT_TITLE=null;}
+  document.body.classList.remove("print-report");
+  $$("#v-rr details[data-po]").forEach(el=>{el.open=false;delete el.dataset.po;});
+}
+window.addEventListener("beforeprint",prepPrint);
+window.addEventListener("afterprint",endPrint);
 function copyResult(btn){
   const R=calcAll();
-  const head="KẾT QUẢ TRA CỨU THẨM QUYỀN DỰ ÁN"+(S.ten?" — "+S.ten:"")+"\nNgày: "+new Date().toLocaleDateString("vi-VN")+
-    "\nLoại công trình: "+(LOAI_FULL[S.loai]||"—")+" | Nhóm: "+(R.nhom||"—")+" | Cấp: "+(R.cap||"—")+"\n\n";
-  const txt=head+$("#result").dataset.text+"\n\nLưu ý: Công cụ sàng lọc/tra cứu nhanh — cần đối chiếu văn bản gốc trước khi trình hồ sơ chính thức.";
+  const head="KẾT QUẢ TRA CỨU THẨM QUYỀN DỰ ÁN"+(S.ten?" - "+S.ten:"")+"\nNgày: "+new Date().toLocaleDateString("vi-VN")+
+    "\nLoại công trình: "+(LOAI_FULL[S.loai]||"-")+" | Nhóm: "+(R.nhom||"-")+" | Cấp: "+(R.cap||"-")+"\n\n";
+  const txt=head+$("#result").dataset.text+"\n\nLưu ý: Công cụ sàng lọc/tra cứu nhanh - cần đối chiếu văn bản gốc trước khi trình hồ sơ chính thức."+
+    "\nLập bằng công cụ do Võ Việt Anh xây dựng và phát triển - "+QR_URL;
   const done=()=>{const o=btn.textContent;btn.textContent="✓ Đã sao chép";setTimeout(()=>btn.textContent=o,1600);};
   const fallback=()=>{const ta=document.createElement("textarea");ta.value=txt;document.body.appendChild(ta);ta.select();try{document.execCommand("copy");done();}catch(e){}ta.remove();};
   if(navigator.clipboard&&navigator.clipboard.writeText) navigator.clipboard.writeText(txt).then(done,fallback); else fallback();
@@ -939,8 +1304,8 @@ function copyResult(btn){
    ============================================================ */
 function buildRefs(){
   // Bảng ngưỡng
-  let h='<h2>Bảng ngưỡng và thời hạn</h2><p class="lead">Các giá trị app đang dùng để tính toán. Nguồn: Thông tư 34/2026/TT-BXD, NĐ 96/2026/NĐ-CP, NĐ 217/2026/NĐ-CP, Luật Đầu tư công 58/2024/QH15.</p>';
-  h+='<h3>Ngưỡng phân nhóm dự án (Điều 9–11 Luật Đầu tư công)</h3><div class="tbl-wrap"><table class="ref-t"><tr><th>Lĩnh vực</th><th>Nhóm A</th><th>Nhóm B</th><th>Nhóm C</th></tr>'+
+  let h='<h2>Bảng ngưỡng và thời hạn</h2><p class="lead">Các giá trị app đang dùng để tính toán. Nguồn: Thông tư 34/2026/TT-BXD, NĐ 96/2026/NĐ-CP, NĐ 217/2026/NĐ-CP, Luật Xây dựng 135/2025/QH15.</p>';
+  h+='<h3>Ngưỡng phân nhóm dự án theo quy mô (khoản 2 Điều 17 Luật Xây dựng 135/2025/QH15)</h3><div class="tbl-wrap"><table class="ref-t"><tr><th>Lĩnh vực</th><th>Nhóm A</th><th>Nhóm B</th><th>Nhóm C</th></tr>'+
     LINH_VUC.map(l=>l.a?'<tr><td>'+esc(l.t)+'</td><td class="num">≥ '+fmt(l.a)+' tỷ</td><td class="num">'+fmt(l.b)+' – < '+fmt(l.a)+' tỷ</td><td class="num">< '+fmt(l.b)+' tỷ</td></tr>':'<tr><td>'+esc(l.t)+'</td><td colspan="3">Không phân biệt TMĐT (luôn là Nhóm A)</td></tr>').join("")+'</table></div>';
   h+='<h3>Thời hạn giải quyết</h3><div class="tbl-wrap"><table class="ref-t"><tr><th>Nội dung</th><th>Giá trị</th><th>Căn cứ</th></tr>'+
     TH_ROWS.map(r=>'<tr><td>'+esc(r[0])+'</td><td class="num">'+r[1]+' '+esc(r[2])+'</td><td>'+esc(r[3])+'</td></tr>').join("")+'</table></div>';
@@ -954,7 +1319,7 @@ function buildRefs(){
   $("#v-ng").innerHTML=h;
 
   // Quy tắc thẩm định
-  $("#v-qt").innerHTML='<h2>Quy tắc thẩm quyền thẩm định BCNCKT</h2><p class="lead">Ma trận sàng lọc thẩm quyền thẩm định Báo cáo nghiên cứu khả thi — dùng để đối chiếu, không thay thế rà soát hồ sơ dự án.</p>'+
+  $("#v-qt").innerHTML='<h2>Quy tắc thẩm quyền thẩm định BCNCKT</h2><p class="lead">Ma trận sàng lọc thẩm quyền thẩm định Báo cáo nghiên cứu khả thi - dùng để đối chiếu, không thay thế rà soát hồ sơ dự án.</p>'+
     '<div class="tbl-wrap"><table class="ref-t" style="min-width:760px"><tr><th style="width:32%">Điều kiện áp dụng</th><th style="width:26%">Cơ quan chủ trì thẩm định</th><th>Cơ chế Hội đồng thẩm định</th><th style="width:16%">Căn cứ</th></tr>'+
     DM_ROWS.map(r=>'<tr><td>'+esc(r[0])+'</td><td><b>'+esc(r[1])+'</b></td><td>'+esc(r[2])+'</td><td>'+esc(r[3])+'</td></tr>').join("")+'</table></div>'+
     '<div class="note-box"><b>Nguyên tắc Hội đồng:</b> Hội đồng không phải là một cấp thẩm quyền độc lập song song với cơ quan chuyên môn. Theo Điều 34 khoản 1, Hội đồng do Bộ trưởng bộ quản lý công trình xây dựng chuyên ngành hoặc Chủ tịch UBND cấp tỉnh thành lập đối với các dự án thuộc khoản 2 Điều 33 để thực hiện vai trò thẩm định BCNCKT của cơ quan chuyên môn về xây dựng. Việc thành lập thực hiện theo đề xuất của cơ quan chuyên môn về xây dựng (Điều 34 khoản 2).</div>'+
@@ -962,37 +1327,38 @@ function buildRefs(){
     '<h3>Thứ tự app áp dụng để xác định cơ quan thẩm định</h3><ol>'+
     '<li>Công trình <b>không</b> ảnh hưởng lớn đến an toàn, lợi ích cộng đồng → Chủ đầu tư tự tổ chức thẩm định.</li>'+
     '<li>Kho cảng có công trình chính là cầu cảng/bến cảng → Bộ Xây dựng (hàng hải).</li>'+
-    '<li>Cấp đặc biệt, hoặc liên tỉnh, hoặc Quốc hội quyết định CTĐT, hoặc dự án quan trọng quốc gia → Bộ Công Thương.</li>'+
+    '<li>Cấp đặc biệt, hoặc liên tỉnh, hoặc Quốc hội chấp thuận CTĐT → Bộ Công Thương.</li>'+
     '<li>Trong KCN/KCX/KCNC/KKT → Ban Quản lý.</li>'+
     '<li>Còn lại → Sở Công Thương.</li></ol>';
 
   // Rủi ro
-  $("#v-rr").innerHTML='<h2>Lưu ý và rủi ro pháp lý</h2><p class="lead">Các điểm rủi ro khi triển khai dự án hạ tầng khí — tuyến ống, kho cảng LNG, KCN/KKT, đất đai. Bấm vào từng mục để xem chi tiết.</p>'+
+  $("#v-rr").innerHTML='<h2>Lưu ý và rủi ro pháp lý</h2><p class="lead">Các điểm rủi ro khi triển khai dự án hạ tầng khí - tuyến ống, kho cảng LNG, KCN/KKT, đất đai. Bấm vào từng mục để xem chi tiết.</p>'+
     '<input class="txt search" id="rrSearch" placeholder="🔍 Tìm: đất, cảng, hội đồng, ký quỹ..."><div class="risk">'+
-    RISKS.map((r,i)=>'<details class="rr"'+(i===0?" open":"")+'><summary>'+esc(r[0])+'</summary><p>'+esc(r[1])+'</p></details>').join("")+'</div>';
+    RISKS.map((r,i)=>'<details class="rr"'+(i===0?" open":"")+'><summary>'+esc(r[0])+'</summary><p>'+esc(r[1]).replace(/\n/g,"<br>")+'</p></details>').join("")+'</div>';
 
   // Hướng dẫn
   $("#v-hd").innerHTML='<h2>Hướng dẫn sử dụng</h2><p class="lead">Công cụ giúp xác định nhanh thẩm quyền chấp thuận chủ trương đầu tư, thẩm định Báo cáo nghiên cứu khả thi (BCNCKT) và phê duyệt dự án cho các dự án hạ tầng khí của PV GAS.</p>'+
     '<div class="card panel"><h3 style="margin-top:0">Các bước tra cứu</h3><ol>'+
     '<li><b>Thông tin chung:</b> chọn loại công trình chính, phạm vi hành chính, vị trí (trong/ngoài KCN), mức ảnh hưởng an toàn cộng đồng.</li>'+
     '<li><b>Chủ trương đầu tư:</b> đánh dấu "Có" cho mọi trường hợp tại Điều 24 Luật Đầu tư mà dự án thuộc. Các mục có gợi ý màu cam là trường hợp thường gặp với loại công trình bạn đã chọn.</li>'+
-    '<li><b>Nhóm dự án:</b> chọn lĩnh vực và nhập tổng mức đầu tư (tỷ đồng) — app tự phân Nhóm A/B/C hoặc dự án quan trọng quốc gia.</li>'+
+    '<li><b>Nhóm dự án:</b> chọn lĩnh vực và nhập tổng mức đầu tư (tỷ đồng) - app tự phân Nhóm A/B/C; dự án do Quốc hội chấp thuận CTĐT được xác định tự động từ Bước 2.</li>'+
     '<li><b>Cấp công trình:</b> nhập các thông số kỹ thuật có sẵn; app tính cấp cho từng tiêu chí và lấy cấp cao nhất.</li>'+
-    '<li><b>Kết quả:</b> xem 7 kết luận kèm lý do và căn cứ pháp lý; có thể <b>In / Lưu PDF</b> hoặc <b>Sao chép</b> để dán vào văn bản.</li></ol>'+
+    '<li><b>Kết quả:</b> xem 7 kết luận kèm lý do và căn cứ pháp lý; có thể <b>In / Lưu PDF</b> hoặc <b>Sao chép</b> để dán vào văn bản.</li><li><b>Nội dung hồ sơ:</b> bấm nút <b>📑 Nội dung hồ sơ</b> tại từng giai đoạn để xem nội dung Đề xuất dự án đầu tư, nội dung thẩm định, nội dung Quyết định chấp thuận chủ trương đầu tư; nội dung Báo cáo nghiên cứu khả thi, nội dung thẩm định của cơ quan chuyên môn và của người quyết định đầu tư; nội dung Quyết định phê duyệt dự án. Bấm vào căn cứ để mở văn bản gốc. Đánh dấu <b>In kèm nội dung hồ sơ</b> để đưa vào Phiếu kết quả. Tab <b>📑 Hồ sơ giai đoạn</b> tra cứu toàn bộ, không phụ thuộc dự án.</li></ol>'+
     '<p style="margin-bottom:0">💡 Cột "Kết quả tạm tính" bên phải cập nhật ngay khi bạn thay đổi lựa chọn. Dữ liệu được tự động lưu trên trình duyệt của bạn, mở lại file vẫn còn.</p>'+
     '<p style="margin-bottom:0">💡 Cách nhập số: <b>25.000</b> hoặc <b>25000</b> (hai mươi lăm nghìn), <b>2,5</b> hoặc <b>2.5</b> (hai phẩy năm). Dòng "Hiểu là" bên dưới ô nhập cho biết app đã đọc số thế nào.</p></div>'+
     '<h3>Các điểm chưa xác minh đầy đủ</h3><div class="warns">'+
-    '<div class="wn"><span class="wi">⚠</span><span>Thời hạn chấp thuận CTĐT cho trường hợp <b>Thủ tướng Chính phủ</b>: chưa xác minh được số ngày cụ thể — cần đối chiếu Điều 34 NĐ 96/2026/NĐ-CP bản gốc.</span></div>'+
-    '<div class="wn"><span class="wi">⚠</span><span><b>Người phê duyệt dự án</b> phụ thuộc nguồn vốn: vốn doanh nghiệp PV GAS → thẩm quyền nội bộ (HĐQT/TGĐ theo Luật 68/2025); vốn đầu tư công → theo Luật Đầu tư công 58/2024/QH15 tương ứng Nhóm A/B/C.</span></div>'+
-    '<div class="wn"><span class="wi">⚠</span><span>Quy tắc giảm 1 cấp cho tuyến ống ≤ 1 km lấy từ Mục 2.10 (chung cho đường ống/cống/hào) — cần đối chiếu riêng cho Mục 2.10.5.</span></div>'+
-    '<div class="wn"><span class="wi">⚠</span><span>Đề nghị đối chiếu bản gốc Luật Đầu tư 143/2025/QH15, NĐ 96/2026/NĐ-CP, NĐ 217/2026/NĐ-CP, Luật Đầu tư công 58/2024/QH15, Thông tư 34/2026/TT-BXD trước khi dùng cho hồ sơ chính thức.</span></div></div>'+
+    '<div class="wn"><span class="wi">⚠</span><span><b>Người quyết định đầu tư</b>: xác định theo Luật Doanh nghiệp, Điều lệ và Quy chế phân cấp đầu tư nội bộ của PV GAS; app không tự tính theo giá trị tài sản.</span></div>'+
+    '<div class="wn"><span class="wi">⚠</span><span>Quy tắc giảm 1 cấp cho tuyến ống ≤ 1 km lấy từ Mục 2.10 (chung cho đường ống/cống/hào) - cần đối chiếu riêng cho Mục 2.10.5.</span></div>'+
+    '<div class="wn"><span class="wi">⚠</span><span>Đề nghị đối chiếu bản gốc Luật Đầu tư 143/2025/QH15, NĐ 96/2026/NĐ-CP, NĐ 217/2026/NĐ-CP, Luật Doanh nghiệp 59/2020/QH14, Thông tư 34/2026/TT-BXD trước khi dùng cho hồ sơ chính thức.</span></div></div>'+
     '<h3>Căn cứ pháp lý</h3><div class="tbl-wrap"><table class="ref-t"><tr><th>Văn bản</th><th>Nội dung sử dụng trong app</th></tr>'+
     '<tr><td>Luật Đầu tư 143/2025/QH15</td><td>Điều 24 (diện chấp thuận CTĐT), Điều 25 (thẩm quyền chấp thuận)</td></tr>'+
-    '<tr><td>Nghị định 96/2026/NĐ-CP</td><td>Điều 32 khoản 6 (cơ quan tiếp nhận), Điều 35 (thời hạn, dự án liên tỉnh)</td></tr>'+
+    '<tr><td>Nghị định 96/2026/NĐ-CP</td><td>Điều 32 khoản 6 (cơ quan tiếp nhận), Điều 34 (thời hạn chấp thuận của Thủ tướng Chính phủ), Điều 35 (thời hạn cấp tỉnh, dự án liên tỉnh)</td></tr>'+
     '<tr><td>Luật Xây dựng 135/2025/QH15</td><td>Điều 27 (Hội đồng thẩm định)</td></tr>'+
     '<tr><td>Nghị định 217/2026/NĐ-CP</td><td>Điều 32–35 (thẩm quyền thẩm định BCNCKT), Điều 37 (thời hạn), Điều 39 (phê duyệt), Phụ lục IV</td></tr>'+
-    '<tr><td>Thông tư 34/2026/TT-BXD</td><td>Phân cấp công trình (Mục 1.2.4, 1.2.5, 1.4.5, 2.2, 2.4, 2.10, 2.11)</td></tr>'+
-    '<tr><td>Luật Đầu tư công 58/2024/QH15 (sửa đổi bởi Luật 90/2025/QH15)</td><td>Điều 8–11 (dự án quan trọng quốc gia, Nhóm A/B/C)</td></tr></table></div>';
+    '<tr><td>Thông tư 55/2026/TT-BTC</td><td>Mẫu I.1.1, I.1.3 (hồ sơ đề nghị, đề xuất dự án), Mẫu I.2.1, I.2.3 (quyết định chấp thuận chủ trương đầu tư)</td></tr><tr><td>Nghị định 96/2026/NĐ-CP (bổ sung)</td><td>Khoản 1, 7 Điều 32 (hồ sơ, nội dung thẩm định); khoản 2, 8 Điều 34 và khoản 6, 7, 8 Điều 35 (hồ sơ, báo cáo thẩm định, nội dung quyết định chấp thuận CTĐT)</td></tr><tr><td>Luật Xây dựng 135/2025/QH15 (bổ sung)</td><td>Điều 24 (nội dung BCNCKT), khoản 3, 4 Điều 26 (người quyết định đầu tư thẩm định), khoản 4 Điều 27 (nội dung thẩm định của cơ quan chuyên môn)</td></tr><tr><td>Nghị định 217/2026/NĐ-CP (bổ sung)</td><td>Điều 29 (nội dung BCNCKT), Điều 35, 36 (hồ sơ, trình tự thẩm định), khoản 4 Điều 38, Điều 39 (nội dung quyết định phê duyệt dự án, Mẫu số 09, 10)</td></tr><tr><td>Luật PCCC và CNCH 55/2024/QH15; Nghị định 105/2025/NĐ-CP</td><td>Khoản 1 Điều 16 Luật (nội dung thẩm định thiết kế PCCC tích hợp); khoản 3 Điều 8, khoản 3 Điều 9 Nghị định (tự thẩm định Mẫu PC13, nội dung PCCC trong BCNCKT)</td></tr><tr><td>Thông tư 34/2026/TT-BXD</td><td>Phân cấp công trình (Mục 1.2.4, 1.2.5, 1.4.5, 2.2, 2.4, 2.10, 2.11)</td></tr>'+
+    '<tr><td>Luật Xây dựng 135/2025/QH15</td><td>Khoản 2 Điều 17 (phân loại dự án theo quy mô: dự án do Quốc hội chấp thuận CTĐT, Nhóm A/B/C)</td></tr>'+
+    '<tr><td>Luật Doanh nghiệp 59/2020/QH14 (sửa đổi, bổ sung bởi Luật 76/2025/QH15)</td><td>Thẩm quyền quyết định dự án đầu tư của công ty cổ phần - áp dụng cùng Điều lệ, Quy chế phân cấp đầu tư nội bộ PV GAS</td></tr>'+
+    '<tr><td>Luật Quản lý và đầu tư vốn nhà nước tại doanh nghiệp 68/2025/QH15; Nghị định 366/2025/NĐ-CP</td><td>Thay thế Luật 69/2014/QH13 từ 01/8/2025; tham chiếu cho quản lý vốn nhà nước, người đại diện phần vốn - không dùng để tính toán trong app</td></tr></table></div>';
 }
 
 /* ============================================================
@@ -1030,7 +1396,8 @@ function bind(){
       if(i===4){const fi=firstInvalid(); if(fi>=0){showStep(fi);const b=$('[data-err="'+fi+'"]');if(b){b.innerHTML=stepErrors(fi).map(esc).join("<br>");b.classList.add("on");}return;}}
       showStep(i); return;
     }
-    if(t.hasAttribute("data-print")){window.print();return;}
+    if(t.dataset.sd!=null&&t.closest("#v-wiz")){SD=+t.dataset.sd;paintSD(t.hasAttribute("data-sdgo"));return;}
+    if(t.hasAttribute("data-print")){prepPrint();window.print();return;}
     if(t.hasAttribute("data-copy")){copyResult(t);return;}
     if(t.hasAttribute("data-reset")){
       if(!confirm("Xóa toàn bộ dữ liệu đã nhập để tra cứu dự án khác?")) return;
@@ -1044,12 +1411,17 @@ function bind(){
     else if(el.id==="ngSearch"){
       const q=el.value.trim().toLowerCase();
       $$(".ng-g").forEach(g=>{let any=false;$$(".ng-r",g).forEach(r=>{const ok=!q||(g.querySelector("h3").textContent+" "+r.textContent).toLowerCase().includes(q);r.hidden=!ok;any=any||ok;});g.hidden=!any;});
+    } else if(el.id==="hsSearch"){
+      const q=el.value.trim().toLowerCase();
+      $$("#v-hs .sd-blk").forEach(b=>{let any=false;$$(".sd-it",b).forEach(r=>{const ok=!q||(b.querySelector("summary").textContent+" "+r.textContent).toLowerCase().includes(q);r.hidden=!ok;any=any||ok;});b.hidden=!any;if(q&&any)b.open=true;});
+      $$("#v-hs .sd-st").forEach(st=>{st.hidden=!$$(".sd-blk",st).some(b=>!b.hidden);});
     } else if(el.id==="rrSearch"){
       const q=el.value.trim().toLowerCase();
       $$(".rr").forEach(d=>{const ok=!q||d.textContent.toLowerCase().includes(q);d.hidden=!ok;if(q&&ok)d.open=true;});
     }
   });
 }
+document.addEventListener("change",e=>{if(e.target.id==="pdocs"){S.pdocs=e.target.checked;save();}});
 function fillInputs(){
   $$("[data-num]").forEach(el=>{el.value=S[el.dataset.num]||"";});
   $$("[data-txt]").forEach(el=>{el.value=S[el.dataset.txt]||"";});
@@ -1057,6 +1429,7 @@ function fillInputs(){
 
 buildSteps();
 buildRefs();
+buildHS();
 bind();
 fillInputs();
 showStep(Math.min(S.step||0,4));
