@@ -116,6 +116,13 @@ nav button[aria-current=true]{background:var(--pri);color:light-dark(#fff,#0b152
 <p class="note">Tình trạng hiệu lực được tính theo ngày hiệu lực đã ghi trong danh mục. Văn bản có dấu "cần đối chiếu" chưa được xác nhận đủ số liệu. Khi trình ký, phải đối chiếu bản gốc trên vbpl.vn hoặc Công báo.</p>
 </main>
 </div>
+<style>
+.tg{border-top:1px solid var(--line);margin-top:36px;padding:20px 16px 30px;text-align:center;font-size:14px;line-height:1.55;color:var(--mut);text-wrap:balance}
+.tg b{display:block;margin-top:4px;font-weight:600;color:var(--ink)}
+#ds:has(~#tray:not([hidden])) .tg{padding-bottom:210px}
+.vbt~.tg{max-width:820px;margin-top:56px}
+</style>
+<footer class="tg">Công cụ tra cứu nhanh - không thay thế việc rà soát hồ sơ dự án và đối chiếu văn bản pháp luật gốc.<b>Tác giả: Võ Việt Anh - Kỹ sư phát triển dự án - Công ty Quản lý dự án Khí (DAK)</b></footer>
 </div>
 <style>
 .dtop{background:var(--band);color:#fff;padding:14px clamp(16px,3vw,40px) 16px}
@@ -166,6 +173,7 @@ nav button[aria-current=true]{background:var(--pri);color:light-dark(#fff,#0b152
 <div class="db"><button type="button" id="ml">Mục lục</button><input id="dq" type="search" autocomplete="off" aria-label="Tìm trong văn bản" placeholder="Tìm trong văn bản, hoặc gõ số điều, ví dụ 32"><span id="dn" aria-live="polite"></span><button type="button" data-hit="-1">Trước</button><button type="button" data-hit="1">Sau</button><div id="cb"></div></div>
 <div class="tt" id="ttb"></div>
 <div class="vbt" id="vbt"></div>
+<footer class="tg">Công cụ tra cứu nhanh - không thay thế việc rà soát hồ sơ dự án và đối chiếu văn bản pháp luật gốc.<b>Tác giả: Võ Việt Anh - Kỹ sư phát triển dự án - Công ty Quản lý dự án Khí (DAK)</b></footer>
 </main>
 </div>
 <button type="button" id="cite" hidden></button>
