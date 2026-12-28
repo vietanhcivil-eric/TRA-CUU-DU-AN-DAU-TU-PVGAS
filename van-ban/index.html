@@ -147,7 +147,7 @@ nav button[aria-current=true]{background:var(--pri);color:light-dark(#fff,#0b152
 .tt button,.vbt button.lk{border:0;background:none;color:var(--pri);text-decoration:underline;padding:0;text-align:left}
 .tt .cb{color:var(--wa);font-weight:600}
 .vbt{font-size:16.5px;line-height:1.72;overflow-wrap:anywhere}
-.vbt p{margin:0 0 .7em;text-align:justify;text-indent:2.2em}.vbt .ctr{text-align:center;text-indent:0;font-weight:600;text-wrap:balance}.vbt .cho,.vbt .cbao{text-indent:0;text-align:left}.vbt .fn{text-indent:0;font-size:14px;color:var(--mut);border-left:3px solid var(--line);padding-left:10px;line-height:1.55}
+.vbt p{margin:0 0 .7em;text-align:justify;text-indent:2.2em}.vbt .ctr{text-align:center;text-indent:0;font-weight:600;text-wrap:balance}.vbt .cho,.vbt .cbao{text-indent:0}.vbt h3:not(.g):not(.m){text-align:justify}.tt dd{text-align:justify}.vbt .fn{text-indent:0;font-size:14px;color:var(--mut);border-left:3px solid var(--line);padding-left:10px;line-height:1.55}
 .vbt h2{font-size:20px;line-height:1.4;margin:2.6em 0 1.1em;text-align:center;text-wrap:balance;scroll-margin-top:var(--bh,76px)}
 .vbt h2 span{display:block}.vbt h2 small{display:block;font-size:15.5px;font-weight:400;font-style:italic;margin-top:4px}
 .vbt h3.g,.vbt h3.m{text-align:center;text-wrap:balance}
@@ -157,7 +157,7 @@ nav button[aria-current=true]{background:var(--pri);color:light-dark(#fff,#0b152
 .vbt h2:focus,.vbt h3:focus{outline:none}
 .vbt img{max-width:100%;display:block;margin:6px auto 14px;background:#fff}
 .bg{overflow-x:auto;margin:0 0 1.1em}.bg table{border-collapse:collapse;font-size:14.5px;line-height:1.5;width:100%}.bg td{border:1px solid var(--line);padding:7px 9px;vertical-align:top;white-space:pre-line;min-width:44px;overflow-wrap:break-word}
-.bg .hd1 td{text-align:center;vertical-align:middle;font-weight:600;background:var(--gr)}.bg .nh td{font-weight:600}.bg .gi{text-align:center}
+.bg .hd1 td{text-align:center!important;vertical-align:middle;font-weight:600;background:var(--gr)}.bg .nh td{font-weight:600}.bg .gi{text-align:center}.bg .ju{text-align:justify}
 .bg.ky td{border:0;text-align:center;width:50%}.bg.ky .nn{text-align:left;font-size:13.5px}.bg.ky .nn~td{font-weight:600}.qh td{font-weight:600}
 .qhm{display:grid;grid-template-columns:2fr 3fr;gap:12px 20px;text-align:center;font-size:15.5px;line-height:1.5;margin:0 0 30px}.qhm b{font-weight:600}.qhm .tn{display:block}.qhm hr{border:0;border-top:1px solid currentColor;width:72px;margin:7px auto 0}.qhm .tn+hr{width:190px}
 #cite{position:fixed;left:50%;bottom:18px;transform:translateX(-50%);z-index:6;background:var(--band);color:#fff;border:0;border-radius:8px;padding:11px 18px;min-height:46px;max-width:min(92vw,680px);font-size:15px;box-shadow:0 6px 24px rgba(0,0,0,.3);text-align:left}
@@ -508,7 +508,7 @@ const dau=(s,q)=>{
 };
 const dong=(s,D)=>{let o="",i=0;for(const m of s.matchAll(LK)){const a=m[1]&&m[1]!==D.so&&(TV[m[1]]||M.has(m[1])),b=m[2]&&D.D.has("dieu-"+nd(m[2].slice(5)));if(!a&&!b)continue;o+=dau(s.slice(i,m.index),Q)+`<button type="button" class="lk" ${a?`data-${TV[m[1]]?"doc":"di"}="${esc(m[1])}"`:`data-nhay="dieu-${nd(m[2].slice(5))}"`}>${dau(m[0],Q)}</button>`;i=m.index+m[0].length}return o+dau(s.slice(i),Q)};
 /* bảng danh mục có cột thứ tự: hàng tiêu đề, cột số đặt giữa, hàng nhóm in đậm */
-const bang=(r,D,ky)=>{const dm=!ky&&/^\s*(S?TT|TS|Số TT|Số thứ tự)\s*$/i.test(r[0]?.[0]?.[0]||""),hd=dm?Math.max(...r[0].map(c=>c[2]||1)):0;return`<div class="bg${ky?" ky":""}"><table>${r.map((h,i)=>`<tr${i<hd?` class="hd1"`:dm&&(/^\s*([IVX]+|[A-D])(\.\d+)?\.?\s*$/.test(h[0]?.[0])||(!h[0]?.[0]&&/^(Tỉnh|Thành phố|TP\.?|Tổng) /.test(h[1]?.[0]||"")))?` class="nh"`:""}>${h.map((c,j)=>`<td${ky&&/^Nơi nhận/.test(c[0])?` class="nn"`:dm&&(j?/^[\d.,\s()*%÷x×-]+$/.test(c[0]):h.length>1)?` class="gi"`:""}${c[1]>1?` colspan="${c[1]}"`:""}${c[2]>1?` rowspan="${c[2]}"`:""}>${dong(c[0],D)}${(c[3]||[]).map(a=>`<img src="${esc(a[0])}" width="${+a[1]}" alt="Hình trong văn bản">`).join("")}</td>`).join("")}</tr>`).join("")}</table></div>`};
+const bang=(r,D,ky)=>{const dm=!ky&&/^\s*(S?TT|TS|Số TT|Số thứ tự)\s*$/i.test(r[0]?.[0]?.[0]||""),hd=dm?Math.max(...r[0].map(c=>c[2]||1)):0;return`<div class="bg${ky?" ky":""}"><table>${r.map((h,i)=>`<tr${i<hd?` class="hd1"`:dm&&(/^\s*([IVX]+|[A-D])(\.\d+)?\.?\s*$/.test(h[0]?.[0])||(!h[0]?.[0]&&/^(Tỉnh|Thành phố|TP\.?|Tổng) /.test(h[1]?.[0]||"")))?` class="nh"`:""}>${h.map((c,j)=>`<td${ky&&/^Nơi nhận/.test(c[0])?` class="nn"`:dm&&(j?/^[\d.,\s()*%÷x×-]+$/.test(c[0]):h.length>1)?` class="gi"`:!ky&&c[0].length>70?` class="ju"`:""}${c[1]>1?` colspan="${c[1]}"`:""}${c[2]>1?` rowspan="${c[2]}"`:""}>${dong(c[0],D)}${(c[3]||[]).map(a=>`<img src="${esc(a[0])}" width="${+a[1]}" alt="Hình trong văn bản">`).join("")}</td>`).join("")}</tr>`).join("")}</table></div>`};
 const khoi=(x,D)=>x[0]==="w"?`<p class="cbao">${dong(x[1],D)}</p>`:x[0]==="b"?bang(x[1],D,x[2]):x[0]==="a"?`<img src="${esc(x[1])}" width="${+x[2]}" alt="Hình, công thức trong văn bản" loading="lazy">`:x[1].split("\n").map(l=>`<p class="${x[0]==="h"?"ctr":x[0]==="n"?"fn":/^[a-zđ]{1,2}(\.\d+)?\)/.test(l)?"dm":""}">${x[0]==="i"?`<em>${dong(l,D)}</em>`:dong(l,D)}</p>`).join("");
 const qh=(r,D)=>{
   const A={co:[],so:[],qh:[],tn:[],ng:[]};let la=0;
