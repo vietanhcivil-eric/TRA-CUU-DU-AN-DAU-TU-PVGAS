@@ -260,8 +260,10 @@ const ct=v=>{
   const f=[["Cơ quan ban hành",esc(cq(v))],["Lĩnh vực",v.lv.map(l=>esc(LN[l])).join("; ")],["Thay thế",refs(v.thay||[])],["Sửa đổi, bổ sung",refs(v.sua||[])],["Được sửa đổi bởi",refs([...(v.suaboi||[]),...v.duoc])],["Bãi bỏ",refs(v.bo||[])],[v.bb?"Bị bãi bỏ bởi":"Bị thay thế bởi",refs(v.bi)],["Lưu ý áp dụng",esc(v.gc)],["Nguồn đối chiếu",(v.nguon[1]?`<a href="${esc(v.nguon[1])}" target="_blank" rel="noopener">${esc(v.nguon[0])}</a>`:esc(v.nguon[0]))+{1:" (nguồn Nhà nước)",2:" (nguồn thứ cấp)",0:" (cần đối chiếu bản gốc)"}[v.kc]]];
   return `<div class="ct"><dl>${f.filter(x=>x[1]).map(x=>`<dt>${x[0]}</dt><dd>${x[1]}</dd>`).join("")}</dl><div class="bar">${/nhất|thảo/.test(v.loai)?"":`<button type="button" data-cc="${esc(v.so)}">Sao chép căn cứ</button>`}${v.loai==="Dự thảo"?"":`<a href="https://thuvienphapluat.vn/page/tim-van-ban.aspx?keyword=${encodeURIComponent(v.so)}&match=True&area=0" target="_blank" rel="noopener">Tìm toàn văn trên Thư viện Pháp luật</a>`}</div></div>`;
 };
-/* nút cập nhật: mở tác vụ của chủ trang trong Claude, sau đó tự dò bản mới; chỉ hiện trên trang GitHub */
-if(/\.github\.io$|^localhost$/.test(location.hostname)){
+/* nút cập nhật: chỉ hiện trên trình duyệt đã mở trang một lần với ?chu-trang=1 (tắt: ?chu-trang=0).
+   Đây chỉ là ẩn, hiện; quyền chạy do tài khoản Claude của chủ trang quyết định */
+let laChu=false;try{const c=new URLSearchParams(location.search).get("chu-trang");if(c==="1")localStorage.setItem("vbpl-chu","1");if(c==="0")localStorage.removeItem("vbpl-chu");laChu=localStorage.getItem("vbpl-chu")==="1"}catch(e){}
+if(laChu&&/\.github\.io$|^localhost$/.test(location.hostname)){
   $("cn").hidden=false;const cu=$("moc-cn").textContent;let dem=0,hen=0;
   const do_=async()=>{if(++dem>90){$("cn-tin").textContent="Chưa thấy bản mới. Xem kết quả lần chạy trong Claude.";clearInterval(hen);hen=0;return}
     try{const h=await(await fetch(location.pathname,{cache:"no-cache"})).text(),m=h.match(/id="moc-cn">([^<]+)</);if(m&&m[1]!==cu){clearInterval(hen);hen=0;$("cn-tin").innerHTML=`Đã có bản cập nhật ngày ${esc(m[1])}. <button type="button" id="cn-tai">Tải bản mới</button>`;$("cn-tai").onclick=()=>location.reload()}}catch(e){}};

@@ -22,3 +22,6 @@ Không có văn bản mới thì vẫn chạy bước 3 để ghi thời điểm
 
 ## Khi chủ trang duyệt
 `python3 duyet.py "SỐ HIỆU"` rồi `./dongbo.sh "Duyệt ..." day`. Chỉ chủ trang mới được yêu cầu việc này; bỏ văn bản cũ hoặc đổi tình trạng hiệu lực cũng phải có yêu cầu của chủ trang.
+
+## Nút "Cập nhật văn bản"
+Chỉ hiện trên trình duyệt đã mở trang một lần với `?chu-trang=1`. Tác vụ chỉ chạy được bằng tài khoản Claude của chủ trang.
