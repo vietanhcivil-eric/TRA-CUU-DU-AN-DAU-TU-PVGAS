@@ -27,6 +27,7 @@ button,input,select{font:inherit;color:inherit}button{cursor:pointer}a{color:var
 .top p{margin:0 0 18px;color:#d5e4f5;font-size:15px}
 .cn{display:flex;flex-wrap:wrap;gap:8px 14px;align-items:center;margin:-6px 0 18px;font-size:15px;color:#d5e4f5}.cn[hidden]{display:none}
 .cn a,.cn button{display:inline-flex;align-items:center;min-height:44px;padding:6px 16px;border-radius:6px;border:1px solid #fff;background:none;color:#fff;font-weight:600;text-decoration:none;font-size:15px}.cn a:hover,.cn button:hover{background:#fff;color:#0b4a8f}
+.cn a.lk{display:inline;min-height:0;padding:0;border:0;font-weight:400;text-decoration:underline}.cn a.lk:hover{background:none;color:#fff}
 .find{display:grid;grid-template-columns:minmax(0,1fr) 230px;gap:12px}
 .find label{display:block;font-size:14px;color:#d5e4f5}
 .find input{display:block;width:100%;height:50px;margin-top:4px;border:0;border-radius:6px;padding:0 14px;background:light-dark(#fff,#0e1319);color:light-dark(#18212b,#e5eaf0);font-size:17px}
@@ -264,7 +265,7 @@ if(/\.github\.io$|^localhost$/.test(location.hostname)){
   $("cn").hidden=false;const cu=$("moc-cn").textContent;let dem=0,hen=0;
   const do_=async()=>{if(++dem>90){$("cn-tin").textContent="Chưa thấy bản mới. Xem kết quả lần chạy trong Claude.";clearInterval(hen);hen=0;return}
     try{const h=await(await fetch(location.pathname,{cache:"no-cache"})).text(),m=h.match(/id="moc-cn">([^<]+)</);if(m&&m[1]!==cu){clearInterval(hen);hen=0;$("cn-tin").innerHTML=`Đã có bản cập nhật ngày ${esc(m[1])}. <button type="button" id="cn-tai">Tải bản mới</button>`;$("cn-tai").onclick=()=>location.reload()}}catch(e){}};
-  $("cn-nut").addEventListener("click",()=>{$("cn-tin").textContent="Bấm Chạy ngay (Run now) tại trang vừa mở. Trang này tự báo khi có bản mới.";dem=0;clearInterval(hen);hen=setInterval(do_,60000)});
+  $("cn-nut").addEventListener("click",()=>{$("cn-tin").innerHTML=`Bấm "Run now" tại trang vừa mở, giữ trang này để nhận báo khi có bản mới. Không thấy tác vụ: mở <a class="lk" href="https://claude.ai/code/routines" target="_blank" rel="noopener">danh sách tác vụ</a>.`;dem=0;clearInterval(hen);hen=setInterval(do_,60000)});
 }
 let hien=[];
 const ve=()=>{
