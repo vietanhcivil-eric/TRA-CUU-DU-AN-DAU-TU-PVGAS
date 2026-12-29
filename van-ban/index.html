@@ -25,6 +25,8 @@ button,input,select{font:inherit;color:inherit}button{cursor:pointer}a{color:var
 .in{max-width:1240px;margin:auto}
 .top h1{font-size:clamp(26px,3.4vw,38px);line-height:1.12;margin:0 0 6px;font-weight:700;text-wrap:balance}
 .top p{margin:0 0 18px;color:#d5e4f5;font-size:15px}
+.cn{display:flex;flex-wrap:wrap;gap:8px 14px;align-items:center;margin:-6px 0 18px;font-size:15px;color:#d5e4f5}.cn[hidden]{display:none}
+.cn a,.cn button{display:inline-flex;align-items:center;min-height:44px;padding:6px 16px;border-radius:6px;border:1px solid #fff;background:none;color:#fff;font-weight:600;text-decoration:none;font-size:15px}.cn a:hover,.cn button:hover{background:#fff;color:#0b4a8f}
 .find{display:grid;grid-template-columns:minmax(0,1fr) 230px;gap:12px}
 .find label{display:block;font-size:14px;color:#d5e4f5}
 .find input{display:block;width:100%;height:50px;margin-top:4px;border:0;border-radius:6px;padding:0 14px;background:light-dark(#fff,#0e1319);color:light-dark(#18212b,#e5eaf0);font-size:17px}
@@ -37,7 +39,8 @@ button,input,select{font:inherit;color:inherit}button{cursor:pointer}a{color:var
 <div id="ds">
 <header class="top"><div class="in">
 <h1>Tra cứu văn bản pháp luật dự án khí</h1>
-<p>Kho LNG/LPG, đường ống dẫn khí, công trình công nghiệp khí. Dữ liệu cập nhật ngày 29/12/2026.</p>
+<p>Kho LNG/LPG, đường ống dẫn khí, công trình công nghiệp khí. Dữ liệu cập nhật ngày <span id="moc-cn">29/12/2026, lúc 16:16</span>.</p>
+<div class="cn" id="cn" hidden><a id="cn-nut" href="https://claude.ai/code/routines" target="_blank" rel="noopener">Cập nhật văn bản</a><span id="cn-tin" role="status"></span></div>
 <div class="find">
 <label for="q">Số hiệu, tên văn bản hoặc từ khóa<input id="q" type="search" autocomplete="off" placeholder="Ví dụ: NĐ 96, đất đai, khoảng cách an toàn"></label>
 <label for="d">Xem hiệu lực tại ngày<input id="d" type="date"></label>
@@ -187,28 +190,7 @@ nav button[aria-current=true]{background:var(--pri);color:light-dark(#fff,#0b152
 
 <script>
 {
-/* DANH MỤC VĂN BẢN
-   so: số hiệu | loai | ten: trích yếu | bh: ngày ban hành | hl: ngày hiệu lực (null = chưa xác minh)
-   thay: văn bản bị thay thế | sua: văn bản được sửa đổi (có hiệu lực từ hl) | suaboi: văn bản sửa đổi khác, không có bản ghi riêng
-   lv: lĩnh vực | kc: 1 = nguồn Nhà nước, 2 = nguồn thứ cấp uy tín, 0 = cần đối chiếu
-   bo: văn bản bị bãi bỏ | hh: ngày hết hiệu lực ghi trong chính văn bản | mp: 1 = CSDL quốc gia ghi hết hiệu lực một phần | hn: bản hợp nhất nên đọc
-   st: tình trạng ghi cứng khi không có ngày | gc: ghi chú | nguon: tên nguồn, đường dẫn */
-const LV = [
-  ["dau-tu","Đầu tư"],
-  ["doanh-nghiep","Doanh nghiệp, vốn nhà nước"],
-  ["dau-thau","Đấu thầu, đầu tư công"],
-  ["quy-hoach","Quy hoạch"],
-  ["dat-dai","Đất đai, giải phóng mặt bằng"],
-  ["bien","Biển, hàng hải"],
-  ["xay-dung","Xây dựng"],
-  ["chi-phi","Chi phí, hợp đồng xây dựng"],
-  ["moi-truong","Môi trường, rừng, nước"],
-  ["pccc","PCCC, bảo vệ công trình"],
-  ["dau-khi","Dầu khí, kinh doanh khí"],
-  ["dien-luc","Điện lực, điện khí LNG"],
-  ["hoa-chat","Hóa chất, an toàn lao động"],
-  ["chung","Văn bản chung"]
-];
+const LV = [["dau-tu","Đầu tư"],["doanh-nghiep","Doanh nghiệp, vốn nhà nước"],["dau-thau","Đấu thầu, đầu tư công"],["quy-hoach","Quy hoạch"],["dat-dai","Đất đai, giải phóng mặt bằng"],["bien","Biển, hàng hải"],["xay-dung","Xây dựng"],["chi-phi","Chi phí, hợp đồng xây dựng"],["moi-truong","Môi trường, rừng, nước"],["pccc","PCCC, bảo vệ công trình"],["dau-khi","Dầu khí, kinh doanh khí"],["dien-luc","Điện lực, điện khí LNG"],["hoa-chat","Hóa chất, an toàn lao động"],["chung","Văn bản chung"]];
 const VB = [
 {"so":"143/2025/QH15","loai":"Luật","ten":"Luật Đầu tư","bh":"2025-12-11","hl":"2026-03-01","thay":["61/2020/QH14"],"lv":["dau-tu"],"kc":1,"gc":"Điều khoản chuyển tiếp tại Điều 52. Sẽ được sửa đổi hai lần trong năm 2027: Luật 24/2026/QH16 từ 01/3/2027 và Luật 34/2026/QH16 từ 31/3/2027.","nguon":["CSDL quốc gia về pháp luật","https://vbpl.vn/van-ban/chi-tiet/x--187601"]},
 {"so":"24/2026/QH16","loai":"Luật","ten":"Luật sửa đổi, bổ sung một số điều của Luật Đầu tư (có sửa đổi Luật Xây dựng)","bh":"2026-08-24","hl":"2027-03-01","sua":["143/2025/QH15","135/2025/QH15"],"lv":["dau-tu","xay-dung"],"kc":1,"gc":"Rà soát các điều của Luật Đầu tư, Luật Xây dựng bị sửa trước ngày 01/3/2027.","nguon":["CSDL quốc gia về pháp luật","https://vbpl.vn/van-ban/chi-tiet/x--84508000-a80f-11f1-bf30-c94e820a53be"]},
@@ -219,11 +201,11 @@ const VB = [
 {"so":"61/2020/QH14","loai":"Luật","ten":"Luật Đầu tư (năm 2020)","bh":"2020-06-17","hl":"2021-01-01","lv":["dau-tu"],"kc":1,"gc":"Chỉ áp dụng theo điều khoản chuyển tiếp của Luật Đầu tư 143/2025/QH15.","nguon":["CSDL quốc gia về pháp luật","https://vbpl.vn/van-ban/chi-tiet/x--142867"]},
 {"so":"31/2021/NĐ-CP","loai":"Nghị định","ten":"Quy định chi tiết và hướng dẫn thi hành một số điều của Luật Đầu tư (năm 2020)","bh":"2021-03-26","hl":"2021-03-26","lv":["dau-tu"],"kc":1,"gc":"Hết hiệu lực từ 31/3/2026.","nguon":["CSDL quốc gia về pháp luật","https://vbpl.vn/van-ban/chi-tiet/x--147720"]},
 {"so":"59/2020/QH14","loai":"Luật","ten":"Luật Doanh nghiệp","bh":"2020-06-17","hl":"2021-01-01","suaboi":["03/2022/QH15","76/2025/QH15"],"lv":["doanh-nghiep"],"kc":1,"gc":"Điều 88 quy định về doanh nghiệp nhà nước.","nguon":["CSDL quốc gia về pháp luật","https://vbpl.vn/van-ban/chi-tiet/x--142881"],"mp":1},
-{"so":"68/2025/QH15","loai":"Luật","ten":"Luật Quản lý và đầu tư vốn nhà nước tại doanh nghiệp","bh":"2025-06-14","hl":"2025-08-01","thay":["69/2014/QH13"],"suaboi":["133/2025/QH15","142/2025/QH15"],"lv":["doanh-nghiep"],"kc":1,"gc":"Cần xác định phạm vi áp dụng đối với PV GAS (công ty con của doanh nghiệp nhà nước) theo từng nội dung.","nguon":["CSDL quốc gia về pháp luật","https://vbpl.vn/van-ban/chi-tiet/x--179942"],"mp":1},
+{"so":"68/2025/QH15","loai":"Luật","ten":"Luật Quản lý và đầu tư vốn nhà nước tại doanh nghiệp","bh":"2025-06-14","hl":"2025-08-01","thay":["69/2014/QH13"],"suaboi":["133/2025/QH15","142/2025/QH15"],"lv":["doanh-nghiep"],"kc":1,"gc":"Cần xác định phạm vi áp dụng đối với công ty con của doanh nghiệp nhà nước theo từng nội dung.","nguon":["CSDL quốc gia về pháp luật","https://vbpl.vn/van-ban/chi-tiet/x--179942"],"mp":1},
 {"so":"366/2025/NĐ-CP","loai":"Nghị định","ten":"Về quản lý và đầu tư vốn nhà nước tại doanh nghiệp","bh":"2025-12-31","hl":"2026-01-01","thay":["91/2015/NĐ-CP","32/2018/NĐ-CP"],"lv":["doanh-nghiep"],"kc":1,"gc":"","nguon":["CSDL quốc gia về pháp luật","https://vbpl.vn/van-ban/chi-tiet/x--187734"]},
 {"so":"365/2025/NĐ-CP","loai":"Nghị định","ten":"Về giám sát, kiểm tra, đánh giá, xếp loại, báo cáo và công khai thông tin trong quản lý và đầu tư vốn nhà nước tại doanh nghiệp","bh":"2025-12-31","hl":"2025-12-31","lv":["doanh-nghiep"],"kc":1,"gc":"","nguon":["CSDL quốc gia về pháp luật","https://vbpl.vn/van-ban/chi-tiet/x--187600"]},
-{"so":"425/2026/NĐ-CP","loai":"Nghị định","ten":"Quy định cơ chế hoạt động, cơ chế quản lý tài chính đặc thù đối với Tập đoàn Công nghiệp - Năng lượng Quốc gia Việt Nam","bh":"2026-11-27","hl":"2027-01-15","lv":["doanh-nghiep","dau-khi"],"kc":1,"gc":"Áp dụng đối với Công ty mẹ Petrovietnam, không trực tiếp điều chỉnh PV GAS. Văn bản bị thay thế: chưa xác minh.","nguon":["CSDL quốc gia về pháp luật","https://vbpl.vn/van-ban/chi-tiet/x--9baf6090-ee37-11f1-81fb-5f4ec42eaae3"]},
-{"so":"60/2026/QH16","loai":"Luật","ten":"Luật Đấu thầu","bh":"2026-11-21","hl":"2027-03-01","thay":["22/2023/QH15"],"lv":["dau-thau"],"kc":1,"gc":"Khoản 4 Điều 35 có hiệu lực riêng. Rà soát Điều 2 về phạm vi áp dụng và quy chế mua sắm nội bộ của PV GAS trước 01/3/2027.","nguon":["CSDL quốc gia về pháp luật","https://vbpl.vn/van-ban/chi-tiet/x--bec07f20-f7af-11f1-bb5d-4f85c5e37c32"]},
+{"so":"425/2026/NĐ-CP","loai":"Nghị định","ten":"Quy định cơ chế hoạt động, cơ chế quản lý tài chính đặc thù đối với Tập đoàn Công nghiệp - Năng lượng Quốc gia Việt Nam","bh":"2026-11-27","hl":"2027-01-15","lv":["doanh-nghiep","dau-khi"],"kc":1,"gc":"Áp dụng đối với Công ty mẹ của Tập đoàn. Văn bản bị thay thế: chưa xác minh.","nguon":["CSDL quốc gia về pháp luật","https://vbpl.vn/van-ban/chi-tiet/x--9baf6090-ee37-11f1-81fb-5f4ec42eaae3"]},
+{"so":"60/2026/QH16","loai":"Luật","ten":"Luật Đấu thầu","bh":"2026-11-21","hl":"2027-03-01","thay":["22/2023/QH15"],"lv":["dau-thau"],"kc":1,"gc":"Khoản 4 Điều 35 có hiệu lực riêng. Rà soát Điều 2 về phạm vi áp dụng trước 01/3/2027.","nguon":["CSDL quốc gia về pháp luật","https://vbpl.vn/van-ban/chi-tiet/x--bec07f20-f7af-11f1-bb5d-4f85c5e37c32"]},
 {"so":"22/2023/QH15","loai":"Luật","ten":"Luật Đấu thầu (năm 2023)","bh":"2023-06-23","hl":"2024-01-01","lv":["dau-thau"],"kc":1,"gc":"Các gói thầu đang triển khai qua mốc 01/3/2027 cần xem điều khoản chuyển tiếp của Luật 60/2026/QH16.","nguon":["CSDL quốc gia về pháp luật","https://vbpl.vn/van-ban/chi-tiet/x--166581"],"mp":1},
 {"so":"214/2025/NĐ-CP","loai":"Nghị định","ten":"Quy định chi tiết một số điều và biện pháp thi hành Luật Đấu thầu về lựa chọn nhà thầu","bh":"2025-08-04","hl":"2025-08-04","lv":["dau-thau"],"kc":1,"gc":"Hướng dẫn Luật Đấu thầu 2023. Ngày hiệu lực và văn bản thay thế từ 01/3/2027 cần đối chiếu.","nguon":["CSDL quốc gia về pháp luật","https://vbpl.vn/van-ban/chi-tiet/x--180764"],"mp":1},
 {"so":"115/2024/NĐ-CP","loai":"Nghị định","ten":"Quy định chi tiết Luật Đấu thầu về lựa chọn nhà đầu tư thực hiện dự án đầu tư có sử dụng đất","bh":"2024-09-16","hl":"2024-09-16","lv":["dau-thau","dat-dai"],"kc":1,"gc":"Riêng Điều 69 vẫn còn hiệu lực theo điểm b khoản 3 Điều 75 Nghị định 274/2026/NĐ-CP. Chuyển tiếp: Điều 76 Nghị định 274/2026/NĐ-CP.","nguon":["CSDL quốc gia về pháp luật","https://vbpl.vn/van-ban/chi-tiet/x--170529"],"sua":["31/2021/NĐ-CP"]},
@@ -236,7 +218,7 @@ const VB = [
 {"so":"70/2026/NĐ-CP","loai":"Nghị định","ten":"Quy định chi tiết một số điều của Luật Quy hoạch","bh":"2026-03-09","hl":"2026-03-09","lv":["quy-hoach"],"kc":1,"gc":"Văn bản bị thay thế cần đối chiếu điều khoản thi hành.","nguon":["CSDL quốc gia về pháp luật","https://vbpl.vn/van-ban/chi-tiet/x--023a9ab0-58eb-11f1-b20f-3bfcb2ea511c"]},
 {"so":"47/2024/QH15","loai":"Luật","ten":"Luật Quy hoạch đô thị và nông thôn","bh":"2024-11-26","hl":"2025-07-01","thay":["30/2009/QH12"],"lv":["quy-hoach"],"kc":1,"gc":"Bản hợp nhất: 33/VBHN-VPQH ngày 13/3/2026.","nguon":["CSDL quốc gia về pháp luật","https://vbpl.vn/van-ban/chi-tiet/x--172548"],"mp":1,"hn":"33/VBHN-VPQH","sua":["50/2014/QH13","31/2024/QH15","72/2020/QH14"]},
 {"so":"144/2025/QH15","loai":"Luật","ten":"Luật sửa đổi, bổ sung một số điều của Luật Quy hoạch đô thị và nông thôn","bh":"2025-12-11","hl":"2026-01-01","sua":["47/2024/QH15"],"lv":["quy-hoach"],"kc":1,"gc":"","nguon":["CSDL quốc gia về pháp luật","https://vbpl.vn/van-ban/chi-tiet/x--185664"]},
-{"so":"33/VBHN-VPQH","loai":"Văn bản hợp nhất","ten":"Văn bản hợp nhất Luật Quy hoạch đô thị và nông thôn","bh":"2026-03-13","hl":null,"lv":["quy-hoach"],"kc":2,"gc":"Dùng để tra cứu; khi viện dẫn phải dẫn văn bản gốc.","nguon":["Bản Word lưu trong thư viện Drive",""]},
+{"so":"33/VBHN-VPQH","loai":"Văn bản hợp nhất","ten":"Văn bản hợp nhất Luật Quy hoạch đô thị và nông thôn","bh":"2026-03-13","hl":null,"lv":["quy-hoach"],"kc":2,"gc":"Dùng để tra cứu; khi viện dẫn phải dẫn văn bản gốc.","nguon":["Bản hợp nhất của Văn phòng Quốc hội",""]},
 {"so":"178/2025/NĐ-CP","loai":"Nghị định","ten":"Quy định chi tiết một số điều của Luật Quy hoạch đô thị và nông thôn","bh":"2025-07-01","hl":"2025-07-01","lv":["quy-hoach"],"kc":1,"gc":"","nguon":["CSDL quốc gia về pháp luật","https://vbpl.vn/van-ban/chi-tiet/x--179215"],"mp":1,"sua":["175/2024/NĐ-CP","111/2024/NĐ-CP"]},
 {"so":"34/2026/NĐ-CP","loai":"Nghị định","ten":"Sửa đổi, bổ sung một số điều của Nghị định số 178/2025/NĐ-CP","bh":"2026-01-22","hl":"2026-01-22","sua":["178/2025/NĐ-CP"],"lv":["quy-hoach"],"kc":1,"gc":"","nguon":["CSDL quốc gia về pháp luật","https://vbpl.vn/van-ban/chi-tiet/x--187092"]},
 {"so":"16/2025/TT-BXD","loai":"Thông tư","ten":"Quy định chi tiết một số điều của Luật Quy hoạch đô thị và nông thôn","bh":"2025-06-30","hl":"2025-07-01","suaboi":["43/2025/TT-BXD"],"lv":["quy-hoach"],"kc":1,"gc":"Bản hợp nhất: 59/VBHN-BXD ngày 02/7/2026.","nguon":["CSDL quốc gia về pháp luật","https://vbpl.vn/van-ban/chi-tiet/x--179202"],"mp":1},
@@ -319,7 +301,7 @@ const VB = [
 {"so":"156/2018/NĐ-CP","loai":"Nghị định","ten":"Quy định chi tiết thi hành một số điều của Luật Lâm nghiệp","bh":"2018-11-16","hl":"2019-01-01","suaboi":[],"lv":["moi-truong"],"kc":1,"gc":"Các lần sửa đổi sau Nghị định 91/2024/NĐ-CP cần đối chiếu.","nguon":["CSDL quốc gia về pháp luật","https://vbpl.vn/van-ban/chi-tiet/x--155783"],"mp":1},
 {"so":"91/2024/NĐ-CP","loai":"Nghị định","ten":"Sửa đổi, bổ sung một số điều của Nghị định số 156/2018/NĐ-CP quy định chi tiết thi hành một số điều của Luật Lâm nghiệp","bh":"2024-07-18","hl":"2024-07-18","sua":["156/2018/NĐ-CP"],"lv":["moi-truong"],"kc":1,"gc":"","nguon":["CSDL quốc gia về pháp luật","https://vbpl.vn/van-ban/chi-tiet/x--168695"]},
 {"so":"55/2024/QH15","loai":"Luật","ten":"Luật Phòng cháy, chữa cháy và cứu nạn, cứu hộ","bh":"2024-11-29","hl":"2025-07-01","suaboi":["118/2025/QH15"],"lv":["pccc"],"kc":1,"gc":"Bản hợp nhất: 58/VBHN-VPQH ngày 23/3/2026.","nguon":["CSDL quốc gia về pháp luật","https://vbpl.vn/van-ban/chi-tiet/x--173974"],"mp":1,"hn":"58/VBHN-VPQH","sua":["50/2014/QH13"]},
-{"so":"58/VBHN-VPQH","loai":"Văn bản hợp nhất","ten":"Văn bản hợp nhất Luật Phòng cháy, chữa cháy và cứu nạn, cứu hộ","bh":"2026-03-23","hl":null,"lv":["pccc"],"kc":2,"gc":"Chưa gộp Luật 42/2026/QH16 (hiệu lực từ 01/3/2027). Dùng để tra cứu; khi viện dẫn phải dẫn văn bản gốc.","nguon":["Bản Word lưu trong thư viện Drive",""]},
+{"so":"58/VBHN-VPQH","loai":"Văn bản hợp nhất","ten":"Văn bản hợp nhất Luật Phòng cháy, chữa cháy và cứu nạn, cứu hộ","bh":"2026-03-23","hl":null,"lv":["pccc"],"kc":2,"gc":"Chưa gộp Luật 42/2026/QH16 (hiệu lực từ 01/3/2027). Dùng để tra cứu; khi viện dẫn phải dẫn văn bản gốc.","nguon":["Bản hợp nhất của Văn phòng Quốc hội",""]},
 {"so":"42/2026/QH16","loai":"Luật","ten":"Luật sửa đổi, bổ sung một số điều của Luật Quản lý, sử dụng vũ khí, vật liệu nổ và công cụ hỗ trợ, Luật Phòng cháy, chữa cháy và cứu nạn, cứu hộ","bh":"2026-11-20","hl":"2027-03-01","sua":["55/2024/QH15"],"lv":["pccc"],"kc":1,"gc":"Thay đổi quy định về nghiệm thu PCCC, tăng trách nhiệm chủ đầu tư khi đưa kho LNG/LPG, trạm khí vào vận hành.","nguon":["Tạp chí Dân chủ và Pháp luật (Bộ Tư pháp)","https://danchuphapluat.vn/danh-sach-toan-van-38-luat-duoc-thong-qua-tai-ky-hop-thu-2-quoc-hoi-khoa-xvi-10925.html"]},
 {"so":"105/2025/NĐ-CP","loai":"Nghị định","ten":"Quy định chi tiết một số điều và biện pháp thi hành Luật Phòng cháy, chữa cháy và cứu nạn, cứu hộ","bh":"2025-05-15","hl":"2025-07-01","lv":["pccc"],"kc":1,"gc":"Thẩm định thiết kế, nghiệm thu PCCC kho LNG/LPG. Thẩm quyền, trình tự kiểm tra (Điều 13, Điều 14) đã được sửa đổi.","nguon":["CSDL quốc gia về pháp luật","https://vbpl.vn/van-ban/chi-tiet/x--177733"],"mp":1,"sua":["175/2024/NĐ-CP"]},
 {"so":"106/2025/NĐ-CP","loai":"Nghị định","ten":"Quy định xử phạt vi phạm hành chính về phòng cháy, chữa cháy và cứu nạn, cứu hộ","bh":"2025-05-15","hl":"2025-07-01","lv":["pccc"],"kc":1,"gc":"Ngày ban hành cần đối chiếu.","nguon":["CSDL quốc gia về pháp luật","https://vbpl.vn/van-ban/chi-tiet/x--177735"],"mp":1},
@@ -334,7 +316,7 @@ const VB = [
 {"so":"25/2019/NĐ-CP","loai":"Nghị định","ten":"Sửa đổi, bổ sung một số điều của Nghị định số 13/2011/NĐ-CP về an toàn công trình dầu khí trên đất liền","bh":"2019-03-07","hl":"2019-04-22","sua":["13/2011/NĐ-CP"],"lv":["dau-khi"],"kc":1,"gc":"Thay thế toàn bộ Phụ lục I, II, III của Nghị định 13/2011/NĐ-CP.","nguon":["CSDL quốc gia về pháp luật","https://vbpl.vn/van-ban/chi-tiet/x--134537"]},
 {"so":"1852/QĐ-TTg","loai":"Quyết định","ten":"Ban hành Kế hoạch triển khai thi hành Luật Dầu khí","bh":"2026-09-25","hl":null,"st":"con","lv":["dau-khi"],"kc":2,"gc":"Theo dõi tiến độ các nghị định hướng dẫn, nghị định an toàn công trình dầu khí trên đất liền.","nguon":["Báo Đấu thầu","https://baodauthau.vn/ke-hoach-trien-khai-thi-hanh-luat-dau-khi-tu-nam-2027-post208273.html"]},
 {"so":"40/2018/TT-BCT","loai":"Thông tư","ten":"Quy định về xây dựng và nội dung các tài liệu quản lý an toàn trong hoạt động dầu khí","bh":"2018-10-30","hl":"2018-12-14","lv":["dau-khi"],"kc":1,"gc":"Bộ Công Thương đã lấy ý kiến dự thảo sửa đổi (hạn góp ý 31/8/2026). Trích yếu, ngày hiệu lực cần đối chiếu.","nguon":["CSDL quốc gia về pháp luật","https://vbpl.vn/van-ban/chi-tiet/x--133210"],"mp":1},
-{"so":"Dự thảo Thông tư dịch vụ khí, LNG","loai":"Dự thảo","ten":"Quy định đặc điểm kinh tế - kỹ thuật của dịch vụ vận chuyển khí thiên nhiên bằng đường ống và dịch vụ tồn trữ, tái hóa, vận chuyển, phân phối LNG cho sản xuất điện","bh":null,"bhx":"Góp ý đến 27/12/2026","hl":null,"lv":["dau-khi","dien-luc"],"cq":"Bộ Công Thương","kc":1,"gc":"Cơ sở định giá dịch vụ đường ống và kho cảng LNG của PV GAS.","nguon":["Bộ Công Thương","https://moit.gov.vn/du-thao-van-ban/ban-tong-hop-tiep-thu-y-kien-doi-voi-du-thao-thong-tu-quy-dinh-dac-diem-kinh-te-ky-thuat-cua-dich-vu-van-chuyen-khi-thie.html"]},
+{"so":"Dự thảo Thông tư dịch vụ khí, LNG","loai":"Dự thảo","ten":"Quy định đặc điểm kinh tế - kỹ thuật của dịch vụ vận chuyển khí thiên nhiên bằng đường ống và dịch vụ tồn trữ, tái hóa, vận chuyển, phân phối LNG cho sản xuất điện","bh":null,"bhx":"Góp ý đến 27/12/2026","hl":null,"lv":["dau-khi","dien-luc"],"cq":"Bộ Công Thương","kc":1,"gc":"Cơ sở định giá dịch vụ đường ống và kho cảng LNG.","nguon":["Bộ Công Thương","https://moit.gov.vn/du-thao-van-ban/ban-tong-hop-tiep-thu-y-kien-doi-voi-du-thao-thong-tu-quy-dinh-dac-diem-kinh-te-ky-thuat-cua-dich-vu-van-chuyen-khi-thie.html"]},
 {"so":"Dự thảo Nghị định Luật Dầu khí","loai":"Dự thảo","ten":"Quy định chi tiết một số điều và biện pháp để tổ chức, hướng dẫn thi hành Luật Dầu khí 10/2026/QH16","bh":null,"bhx":"Trình tháng 12/2026","hl":null,"lv":["dau-khi"],"cq":"Bộ Công Thương","kc":1,"gc":"Dự kiến thay thế Nghị định 45/2023/NĐ-CP.","nguon":["Bộ Công Thương","https://moit.gov.vn/du-thao-van-ban/ban-tong-hop-giai-trinh-tiep-thu-y-kien-gop-y-doi-voi-ho-so-du-thao-nghi-dinh-quy-dinh-chi-tiet-mot-so-dieu-va-bien-phap.html"]},
 {"so":"61/2024/QH15","loai":"Luật","ten":"Luật Điện lực","bh":"2024-11-30","hl":"2025-02-01","suaboi":["94/2025/QH15","116/2025/QH15"],"lv":["dien-luc"],"kc":1,"gc":"Bản hợp nhất: 07/VBHN-VPQH ngày 05/02/2026.","nguon":["CSDL quốc gia về pháp luật","https://vbpl.vn/van-ban/chi-tiet/x--173332"],"sua":["50/2014/QH13"]},
 {"so":"44/2026/QH16","loai":"Luật","ten":"Luật sửa đổi, bổ sung một số điều của Luật Điện lực","bh":"2026-11-21","hl":"2027-06-01","sua":["61/2024/QH15"],"lv":["dien-luc"],"kc":1,"gc":"Quy định khảo sát điện gió ngoài khơi có hiệu lực từ 01/7/2027. Điều chỉnh tên dịch vụ vận chuyển khí, dịch vụ LNG cho sản xuất điện.","nguon":["Tạp chí Dân chủ và Pháp luật (Bộ Tư pháp)","https://danchuphapluat.vn/danh-sach-toan-van-38-luat-duoc-thong-qua-tai-ky-hop-thu-2-quoc-hoi-khoa-xvi-10925.html"]},
@@ -386,7 +368,7 @@ const khop=(v,bo)=>{
   if(bo!=="lv"&&S.lv&&!v.lv.includes(S.lv))return false;
   if(bo!=="tt"&&S.tt&&!(t===S.tt||(S.tt==="con"&&t==="sua")))return false;
   if(S.loai&&!(v.loai===S.loai||(S.loai==="Luật"&&v.loai==="Bộ luật")))return false;
-  if(S.dc&&v.kc!==0)return false;
+  if(S.dc&&v.kc!==0&&!v.moi)return false;
   if(S.moc&&v.hl!==S.moc&&v.het!==S.moc)return false;
   return nd(S.q).split(/[\s,;]+/).filter(Boolean).every(w=>/^\d+$/.test(w)?new RegExp("(^|[^0-9])0*"+w+"([^0-9]|$)").test(v.key):v.key.includes(w));
 };
@@ -413,7 +395,7 @@ const chep=async(t,b,ok)=>{const cu=b.textContent;try{await navigator.clipboard.
 const row=v=>{
   const t=tinh(v,S.D), id=v.so, mo=S.mo===id;
   const ngay=v.loai==="Văn bản hợp nhất"?(v.bh?"Ngày "+vn(v.bh):v.bhx||""):v.loai==="Dự thảo"?v.bhx:[v.bh?"Ban hành "+vn(v.bh):v.bhx||"Chưa rõ ngày ban hành",v.hl?"hiệu lực "+vn(v.hl):v.hlx?"hiệu lực: "+v.hlx.toLowerCase():"chưa rõ ngày hiệu lực"].join(", ");
-  const al=[v.het&&t!=="het"?`Hết hiệu lực từ ${vn(v.het)}${vihet(v)}`:"",t!=="het"&&t!=="chua"?v.duoc.filter(x=>x.hl>S.D).map(x=>`Bị sửa đổi từ ${vn(x.hl)} bởi ${x.so}`).join(". "):"",t==="het"?`Hết hiệu lực từ ${vn(v.het)}${vihet(v)}`:"",v.kc===0?"Cần đối chiếu bản gốc":""].filter(Boolean);
+  const al=[v.moi?`Mới thêm ngày ${vn(v.moi)}, chờ đối chiếu`:"",v.het&&t!=="het"?`Hết hiệu lực từ ${vn(v.het)}${vihet(v)}`:"",t!=="het"&&t!=="chua"?v.duoc.filter(x=>x.hl>S.D).map(x=>`Bị sửa đổi từ ${vn(x.hl)} bởi ${x.so}`).join(". "):"",t==="het"?`Hết hiệu lực từ ${vn(v.het)}${vihet(v)}`:"",v.kc===0?"Cần đối chiếu bản gốc":""].filter(Boolean);
   return `<article class="vb ${t==="het"?"off":""}" data-so="${esc(id)}"><label><input type="checkbox" data-chon="${esc(id)}" aria-label="Chọn ${esc(id)}" ${S.sel.includes(id)?"checked":""} ${/hn|dt/.test(t)?"disabled":""}></label>
 <button type="button" class="hd" data-mo="${esc(id)}" aria-expanded="${mo}"><b>${v.loai==="Dự thảo"?esc(id):esc(v.loai)+" "+esc(id)}</b><span>${esc(v.ten)}</span><small>${esc(ngay)}</small>${al.map(a=>`<span class="al">${esc(a)}</span>`).join("")}</button>
 <span class="st ${t}">${v.bh&&S.D<v.bh?"Chưa ban hành":nhan(v,t)}</span>${TV[id]?`<button type="button" class="doc-btn" data-doc="${esc(id)}">Đọc toàn văn${TV[id][1]?`, ${TV[id][1]} điều`:""}</button>`:""}${mo?ct(v):""}</article>`;
@@ -422,6 +404,13 @@ const ct=v=>{
   const f=[["Cơ quan ban hành",esc(cq(v))],["Lĩnh vực",v.lv.map(l=>esc(LN[l])).join("; ")],["Thay thế",refs(v.thay||[])],["Sửa đổi, bổ sung",refs(v.sua||[])],["Được sửa đổi bởi",refs([...(v.suaboi||[]),...v.duoc])],["Bãi bỏ",refs(v.bo||[])],[v.bb?"Bị bãi bỏ bởi":"Bị thay thế bởi",refs(v.bi)],["Lưu ý áp dụng",esc(v.gc)],["Nguồn đối chiếu",(v.nguon[1]?`<a href="${esc(v.nguon[1])}" target="_blank" rel="noopener">${esc(v.nguon[0])}</a>`:esc(v.nguon[0]))+{1:" (nguồn Nhà nước)",2:" (nguồn thứ cấp)",0:" (cần đối chiếu bản gốc)"}[v.kc]]];
   return `<div class="ct"><dl>${f.filter(x=>x[1]).map(x=>`<dt>${x[0]}</dt><dd>${x[1]}</dd>`).join("")}</dl><div class="bar">${/nhất|thảo/.test(v.loai)?"":`<button type="button" data-cc="${esc(v.so)}">Sao chép căn cứ</button>`}${v.loai==="Dự thảo"?"":`<a href="https://thuvienphapluat.vn/page/tim-van-ban.aspx?keyword=${encodeURIComponent(v.so)}&match=True&area=0" target="_blank" rel="noopener">Tìm toàn văn trên Thư viện Pháp luật</a>`}</div></div>`;
 };
+/* nút cập nhật: mở tác vụ của chủ trang trong Claude, sau đó tự dò bản mới; chỉ hiện trên trang GitHub */
+if(/\.github\.io$|^localhost$/.test(location.hostname)){
+  $("cn").hidden=false;const cu=$("moc-cn").textContent;let dem=0,hen=0;
+  const do_=async()=>{if(++dem>90){$("cn-tin").textContent="Chưa thấy bản mới. Xem kết quả lần chạy trong Claude.";clearInterval(hen);hen=0;return}
+    try{const h=await(await fetch(location.pathname,{cache:"no-cache"})).text(),m=h.match(/id="moc-cn">([^<]+)</);if(m&&m[1]!==cu){clearInterval(hen);hen=0;$("cn-tin").innerHTML=`Đã có bản cập nhật ngày ${esc(m[1])}. <button type="button" id="cn-tai">Tải bản mới</button>`;$("cn-tai").onclick=()=>location.reload()}}catch(e){}};
+  $("cn-nut").addEventListener("click",()=>{$("cn-tin").textContent="Bấm Chạy ngay (Run now) tại trang vừa mở. Trang này tự báo khi có bản mới.";dem=0;clearInterval(hen);hen=setInterval(do_,60000)});
+}
 let hien=[];
 const ve=()=>{
   const dem=l=>VB.filter(v=>khop(v,"lv")&&(!l||v.lv.includes(l))).length;
@@ -447,7 +436,7 @@ const chon=()=>S.sel.map(s=>M.get(s)).sort((a,b)=>HANG.indexOf(a.loai)-HANG.inde
 const vanban=()=>{const a=chon();return a.map((v,i)=>canCu(v)+(i<a.length-1?";":".")).join("\n")};
 const khay=()=>{
   $("tray").hidden=!S.sel.length;$("tn").textContent=`Đã chọn ${S.sel.length} văn bản`;
-  const x=chon().filter(v=>!/con|sua/.test(tinh(v,S.D))),k=chon().filter(v=>v.kc===0&&!x.includes(v));
+  const x=chon().filter(v=>!/con|sua/.test(tinh(v,S.D))),k=chon().filter(v=>(v.kc===0||v.moi)&&!x.includes(v));
   $("tw").textContent=[x.length?`Không có hiệu lực tại ${vn(S.D)}: ${x.map(v=>v.so).join(", ")}`:"",k.length?`Cần đối chiếu: ${k.map(v=>v.so).join(", ")}`:""].filter(Boolean).join(". ");
   $("pv").textContent=vanban();
   try{localStorage.setItem("vbpl-chon",JSON.stringify(S.sel))}catch(e){}

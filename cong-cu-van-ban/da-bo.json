@@ -1,0 +1,50 @@
+{
+ "so": [
+  "193/2026/NĐ-CP",
+  "73/2026/TT-BTC",
+  "79/2026/TT-BTC",
+  "57/2025/TT-BCT",
+  "110/2026/NĐ-CP",
+  "2427/QĐ-TTg",
+  "145/2025/NĐ-CP",
+  "356/2026/NĐ-CP"
+ ],
+ "toanvan": {
+  "145/2025/NĐ-CP": [
+   "145-2025-nd-cp",
+   13,
+   "CSDL quốc gia về pháp luật (vbpl.vn)",
+   "https://vbpl.vn/van-ban/chi-tiet/x--178253"
+  ],
+  "356/2026/NĐ-CP": [
+   "356-2026-nd-cp",
+   3,
+   "CSDL quốc gia về pháp luật (vbpl.vn)",
+   "https://vbpl.vn/van-ban/chi-tiet/x--f276ad40-bbb3-11f1-9d86-c354feff6e2f"
+  ],
+  "193/2026/NĐ-CP": [
+   "193-2026-nd-cp",
+   31,
+   "CSDL quốc gia về pháp luật (vbpl.vn)",
+   "https://vbpl.vn/van-ban/chi-tiet/x--2ac52350-686e-11f1-b924-494b4f899991"
+  ],
+  "73/2026/TT-BTC": [
+   "73-2026-tt-btc",
+   5,
+   "CSDL quốc gia về pháp luật (vbpl.vn)",
+   "https://vbpl.vn/van-ban/chi-tiet/x--56014550-7f6e-11f1-bfbb-6fb8bcf67caf"
+  ],
+  "79/2026/TT-BTC": [
+   "79-2026-tt-btc",
+   17,
+   "CSDL quốc gia về pháp luật (vbpl.vn)",
+   "https://vbpl.vn/van-ban/chi-tiet/x--ec263480-80ec-11f1-ae5a-a5f03b1c4657"
+  ],
+  "57/2025/TT-BCT": [
+   "57-2025-tt-bct",
+   22,
+   "CSDL quốc gia về pháp luật (vbpl.vn)",
+   "https://vbpl.vn/van-ban/chi-tiet/x--184082"
+  ]
+ }
+}
