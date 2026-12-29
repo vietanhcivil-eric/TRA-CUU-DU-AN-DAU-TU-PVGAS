@@ -460,7 +460,7 @@ const fold=s=>{let r="";for(let i=0;i<s.length;i++)r+=fc(s[i]);return r};
 const vi=(s,q)=>{const co=fold(q)!==q.toLowerCase(),a=co?s.toLowerCase():fold(s),b=co?q.toLowerCase():fold(q),o=[];if(!b)return o;let i=-b.length;while((i=a.indexOf(b,i+b.length))>=0)o.push(i);return o};
 const KHO=new Map();
 const giai=async t=>{const b=Uint8Array.from(atob(t),c=>c.charCodeAt(0));return JSON.parse(await new Response(new Blob([b]).stream().pipeThrough(new DecompressionStream("gzip"))).text())};
-const GOI=new Map(),goi1=n=>{if(!GOI.has(n))GOI.set(n,fetch(`vb/goi-${n}.txt`).then(r=>{if(!r.ok)throw Error(r.status);return r.text()}).catch(e=>{GOI.delete(n);throw e}));return GOI.get(n)};
+const GOI=new Map(),goi1=n=>{if(!GOI.has(n))GOI.set(n,fetch(`vb/goi-${n}.txt`,{cache:"no-cache"}).then(r=>{if(!r.ok)throw Error(r.status);return r.text()}).catch(e=>{GOI.delete(n);throw e}));return GOI.get(n)};
 const lay=so=>{
   if(!KHO.has(so))KHO.set(so,(async()=>{
     const sl=slug(so);let e=document.getElementById("g-"+sl);if(!e&&document.readyState==="loading"){await new Promise(r=>addEventListener("DOMContentLoaded",r,{once:true}));e=document.getElementById("g-"+sl)}
